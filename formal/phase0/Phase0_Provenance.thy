@@ -2,7 +2,7 @@ theory Phase0_Provenance
   imports Main
 begin
 
-text ‹
+(*
   Phase 0 formalizes only the finite source register and its provenance
   bookkeeping. It does not formalize, assume, or endorse any mathematical
   statement about problem spaces, complexity, isotopes, P, or NP.
@@ -11,7 +11,7 @@ text ‹
   those of the retrieved PDF copies recorded in the repository manifest.
   A successful build checks this bookkeeping theory, not the truth of the
   source papers or the correctness of the P-versus-NP argument.
-›
+*)
 
 datatype source_id = S01 | S02 | S03 | S04 | S05 | S06 | S07 | S08
 
