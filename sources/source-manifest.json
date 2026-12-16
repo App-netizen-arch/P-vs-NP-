@@ -31,7 +31,8 @@
       "license": "CC BY 4.0 (as stated on the ScienceOpen record)",
       "role": "Alternative solutions, separability, quotient spaces, overlap, and symmetry",
       "status": "Primary PDF text retrieved; 7 pages; source-level statement inventory recorded; binary not mirrored in this repository",
-      "retrieval": "ScienceOpen primary PDF parsed on 2026-12-16; source metadata and license read from the publisher record"
+      "retrieval": "ScienceOpen primary PDF parsed on 2026-12-16; source metadata and license read from the publisher record",
+      "record_notes": "This S02 record is specifically the 7-page ScienceOpen DOI version. A separate viXra posting, 2303.0051v1, is 6 pages and was submitted on 8 March 2023; it is not the PDF counted in this record."
     },
     {
       "id": "S03",
@@ -107,12 +108,22 @@
       "type": "revised consolidated manuscript",
       "url": "https://www.vixra.org/pdf/2412.0103v2.pdf",
       "identifier": "viXra:2412.0103v2",
-      "doi": "10.13140/RG.2.2.35010.34244",
       "page_count": 33,
       "role": "2026 revised consolidated manuscript with Section 15 application to P vs NP",
       "status": "Full PDF text retrieved; PDF states 25 June 2026 and has 33 pages; Academia record metadata differs and is preserved separately",
       "retrieval": "viXra v2 primary PDF parsed on 2026-12-16; no local binary mirror",
-      "record_notes": "The Academia record associated with DOI 10.13140/RG.2.2.35010.34244 lists 10 April 2026 and 34 pages. The viXra v2 PDF itself states 25 June 2026 and contains 33 pages. These are distinct metadata observations; no reconciliation is asserted."
+      "record_notes": "The viXra archive listing labels the record 'Problem Theory', while the v2 PDF title page reads 'Problem Theory and Application to the P vs NP Problem' and states 25 June 2026. A separate Academia-hosted record has the expanded title, DOI 10.13140/RG.2.2.35010.34244, date 10 April 2026 and 34 pages. It is a related record only; identity of the Academia file with the viXra v2 PDF is not established.",
+      "related_records": [
+        {
+          "platform": "Academia.edu",
+          "title": "Problem Theory and Application to the P vs NP Problem",
+          "doi": "10.13140/RG.2.2.35010.34244",
+          "date": "2026-04-10",
+          "page_count": 34,
+          "url": "https://www.academia.edu/165595257/PROBLEM_THEORY_AND_APPLICATION_TO_THE_P_VS_NP_PROBLEM",
+          "relationship": "Related hosted record; version and binary identity with the viXra v2 PDF are not established"
+        }
+      ]
     }
   ]
 }

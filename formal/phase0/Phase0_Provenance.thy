@@ -3,10 +3,10 @@ theory Phase0_Provenance
 begin
 
 (*
-  Phase 0 formalizes the finite source-ID register and page-count metadata.
-  Full bibliographic strings and retrieval notes are checked by the Python
-  manifest validator. This theory makes no assumptions about the mathematical
-  claims in S01-S08.
+  GENERATED FILE. Source: sources/source-manifest.json.
+  Regenerate with: python python/generate_phase0_theory.py
+  CI checks that this export is current before building the session.
+  This theory proves properties of the generated finite register only.
 *)
 
 datatype source_id = S01 | S02 | S03 | S04 | S05 | S06 | S07 | S08
@@ -21,18 +21,18 @@ fun source_page_count :: "source_id => nat" where
 | "source_page_count S07 = 24"
 | "source_page_count S08 = 33"
 
-definition source_inventory where
+definition source_inventory :: "source_id list" where
   "source_inventory = [S01, S02, S03, S04, S05, S06, S07, S08]"
 
 lemma source_inventory_length:
   "length source_inventory = 8"
   unfolding source_inventory_def by simp
 
-lemma source_inventory_is_distinct:
+lemma source_inventory_distinct:
   "distinct source_inventory"
   unfolding source_inventory_def by simp
 
-lemma source_inventory_exact:
+lemma source_inventory_order:
   "source_inventory = [S01, S02, S03, S04, S05, S06, S07, S08]"
   unfolding source_inventory_def by simp
 
@@ -40,12 +40,13 @@ lemma source_inventory_page_counts:
   "map source_page_count source_inventory = [7, 7, 6, 7, 5, 13, 24, 33]"
   unfolding source_inventory_def by simp
 
-theorem source_inventory_provenance_verified:
+theorem source_manifest_export_consistent:
   "length source_inventory = 8
    & distinct source_inventory
+   & source_inventory = [S01, S02, S03, S04, S05, S06, S07, S08]
    & map source_page_count source_inventory = [7, 7, 6, 7, 5, 13, 24, 33]"
-  using source_inventory_length source_inventory_is_distinct
-    source_inventory_page_counts
+  using source_inventory_length source_inventory_distinct
+    source_inventory_order source_inventory_page_counts
   by blast
 
 end
