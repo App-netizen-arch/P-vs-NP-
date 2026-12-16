@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.0",
+  "project": "P-vs-NP-",
+  "sources": [
+    {
+      "id": "S01",
+      "title": "On the Theory of Problems and Their Solution Spaces",
+      "author": "Theophilus Agama",
+      "date": "2022-11",
+      "type": "preprint",
+      "url": "https://www.scienceopen.com/hosted-document?doi=10.14293/111.000/000051.v1",
+      "doi": "10.14293/111.000/000051.v1",
+      "role": "Foundational definitions of problem spaces and solution spaces",
+      "status": "identified; full-text audit pending"
+    },
+    {
+      "id": "S02",
+      "title": "On the Topology of Problems and Their Solutions",
+      "author": "Theophilus Agama",
+      "date": "2023-03-07",
+      "type": "preprint",
+      "url": "https://www.scienceopen.com/hosted-document?doi=10.14293/111.000/000058.v1",
+      "doi": "10.14293/111.000/000058.v1",
+      "role": "Separability, quotient problem spaces, and early topological development",
+      "status": "identified; full-text audit pending"
+    },
+    {
+      "id": "S03",
+      "title": "On the Time Complexity of Problem and Solution Spaces",
+      "author": "Theophilus Agama",
+      "date": "2024-09-07",
+      "type": "preprint",
+      "url": "https://www.vixra.org/pdf/2409.0036v1.pdf",
+      "identifier": "viXra:2409.0036",
+      "role": "Resolution and verification complexity; equilibrium and Section 2 results",
+      "status": "identified; searchable full text available; full audit pending"
+    },
+    {
+      "id": "S04",
+      "title": "Analysis on the Topology of Problem Spaces",
+      "author": "Theophilus Agama",
+      "date": "2024-10-19",
+      "type": "preprint",
+      "url": "https://vixra.org/pdf/2410.0112v1.pdf",
+      "identifier": "viXra:2410.0112",
+      "role": "Compactness, density, convexity, boundedness, amenability, and interior",
+      "status": "identified; searchable full text available; full audit pending"
+    },
+    {
+      "id": "S05",
+      "title": "On Maps Between Problem and Solution Spaces",
+      "author": "Theophilus Agama",
+      "date": "2024-12-01",
+      "type": "preprint",
+      "url": "https://www.vixra.org/pdf/2412.0001v1.pdf",
+      "identifier": "viXra:2412.0001",
+      "role": "Maps, boundedness, compactness, and isotope definitions",
+      "status": "identified; searchable full text available; full audit pending"
+    },
+    {
+      "id": "S06",
+      "title": "A Progress on the P vs NP Problem",
+      "author": "Theophilus Agama",
+      "date": "2024-12-20",
+      "type": "preprint",
+      "url": "https://vixra.org/pdf/2412.0121v1.pdf",
+      "identifier": "viXra:2412.0121",
+      "role": "Target 13-page manuscript under reconstruction",
+      "status": "identified; match against user's attached copy pending"
+    },
+    {
+      "id": "S07",
+      "title": "Problem Theory",
+      "author": "Theophilus Agama",
+      "date": "2024-12-17",
+      "type": "consolidated preprint",
+      "url": "https://vixra.org/pdf/2412.0103v1.pdf",
+      "identifier": "viXra:2412.0103",
+      "role": "24-page consolidated predecessor",
+      "status": "identified; version comparison pending"
+    },
+    {
+      "id": "S08",
+      "title": "Problem Theory and Application to the P vs NP Problem",
+      "author": "Theophilus Agama",
+      "date": "2026-04-10",
+      "type": "consolidated manuscript",
+      "url": "https://www.academia.edu/165595257/PROBLEM_THEORY_AND_APPLICATION_TO_THE_P_VS_NP_PROBLEM",
+      "doi": "10.13140/RG.2.2.35010.34244",
+      "role": "34-page consolidated manuscript with Section 15 application",
+      "status": "indexed text identified; full retrieval pending"
+    }
+  ]
+}
