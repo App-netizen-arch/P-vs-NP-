@@ -1,6 +1,6 @@
 # Phase 0 — Source register and version control
 
-**Status:** Source recovery and documentary crosswalk prepared; pending green Python and Isabelle CI jobs.  
+**Status:** Source recovery, documentary crosswalk, and CI provenance checks complete.  
 **Baseline:** 16 December 2026.
 
 ## Identified source corpus
@@ -26,6 +26,10 @@ S01 and S02 ScienceOpen records state CC BY 4.0. No redistribution license was e
 
 S08 has conflicting metadata observations: the viXra PDF itself states 25 June 2026 and has 33 pages; the associated Academia record gives 10 April 2026 and 34 pages. Both are preserved in the source manifest and source-corpus audit.
 
+## Phase 0 CI record
+
+GitHub Actions run [#49749373483](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/49749373483) passed both the Python manifest/unit-test job and the Isabelle2025-2 session build. The formal Isabelle theory checks the source-ID inventory and page counts; full bibliographic metadata remain in the JSON manifest and are validated by Python.
+
 ## Navigation
 
 - Machine-readable source metadata: [source-manifest.json](../../sources/source-manifest.json)
@@ -33,3 +37,4 @@ S08 has conflicting metadata observations: the viXra PDF itself states 25 June 2
 - Labelled definitions/theorems and lineage: [definition-theorem-crosswalk.md](definition-theorem-crosswalk.md)
 - Source-level closeout decisions: [source-corpus-audit.md](source-corpus-audit.md)
 - Phase roadmap: [research-roadmap.md](../research-roadmap.md)
+- Phase 0 execution record: [phase-0-completion-report.md](../../reports/phase-0-completion-report.md)

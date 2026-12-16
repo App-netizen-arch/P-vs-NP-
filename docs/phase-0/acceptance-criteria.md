@@ -1,6 +1,8 @@
 # Phase 0 — Acceptance criteria and closeout status
 
-Phase 0 establishes a reproducible documentary baseline. It does not certify the mathematics or the P vs NP claim.
+**Phase 0 status: COMPLETE.**
+
+Phase 0 establishes a reproducible documentary and provenance baseline. It does not certify the mathematics or the P vs NP claim.
 
 ## A. Source identification and recovery
 
@@ -20,25 +22,29 @@ Phase 0 establishes a reproducible documentary baseline. It does not certify the
 - [x] Confirm all five references in the S06 bibliography are represented as S01–S05.
 - [x] Record differences in section/theorem numbering across versions so theorem numbers are always cited with their source version.
 - [x] Record every reference used by the target and its corresponding corpus ID.
-- [ ] Formula-level comparison of every mathematical statement and proof across all versions (deferred to Phases 1–6; extraction may corrupt symbols, and it is not needed to freeze the source register).
+- [ ] Formula-level comparison of every mathematical statement and proof across all versions (explicitly deferred to Phases 1–6; PDF extraction can corrupt symbols and this is outside Phase 0's documentary closeout).
 
 ## C. Isabelle/HOL provenance formalization
 
-- [x] Explicit finite source identifier type for S01–S08.
-- [x] Explicit inventory including source title, author, date, page count, source locator, and role.
-- [x] Formal predicates for nonempty records, uniqueness, and well-formedness.
-- [x] Theorems for inventory length, identifier completeness/uniqueness, page-count sequence, and well-formedness.
-- [x] CI workflow configured to build the theory using the pinned Isabelle2025-2 distribution.
-- [ ] Successful Isabelle build result recorded from GitHub Actions. The local execution environment has no Isabelle executable; the remote build is the authoritative execution check.
+- [x] Define a finite source_id datatype for S01–S08.
+- [x] Define an explicit ordered inventory of all eight source identifiers.
+- [x] Define the page-count function for the retrieved PDF versions.
+- [x] Prove inventory length, identifier distinctness, and the exact page-count sequence.
+- [x] Prove the combined Phase 0 provenance theorem without introducing any axiom about problem theory, complexity, P, or NP.
+- [x] Configure CI to build the theory using the pinned Isabelle2025-2 container.
+- [x] Successfully build the Isabelle session in GitHub Actions run [#49749373483](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/49749373483).
+
+The Isabelle theory intentionally checks only the finite source IDs and page counts. Full bibliographic strings, URLs, dates, identifiers, and source roles are stored in sources/source-manifest.json and checked by Python.
 
 ## D. Python provenance validation
 
 - [x] Offline manifest validator checks required fields, the exact S01–S08 identifier set, unique IDs, ISO dates, absolute HTTP(S) URLs, and positive page counts.
 - [x] Unit tests cover the valid manifest and representative invalid records (duplicate/missing IDs, bad URLs/dates/page counts, malformed record/root).
-- [x] CI workflow configured to run the validator and standard-library unit tests.
-- [x] Local execution: manifest validator passed; 10 unit tests passed.
-- [ ] Successful CI run recorded after the workflow commit.
+- [x] Configure CI to run the validator and standard-library unit tests.
+- [x] Successfully run the manifest validator and all 10 unit tests in GitHub Actions run [#49749373483](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/49749373483).
 
 ## E. Phase 0 exit decision
 
-The corpus, provenance files, source-level crosswalk, and test/build workflows are prepared. Phase 0 is **execution-pending** until GitHub Actions reports both Python validation and the Isabelle session build as passing. It will then close as a source-recovery/provenance phase with formula-level mathematical audit explicitly deferred. Phase 1 may begin only after the recorded CI result is green; no mathematical theorem is imported as an axiom.
+All Phase 0 exit requirements are met: the eight-source corpus and known access limitations are recorded; S06's cited bibliography is closed against S01–S05; the source-level definition/theorem crosswalk and version lineage are committed; the Python validator/tests pass; and the Isabelle2025-2 session builds successfully.
+
+**Phase 0 is closed as a source-recovery and provenance phase.** Formula-level mathematical comparison is explicitly carried into Phases 1–6. Phase 1 may begin. No theorem from the source papers is imported as an axiom, and no conclusion about P versus NP has been proved in Phase 0.
