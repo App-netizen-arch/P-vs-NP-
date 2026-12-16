@@ -14,90 +14,90 @@ begin
 *)
 
 datatype source_record =
-  Source_Record String.literal String.literal String.literal String.literal nat String.literal String.literal String.literal
+  Source_Record string string string string nat string string string
 
-fun record_id :: "source_record ⇒ String.literal" where
+fun record_id :: "source_record ⇒ string" where
   "record_id (Source_Record i t a d p u l r) = i"
 
-fun record_title :: "source_record ⇒ String.literal" where
+fun record_title :: "source_record ⇒ string" where
   "record_title (Source_Record i t a d p u l r) = t"
 
-fun record_author :: "source_record ⇒ String.literal" where
+fun record_author :: "source_record ⇒ string" where
   "record_author (Source_Record i t a d p u l r) = a"
 
-fun record_date :: "source_record ⇒ String.literal" where
+fun record_date :: "source_record ⇒ string" where
   "record_date (Source_Record i t a d p u l r) = d"
 
 fun record_pages :: "source_record ⇒ nat" where
   "record_pages (Source_Record i t a d p u l r) = p"
 
-fun record_url :: "source_record ⇒ String.literal" where
+fun record_url :: "source_record ⇒ string" where
   "record_url (Source_Record i t a d p u l r) = u"
 
-fun record_locator :: "source_record ⇒ String.literal" where
+fun record_locator :: "source_record ⇒ string" where
   "record_locator (Source_Record i t a d p u l r) = l"
 
-fun record_role :: "source_record ⇒ String.literal" where
+fun record_role :: "source_record ⇒ string" where
   "record_role (Source_Record i t a d p u l r) = r"
 
-definition expected_source_ids :: "String.literal list" where
-  "expected_source_ids = [STR ''S01'', STR ''S02'', STR ''S03'', STR ''S04'', STR ''S05'', STR ''S06'', STR ''S07'', STR ''S08'']"
+definition expected_source_ids :: "string list" where
+  "expected_source_ids = [''S01'', ''S02'', ''S03'', ''S04'', ''S05'', ''S06'', ''S07'', ''S08'']"
 
 definition source_inventory :: "source_record list" where
   "source_inventory =
-    [Source_Record STR ''S01''
-       STR ''On the Theory of Problems and Their Solution Spaces''
-       STR ''Theophilus Agama'' STR ''2022-11-15'' 7
-       STR ''https://www.scienceopen.com/hosted-document?doi=10.14293/111.000/000051.v1''
-       STR ''https://www.scienceopen.com/document_file/bdd67e97-0150-4050-8b0a-03e256372ebc/ScienceOpenPreprint/logic%20theory.pdf''
-       STR ''Foundational problem and solution spaces'',
-     Source_Record STR ''S02''
-       STR ''On the Topology of Problems and Their Solutions''
-       STR ''Theophilus Agama'' STR ''2023-03-07'' 7
-       STR ''https://www.scienceopen.com/hosted-document?doi=10.14293/111.000/000058.v1''
-       STR ''https://www.scienceopen.com/document_file/614ed3ab-a585-45d4-8e26-970e7c23be05/ScienceOpenPreprint/problem%20topology.pdf''
-       STR ''Separability and quotient spaces'',
-     Source_Record STR ''S03''
-       STR ''On the Time Complexity of Problem and Solution Spaces''
-       STR ''Theophilus Agama'' STR ''2024-09-07'' 6
-       STR ''https://mail.vixra.org/pdf/2409.0036v1.pdf''
-       STR ''viXra:2409.0036v1''
-       STR ''Resolution and verification complexity'',
-     Source_Record STR ''S04''
-       STR ''Analysis on the Topology of Problem Spaces''
-       STR ''Theophilus Agama'' STR ''2024-10-19'' 7
-       STR ''https://www.vixra.org/pdf/2410.0112v1.pdf''
-       STR ''viXra:2410.0112v1''
-       STR ''Topological constructions'',
-     Source_Record STR ''S05''
-       STR ''On Maps Between Problem and Solution Spaces''
-       STR ''Theophilus Agama'' STR ''2024-12-01'' 5
-       STR ''https://www.vixra.org/pdf/2412.0001v1.pdf''
-       STR ''viXra:2412.0001v1''
-       STR ''Maps and isotope framework'',
-     Source_Record STR ''S06''
-       STR ''A Progress on the P vs NP Problem''
-       STR ''Theophilus Agama'' STR ''2024-12-19'' 13
-       STR ''https://mail.vixra.org/pdf/2412.0121v1.pdf''
-       STR ''viXra:2412.0121v1; user attachment pvsnp.pdf''
-       STR ''Target P versus NP manuscript'',
-     Source_Record STR ''S07''
-       STR ''Problem Theory''
-       STR ''Theophilus Agama'' STR ''2024-12-17'' 24
-       STR ''https://www.vixra.org/pdf/2412.0103v1.pdf''
-       STR ''viXra:2412.0103v1''
-       STR ''2024 consolidated predecessor'',
-     Source_Record STR ''S08''
-       STR ''Problem Theory and Application to the P vs NP Problem''
-       STR ''Theophilus Agama'' STR ''2026-06-25'' 33
-       STR ''https://www.vixra.org/pdf/2412.0103v2.pdf''
-       STR ''viXra:2412.0103v2; Academia DOI 10.13140/RG.2.2.35010.34244''
-       STR ''2026 revised consolidated manuscript'']"
+    [Source_Record ''S01''
+       ''On the Theory of Problems and Their Solution Spaces''
+       ''Theophilus Agama'' ''2022-11-15'' 7
+       ''https://www.scienceopen.com/hosted-document?doi=10.14293/111.000/000051.v1''
+       ''https://www.scienceopen.com/document_file/bdd67e97-0150-4050-8b0a-03e256372ebc/ScienceOpenPreprint/logic%20theory.pdf''
+       ''Foundational problem and solution spaces'',
+     Source_Record ''S02''
+       ''On the Topology of Problems and Their Solutions''
+       ''Theophilus Agama'' ''2023-03-07'' 7
+       ''https://www.scienceopen.com/hosted-document?doi=10.14293/111.000/000058.v1''
+       ''https://www.scienceopen.com/document_file/614ed3ab-a585-45d4-8e26-970e7c23be05/ScienceOpenPreprint/problem%20topology.pdf''
+       ''Separability and quotient spaces'',
+     Source_Record ''S03''
+       ''On the Time Complexity of Problem and Solution Spaces''
+       ''Theophilus Agama'' ''2024-09-07'' 6
+       ''https://mail.vixra.org/pdf/2409.0036v1.pdf''
+       ''viXra:2409.0036v1''
+       ''Resolution and verification complexity'',
+     Source_Record ''S04''
+       ''Analysis on the Topology of Problem Spaces''
+       ''Theophilus Agama'' ''2024-10-19'' 7
+       ''https://www.vixra.org/pdf/2410.0112v1.pdf''
+       ''viXra:2410.0112v1''
+       ''Topological constructions'',
+     Source_Record ''S05''
+       ''On Maps Between Problem and Solution Spaces''
+       ''Theophilus Agama'' ''2024-12-01'' 5
+       ''https://www.vixra.org/pdf/2412.0001v1.pdf''
+       ''viXra:2412.0001v1''
+       ''Maps and isotope framework'',
+     Source_Record ''S06''
+       ''A Progress on the P vs NP Problem''
+       ''Theophilus Agama'' ''2024-12-19'' 13
+       ''https://mail.vixra.org/pdf/2412.0121v1.pdf''
+       ''viXra:2412.0121v1; user attachment pvsnp.pdf''
+       ''Target P versus NP manuscript'',
+     Source_Record ''S07''
+       ''Problem Theory''
+       ''Theophilus Agama'' ''2024-12-17'' 24
+       ''https://www.vixra.org/pdf/2412.0103v1.pdf''
+       ''viXra:2412.0103v1''
+       ''2024 consolidated predecessor'',
+     Source_Record ''S08''
+       ''Problem Theory and Application to the P vs NP Problem''
+       ''Theophilus Agama'' ''2026-06-25'' 33
+       ''https://www.vixra.org/pdf/2412.0103v2.pdf''
+       ''viXra:2412.0103v2; Academia DOI 10.13140/RG.2.2.35010.34244''
+       ''2026 revised consolidated manuscript'']"
 
 fun nonempty_record :: "source_record ⇒ bool" where
   "nonempty_record (Source_Record i t a d p u l r) ⟷
-     t ≠ 0 ∧ a ≠ 0 ∧ d ≠ 0 ∧ p > 0 ∧
-     u ≠ 0 ∧ l ≠ 0 ∧ r ≠ 0"
+     t ≠ [] ∧ a ≠ [] ∧ d ≠ [] ∧ p > 0 ∧
+     u ≠ [] ∧ l ≠ [] ∧ r ≠ []"
 
 definition unique_source_ids :: "source_record list ⇒ bool" where
   "unique_source_ids rs ⟷ distinct (map record_id rs)"
