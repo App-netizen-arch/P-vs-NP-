@@ -61,12 +61,13 @@
       "id": "S06",
       "title": "A Progress on the P vs NP Problem",
       "author": "Theophilus Agama",
-      "date": "2024-12-20",
+      "date": "2024-12-19",
       "type": "preprint",
       "url": "https://vixra.org/pdf/2412.0121v1.pdf",
       "identifier": "viXra:2412.0121",
       "role": "Target 13-page manuscript under reconstruction",
-      "status": "identified; match against user's attached copy pending"
+      "status": "matched to the user's attached pvsnp.pdf (13 pages; document date 2024-12-19); archive-copy comparison pending",
+      "submission_date": "2024-12-20"
     },
     {
       "id": "S07",
