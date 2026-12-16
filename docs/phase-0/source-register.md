@@ -1,6 +1,6 @@
 # Phase 0 — Source register and version control
 
-**Status:** Corrected source corpus and manifest baseline recorded; corrected CI re-verification pending.  
+**Status:** Corrected source corpus, manifest baseline, and CI checks complete.  
 **Baseline:** 16 December 2026.
 
 ## Identified source corpus
@@ -14,7 +14,7 @@
 | S05 | On Maps Between Problem and Solution Spaces | 2024-12-01 | 5 pp. | viXra:2412.0001v1 | Maps, stability, compatibility, and isotopes |
 | S06 | A Progress on the P vs NP Problem | 2024-12-19 (submission 2024-12-20) | 13 pp. | viXra:2412.0121v1; supplied pvsnp.pdf | Target manuscript |
 | S07 | Problem Theory | 2024-12-17 | 24 pp. | viXra:2412.0103v1 | Consolidated predecessor |
-| S08 | Problem Theory and Application to the P vs NP Problem | 2026-06-25 in PDF | 33 pp. | viXra:2412.0103v2; DOI 10.13140/RG.2.2.35010.34244 | Revised consolidated work, Section 15 P vs NP application |
+| S08 | Problem Theory and Application to the P vs NP Problem | 2026-06-25 in PDF | 33 pp. | viXra:2412.0103v2 (separate Academia record in manifest) | Revised consolidated work, Section 15 P vs NP application |
 
 ## Bibliography closure
 
@@ -28,7 +28,7 @@ S02's selected 7-page PDF is the ScienceOpen DOI version; a distinct viXra copy 
 
 ## Corrected CI record
 
-The previous successful Actions run predates this corrective audit and does not verify the updated manifest/export checks. The correction commit must pass both the Python validation/export job and the pinned Isabelle2025-2 session before Phase 0 is reclosed.
+Final corrected commit 5666f9d44e7d79d446d634571c062db2574c5061 passed GitHub Actions run [#49754772311](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/49754772311): Python source-register validation (including 29 unit tests and the manifest-to-Isabelle export check) and the Isabelle2025-2 session build.
 
 ## Navigation
 

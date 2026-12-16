@@ -33,4 +33,4 @@
 
 ## Retrieval completion
 
-All eight source records have a retrieved primary PDF text and recorded page count. The complete source-level definition/theorem index and version lineage are in definition-theorem-crosswalk.md and source-corpus-audit.md. This closes Phase 0 source recovery at the metadata/text-index level while leaving formula-level mathematical comparison to later phases.
+All eight selected source records have a retrieved primary PDF text and recorded page count. A selected, non-exhaustive source-navigation index and version lineage are in definition-theorem-crosswalk.md and source-corpus-audit.md. This closes Phase 0 source recovery at the metadata/text-index level while leaving formula-level mathematical comparison to later phases.

@@ -33,4 +33,4 @@ This repository records a rigorous, source-traceable reconstruction of Theophilu
 
 ## Current status
 
-**Phase 0 — corrective audit:** the source corpus and reviewed manifest corrections are being committed. The corrected Python checks and Isabelle session must both pass in GitHub Actions before this closeout is treated as CI-verified. Phase 0 does not certify mathematical theorems in the sources and makes no claim that P = NP has been proved.
+**Phase 0 — source recovery and provenance: complete.** The corrected source records, version distinctions, selected crosswalk, manifest validator, manifest-to-Isabelle generator, and formal register are committed. GitHub Actions run [#49754772311](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/49754772311) passed the validator, all 29 unit tests, the generated-theory consistency check, and the Isabelle2025-2 session build. Phase 0 does not certify any theorem in the papers or establish P = NP.

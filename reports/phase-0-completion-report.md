@@ -1,7 +1,7 @@
 # Phase 0 report — source recovery and reviewed manifest baseline
 
 **Date:** 16 December 2026  
-**Status:** Documentary source corpus complete; manifest/generator corrections independently tested locally; GitHub CI re-run required for final closeout.  
+**Status:** COMPLETE — corrected source corpus, validator, Isabelle export and CI build passed.  
 **Project:** App-netizen-arch/P-vs-NP-
 
 ## 1. Scope
@@ -37,7 +37,7 @@ Independent local execution in the audit workspace:
 
 The 29 tests include current-manifest acceptance; malformed roots/records; missing, duplicate, unexpected and misordered IDs; top-level schema/project/date errors; strict dates; URL scheme/host/port/userinfo validation; positive and boolean page counts; reviewed date/page-count mismatches; submission date checks; related-record validation; reviewed title/URL/PDF URL/identifier checks; and exact generator-output comparison.
 
-The local environment did not have Isabelle installed. The regenerated theory has not been claimed to compile locally. GitHub Actions must build it using the Isabelle2025-2 container before this corrected Phase 0 closeout is declared CI-verified.
+The local environment did not have Isabelle installed, so no local Isabelle run is claimed. GitHub Actions run #49754772311 built the corrected session successfully in the pinned Isabelle2025-2 container.
 
 ## 5. Verification boundary
 
@@ -45,4 +45,4 @@ The validator is offline. The Isabelle theorem proves the generated finite inven
 
 ## 6. Decision
 
-The defects found in the earlier Phase 0 implementation and documentation have been addressed in this correction set. The phase should remain marked CI re-verification pending until GitHub Actions passes on the correction commit. Upon a successful Python and Isabelle build, Phase 0 is complete as a documentary corpus and reviewed manifest baseline—not as a mathematical validation of the P vs NP argument.
+The defects found in the earlier Phase 0 implementation and documentation have been corrected. The final reviewed documentation commit 5666f9d44e7d79d446d634571c062db2574c5061 passed GitHub Actions run #49754772311, including the Python validator, all 29 unit tests, generated-export check and Isabelle2025-2 build. Phase 0 is complete as a documentary source-recovery and reviewed manifest baseline—not as a mathematical validation of the P vs NP argument.

@@ -1,6 +1,6 @@
 # Phase 0 — Acceptance criteria and closeout status
 
-**Phase 0 status: CORRECTION SET PREPARED — corrected GitHub CI re-verification pending.**
+**Phase 0 status: COMPLETE — corrected GitHub Actions run #49754772311 passed.**
 
 Phase 0 establishes the selected source-document baseline and reproducible consistency checks. It does not certify mathematical correctness, source-file identity or the P vs NP claim.
 
@@ -29,7 +29,7 @@ Phase 0 establishes the selected source-document baseline and reproducible consi
 - [x] Generate the finite source-ID datatype, ordered inventory and page-count function from the JSON manifest.
 - [x] Check in CI that Phase0_Provenance.thy exactly matches the deterministic generator output.
 - [x] Prove inventory length, identifier distinctness, order and page-count sequence in Isabelle/HOL.
-- [ ] Build the corrected session in the pinned Isabelle2025-2 container on the correction commit.
+- [x] Build the corrected session in the pinned Isabelle2025-2 container on the correction commit (run #49754772311).
 
 **Scope:** the Isabelle theorem source_manifest_export_consistent proves properties of the generated finite register only. It does not verify PDF contents, external metadata, source authenticity or any mathematical claim in S01–S08.
 
@@ -48,4 +48,4 @@ Phase 0 establishes the selected source-document baseline and reproducible consi
 
 ## E. Closeout decision
 
-Phase 0 must remain open for closeout until the corrected Python workflow and pinned Isabelle session both pass on the correction commit. Phase 1 may begin only after that CI result. Formula-level source comparison, mathematical coherence, theorem correctness and the P vs NP inference audit are reserved for later phases. No P-versus-NP theorem has been proved or assumed in Phase 0.
+The corrected Python validator, all 29 unit tests, the manifest-to-Isabelle export check, and the pinned Isabelle2025-2 session passed in GitHub Actions run #49754772311 on commit 5666f9d44e7d79d446d634571c062db2574c5061. Phase 0 is closed as a documentary source-recovery and provenance phase. Formula-level source comparison, mathematical coherence, theorem correctness and the P vs NP inference audit remain reserved for later phases. No P-versus-NP theorem has been proved or assumed in Phase 0.

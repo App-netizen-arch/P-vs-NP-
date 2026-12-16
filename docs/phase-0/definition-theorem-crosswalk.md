@@ -13,8 +13,8 @@
 | S04 (2024-10) | 7 pp. | Topological analogues: compactness, density, boundedness, interior, convexity, amenability | Fourth cited foundation |
 | S05 (2024-12) | 5 pp. | Maps, stability, compatibility, mergers, isotopes and isotope bounds | Fifth cited foundation; supplies map/isotope machinery |
 | S06 (2024-12) | 13 pp. | Target P vs NP sketch | Reuses S01–S05 and combines their vocabulary |
-| S07 (2024-12-17) | 24 pp. | Consolidated Problem Theory | Later integrated presentation before/around the S06 target |
-| S08 (PDF dated 2026-06-25) | 33 pp. | Revised consolidated theory and Section 15 P vs NP application | Later version to compare against S06; metadata discrepancy retained |
+| S07 (2024-12-17) | 24 pp. | Consolidated Problem Theory | Dated predecessor, two days before the S06 target |
+| S08 (PDF dated 2026-06-25) | 33 pp. | Revised consolidated theory and Section 15 P vs NP application | Later comparison PDF; Academia record kept separate because identity is unestablished |
 
 ## S01 — On the Theory of Problems and Their Solution Spaces
 
@@ -97,7 +97,7 @@ The 24-page PDF is dated 17 December 2024, before S06's 19 December 2024 date. I
 
 The retrieved 33-page PDF has a reorganized contents list: Sections 2–10 cover the foundational and relational space constructions; Section 11 time complexity; Section 12 topology; Section 13 maps; Section 14 isotopes; **Section 15 P vs NP application**; and Section 16 conclusion. The time-complexity statement numbering includes Theorem 11.10 and extension results; the map section contains Theorem 13.4 labelled the Stability theorem; the isotope section includes Definitions 14.1–14.2, 14.4–14.5, 14.7 and 14.10, Propositions 14.6 and 14.9, and Theorem 14.11; Conjectures 16.1–16.2 appear in the concluding section. Its Section 15 presents a later consolidated P vs NP sketch and must be compared line-by-line with S06 before any later statement is treated as a correction or clarification.
 
-**Metadata note:** The PDF itself states 25 June 2026 and contains 33 pages. The related Academia record for DOI 10.13140/RG.2.2.35010.34244 lists 10 April 2026 and 34 pages. Both observations are preserved in the manifest; the mismatch is not resolved in Phase 0.
+**Metadata note:** The selected viXra v2 PDF itself states 25 June 2026 and contains 33 pages. The related Academia record for DOI 10.13140/RG.2.2.35010.34244 lists 10 April 2026 and 34 pages. It is represented separately under related_records in the manifest; the sources are not asserted to be the same file or version.
 
 ## Target bibliography closure
 
