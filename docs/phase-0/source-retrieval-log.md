@@ -2,27 +2,35 @@
 
 **Updated:** 2026-12-16
 
-| ID | Retrieval target | Result | Notes |
-|---|---|---|---|
-| S01 | ScienceOpen DOI 10.14293/111.000/000051.v1 | Article-page text extracted (10,325 characters) | Full page text was returned by the scraper; publication metadata and complete PDF pagination still need confirmation. |
-| S02 | ScienceOpen DOI 10.14293/111.000/000058.v1 | Article-page text extracted (10,796 characters) | Record identifies electronic preprint date 7 March 2023. |
-| S03 | viXra:2409.0036v1.pdf | PDF text parsed | Searchable full text available; record date 7 September 2024. |
-| S04 | viXra:2410.0112v1.pdf | PDF text parsed | Searchable full text available; record date 19 October 2024. |
-| S05 | viXra:2412.0001v1.pdf | PDF text parsed | Searchable full text available; record date 1 December 2024. |
-| S06 | User attachment pvsnp.pdf and viXra:2412.0121v1.pdf | Attachment read in full (13 pages); archive PDF text parsed | Attachment title page says 19 December 2024; viXra submission record is 20 December 2024. Page-by-page archive comparison remains open. |
-| S07 | viXra:2412.0103v1.pdf | PDF text parsed (64,755 characters) | 24-page consolidated predecessor. |
-| S08 | viXra:2412.0103v2.pdf | PDF text parsed (99,514 characters) | 33-page revised consolidated work with Section 15 P vs NP application; viXra index says replaced 25 June 2026. |
+| ID | Primary retrieval target | Result | Pages | Notes |
+|---|---|---|---:|---|
+| S01 | ScienceOpen DOI 10.14293/111.000/000051.v1; PDF logic theory.pdf | Full PDF text retrieved and parsed | 7 | ScienceOpen record states electronic preprint date 15 Nov 2022 and CC BY 4.0. |
+| S02 | ScienceOpen DOI 10.14293/111.000/000058.v1; PDF problem topology.pdf | Full PDF text retrieved and parsed | 7 | ScienceOpen record states electronic preprint date 7 Mar 2023 and CC BY 4.0. |
+| S03 | viXra:2409.0036v1.pdf | Full PDF text retrieved and parsed | 6 | Date 7 Sep 2024; definitions and labelled time-complexity results indexed. |
+| S04 | viXra:2410.0112v1.pdf | Full PDF text retrieved and parsed | 7 | Date 19 Oct 2024; topological sections and labelled results indexed. |
+| S05 | viXra:2412.0001v1.pdf | Full PDF text retrieved and parsed | 5 | Date 1 Dec 2024; map and isotope sections indexed. |
+| S06 | User attachment pvsnp.pdf and viXra:2412.0121v1.pdf | Attachment text read in full; archive PDF text parsed and 13 page images inspected | 13 | Document date 19 Dec 2024; archive submission date 20 Dec 2024. Bibliographic/page-sequence match recorded; no byte-level identity claim. |
+| S07 | viXra:2412.0103v1.pdf | Full PDF text retrieved and parsed | 24 | Problem Theory, dated 17 Dec 2024; consolidated predecessor. |
+| S08 | viXra:2412.0103v2.pdf | Full PDF text retrieved and parsed | 33 | PDF says 25 Jun 2026; Section 15 is the P vs NP application. Academia DOI record reports 10 Apr 2026 and 34 pages; discrepancy retained. |
 
-## Retrieval limitations
+## Primary PDF locations
 
-- The Academia landing page for the 2026 consolidated work presents a login/download wall. The viXra v2 PDF provides a separately accessible archival copy, so the manifest points to that PDF while retaining the Academia DOI metadata.
-- The ScienceOpen pages yielded article text, but title-page metadata and page counts still need to be cross-checked against the source PDFs.
-- Search/scrape extraction is not a substitute for a careful page-by-page source audit. Equations and symbols can be corrupted by PDF text extraction; inspect the original page image whenever a formula is ambiguous.
-- No source has been altered or silently corrected.
+- S01: https://www.scienceopen.com/document_file/bdd67e97-0150-4050-8b0a-03e256372ebc/ScienceOpenPreprint/logic%20theory.pdf
+- S02: https://www.scienceopen.com/document_file/614ed3ab-a585-45d4-8e26-970e7c23be05/ScienceOpenPreprint/problem%20topology.pdf
+- S03: https://mail.vixra.org/pdf/2409.0036v1.pdf
+- S04: https://www.vixra.org/pdf/2410.0112v1.pdf
+- S05: https://www.vixra.org/pdf/2412.0001v1.pdf
+- S06: https://mail.vixra.org/pdf/2412.0121v1.pdf
+- S07: https://www.vixra.org/pdf/2412.0103v1.pdf
+- S08: https://www.vixra.org/pdf/2412.0103v2.pdf
 
-## Next retrieval tasks
+## Retrieval limitations and preservation rules
 
-1. Obtain and compare original PDF files for S01 and S02.
-2. Compare the S06 attachment with the archived S06 PDF page by page.
-3. Build a theorem/definition crosswalk for S01–S08.
-4. Reconcile S08's Academia metadata (April 10, 2026; 34 pages) with the viXra v2 archive metadata (replacement June 25, 2026; 33 parsed pages).
+- The Academia landing page for the 2026 consolidated work presents a login/download wall. The viXra v2 PDF is used as the recovered primary PDF; the Academia DOI/date/page-count metadata are preserved as a separate record observation.
+- S01 and S02 records state CC BY 4.0. No redistribution license was established for the viXra PDFs. The repository therefore stores metadata, canonical links, and source-level indexes rather than rehosting every PDF.
+- PDF-to-text extraction can corrupt equation layout and special symbols. It is suitable for locating headings and statements but not for final formula-level interpretation; page images must be consulted in Phases 1–6.
+- The attached S06 PDF is a conversation upload, not a file committed to Git. Page count, title, author, document date, and page sequence were compared with the archive copy. No checksum comparison is claimed.
+
+## Retrieval completion
+
+All eight source records have a retrieved primary PDF text and recorded page count. The complete source-level definition/theorem index and version lineage are in definition-theorem-crosswalk.md and source-corpus-audit.md. This closes Phase 0 source recovery at the metadata/text-index level while leaving formula-level mathematical comparison to later phases.
