@@ -1,22 +1,25 @@
 # Isabelle/HOL formalization
 
-Each research phase has a dedicated Isabelle theory and corresponding Python verification artifacts.
+Each mathematical research phase has a dedicated Isabelle theory and a corresponding Python verification track.
 
 ## Phase 0
 
-Phase 0 formalizes source-inventory provenance only. It deliberately does not introduce axioms for the problem-space theory or complexity-theory claims.
+Phase 0 formalizes the finite S01–S08 source register and provenance bookkeeping only. It introduces no axioms for problem-space mathematics, complexity theory, isotopes, P, or NP.
 
 With Isabelle installed, run from the repository root:
 
-    isabelle build -D formal Problem_Space_Reconstruction
+~~~bash
+isabelle version
+isabelle build -D formal Problem_Space_Reconstruction
+~~~
 
-The build has not yet been executed in this environment because an Isabelle executable is unavailable. Do not treat the source theory as build-verified until this command succeeds and the Isabelle version is recorded in the phase report.
+The local execution environment used during Phase 0 did not contain an Isabelle executable. .github/workflows/verify.yml therefore builds the session in the pinned makarius/isabelle:Isabelle2025-2 container. The session is not described as build-verified until the corresponding GitHub Actions job succeeds.
 
 ## Formalization policy
 
-- State definitions and assumptions explicitly.
+- State all definitions and assumptions explicitly.
 - Prove derived facts; do not encode target conclusions as axioms.
 - Keep source-faithful formalizations separate from repaired definitions.
-- Use named locales or assumptions when a theorem is conditional.
-- Record any mismatch between the paper's informal objects and the formal model.
-- A successful proof assistant build certifies the formalized theorem only, not the appropriateness of the model.
+- Use named locales or explicit assumptions when a theorem is conditional.
+- Record mismatches between the source's informal objects and the formal model.
+- A successful proof assistant build certifies the encoded theorem only, not the appropriateness of the model or its correspondence to the paper.
