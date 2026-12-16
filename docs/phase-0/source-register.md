@@ -14,7 +14,7 @@
 | S05 | *On Maps Between Problem and Solution Spaces* | 2024-12-01; viXra:2412.0001 | Maps and isotope framework | Searchable full text identified; audit pending |
 | S06 | *A Progress on the P vs NP Problem* | 2024-12-19 (document date; submitted 2024-12-20); viXra:2412.0121 | Target 13-page manuscript | Matched to the user's attached `pvsnp.pdf` (13 pages); archive-copy comparison pending |
 | S07 | *Problem Theory* | 2024-12-17; viXra:2412.0103 | 24-page consolidated predecessor | Identified; version comparison pending |
-| S08 | *Problem Theory and Application to the P vs NP Problem* | 2026-04-10; DOI 10.13140/RG.2.2.35010.34244 | 34-page consolidated manuscript | Indexed text identified; full retrieval pending |
+| S08 | *Problem Theory and Application to the P vs NP Problem* | viXra:2412.0103v2; replaced 2026-06-25; Academia record dated 2026-04-10 | 33-page revised consolidated manuscript | Full PDF text retrieved; detailed comparison pending |
 
 Canonical URLs and machine-readable metadata are in `sources/source-manifest.json`.
 
@@ -23,8 +23,8 @@ Canonical URLs and machine-readable metadata are in `sources/source-manifest.jso
 1. S01 was located through ScienceOpen; DOI `10.14293/111.000/000051.v1`.
 2. S02 was located through ScienceOpen; DOI `10.14293/111.000/000058.v1`. The indexed record gives 7 March 2023.
 3. S03–S07 were located through viXra records and indexed PDF text.
-4. S08 was located through Academia's indexed record. The indexed contents identify an April 10, 2026 date, 34 pages, and a Section 15 application. This is a discovery record, not yet a verified archival copy.
-5. S07 and S08 are distinct versions and must not be conflated.
+4. S08 is identified as the revised viXra archive file 2412.0103v2.pdf. The viXra index reports a replacement on 25 June 2026; the parsed PDF contains 33 pages and includes Section 15, Application to the P vs NP problem. The Academia record carries DOI 10.13140/RG.2.2.35010.34244 and lists an April 10, 2026 date and 34 pages. These differing date/page observations are preserved pending title-page and pagination reconciliation.
+5. S07 (2412.0103v1) and S08 (2412.0103v2) are distinct archive versions and must not be conflated. The v1 parsed PDF is 24 pages; the v2 parsed PDF is 33 pages and has a new P vs NP application section.
 6. The user's original 13-page attachment `pvsnp.pdf` has been read in full (13 pages) and matched by title, author, contents, and document date to the target work. The archive copy remains to be compared for exact version identity.
 
 ## Retrieval and comparison protocol
