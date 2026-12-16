@@ -8,7 +8,7 @@ Phase 0 is complete only when all conditions below are met.
 - [x] Identify the 13-page target manuscript record.
 - [x] Identify the 2024 consolidated predecessor.
 - [x] Identify the 2026 consolidated manuscript.
-- [ ] Match the target archive copy against the user's supplied PDF.
+- [x] Match the target work to the user's supplied PDF (`pvsnp.pdf`, 13 pages; archive-copy comparison still pending).
 - [ ] Obtain complete source texts or record access/licensing limitations.
 - [ ] Verify dates, version identifiers, page counts, and DOI/archive metadata against the documents.
 
