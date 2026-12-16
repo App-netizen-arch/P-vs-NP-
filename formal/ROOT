@@ -3,4 +3,4 @@ session Problem_Space_Reconstruction = HOL +
   directories
     "phase0"
   theories
-    phase0.Phase0_Provenance
+    Phase0_Provenance
