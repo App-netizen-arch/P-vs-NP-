@@ -42,8 +42,8 @@ lemma source_inventory_page_counts:
 
 theorem source_inventory_provenance_verified:
   "length source_inventory = 8
-   ∧ distinct source_inventory
-   ∧ map source_page_count source_inventory = [7, 7, 6, 7, 5, 13, 24, 33]"
+   & distinct source_inventory
+   & map source_page_count source_inventory = [7, 7, 6, 7, 5, 13, 24, 33]"
   using source_inventory_length source_inventory_is_distinct
     source_inventory_page_counts
   by blast
