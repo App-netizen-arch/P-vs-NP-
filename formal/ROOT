@@ -1,0 +1,6 @@
+session Problem_Space_Reconstruction = HOL +
+  options [document = false]
+  directories
+    "phase0"
+  theories
+    phase0.Phase0_Provenance
