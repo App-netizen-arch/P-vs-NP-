@@ -11,7 +11,7 @@ begin
 
 datatype source_id = S01 | S02 | S03 | S04 | S05 | S06 | S07 | S08
 
-fun source_page_count :: "source_id ⇒ nat" where
+fun source_page_count :: "source_id => nat" where
   "source_page_count S01 = 7"
 | "source_page_count S02 = 7"
 | "source_page_count S03 = 6"
@@ -24,8 +24,8 @@ fun source_page_count :: "source_id ⇒ nat" where
 definition source_inventory :: "source_id list" where
   "source_inventory = [S01, S02, S03, S04, S05, S06, S07, S08]"
 
-definition well_formed_inventory :: "source_id list ⇒ bool" where
-  "well_formed_inventory xs ⟷
+definition well_formed_inventory :: "source_id list => bool" where
+  "well_formed_inventory xs =
      distinct xs ∧ set xs = {S01, S02, S03, S04, S05, S06, S07, S08}"
 
 lemma source_inventory_length:
