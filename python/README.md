@@ -1,9 +1,16 @@
-# Python verification
+# Python verification track
 
-Run the Phase 0 offline manifest check from the repository root:
+Python is used for reproducible structural checks, finite-model exploration, and counterexample searches. It is not used as a substitute for a mathematical proof of an unrestricted statement or a polynomial-time bound.
 
-    python3 python/validate_source_manifest.py
+## Phase 0
 
-The script checks only local metadata structure. It does not fetch URLs and cannot establish that source documents are authentic, complete, or mathematically correct.
+Run from the repository root:
 
-Every later phase must add reproducible scripts for finite examples and counterexample searches, tests with expected outcomes, a record of Python and dependency versions, and a clear statement of what the computation does and does not establish.
+~~~bash
+python python/validate_source_manifest.py
+python -m unittest discover -s python/tests -v
+~~~
+
+The manifest validator is offline. It checks the exact S01–S08 source set, required metadata, unique IDs, ISO dates, absolute HTTP(S) source URLs, and positive page counts. It does not fetch URLs, authenticate PDFs, or validate the mathematics of the sources.
+
+The same commands are run in .github/workflows/verify.yml. Every later mathematical phase must add a corresponding python/phaseN/ test/experiment suite and document its limits.
