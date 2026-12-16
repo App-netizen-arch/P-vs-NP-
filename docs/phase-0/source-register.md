@@ -28,7 +28,7 @@ S02's selected 7-page PDF is the ScienceOpen DOI version; a distinct viXra copy 
 
 ## Corrected CI record
 
-Final corrected commit 5666f9d44e7d79d446d634571c062db2574c5061 passed GitHub Actions run [#49754772311](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/49754772311): Python source-register validation (including 29 unit tests and the manifest-to-Isabelle export check) and the Isabelle2025-2 session build.
+The corrected GitHub Actions workflow passed Python source-register validation (including 29 unit tests and the manifest-to-Isabelle export check) and the Isabelle2025-2 session build.
 
 ## Navigation
 

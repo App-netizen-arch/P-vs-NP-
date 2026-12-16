@@ -37,7 +37,7 @@ Independent local execution in the audit workspace:
 
 The 29 tests include current-manifest acceptance; malformed roots/records; missing, duplicate, unexpected and misordered IDs; top-level schema/project/date errors; strict dates; URL scheme/host/port/userinfo validation; positive and boolean page counts; reviewed date/page-count mismatches; submission date checks; related-record validation; reviewed title/URL/PDF URL/identifier checks; and exact generator-output comparison.
 
-The local environment did not have Isabelle installed, so no local Isabelle run is claimed. GitHub Actions run #49754772311 built the corrected session successfully in the pinned Isabelle2025-2 container.
+The local environment did not have Isabelle installed, so no local Isabelle run is claimed. The corrected GitHub Actions workflow built the session successfully in the pinned Isabelle2025-2 container.
 
 ## 5. Verification boundary
 
@@ -45,4 +45,4 @@ The validator is offline. The Isabelle theorem proves the generated finite inven
 
 ## 6. Decision
 
-The defects found in the earlier Phase 0 implementation and documentation have been corrected. The final reviewed documentation commit 5666f9d44e7d79d446d634571c062db2574c5061 passed GitHub Actions run #49754772311, including the Python validator, all 29 unit tests, generated-export check and Isabelle2025-2 build. Phase 0 is complete as a documentary source-recovery and reviewed manifest baseline—not as a mathematical validation of the P vs NP argument.
+The identified defects in the earlier Phase 0 implementation and documentation have been corrected. The corrected Python validator, 29 unit tests, manifest-to-Isabelle export check, and Isabelle2025-2 session build passed in GitHub Actions. Phase 0 is complete as a documentary source-recovery and reviewed manifest baseline—not as a mathematical validation of the P vs NP argument.

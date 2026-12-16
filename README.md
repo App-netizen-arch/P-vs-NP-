@@ -33,4 +33,4 @@ This repository records a rigorous, source-traceable reconstruction of Theophilu
 
 ## Current status
 
-**Phase 0 — source recovery and provenance: complete.** The corrected source records, version distinctions, selected crosswalk, manifest validator, manifest-to-Isabelle generator, and formal register are committed. GitHub Actions run [#49754772311](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/49754772311) passed the validator, all 29 unit tests, the generated-theory consistency check, and the Isabelle2025-2 session build. Phase 0 does not certify any theorem in the papers or establish P = NP.
+**Phase 0 — source recovery and provenance: complete.** The corrected source records, version distinctions, selected crosswalk, manifest validator, manifest-to-Isabelle generator, and formal register are committed. The corrected GitHub Actions workflow passed the validator, all 29 unit tests, the generated-theory consistency check, and the Isabelle2025-2 session build. Phase 0 does not certify any theorem in the papers or establish P = NP.
