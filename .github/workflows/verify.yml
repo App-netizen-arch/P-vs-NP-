@@ -1,0 +1,38 @@
+name: Phase verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  python-validation:
+    name: Python source-register validation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Run manifest validator
+        run: python python/validate_source_manifest.py
+      - name: Run unit tests
+        run: python -m unittest discover -s python/tests -v
+
+  isabelle-build:
+    name: Isabelle/HOL Phase 0 build
+    runs-on: ubuntu-latest
+    container:
+      image: makarius/isabelle:Isabelle2025-2
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Record Isabelle version
+        run: isabelle version
+      - name: Build Phase 0 session
+        run: isabelle build -D formal Problem_Space_Reconstruction
