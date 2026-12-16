@@ -13,12 +13,10 @@ begin
   correctness of the P-versus-NP argument.
 *)
 
-datatype source_id = S01 | S02 | S03 | S04 | S05 | S06 | S07 | S08
-
 datatype source_record =
-  Source_Record source_id string string string nat string string string
+  Source_Record string string string string nat string string string
 
-fun record_id :: "source_record ⇒ source_id" where
+fun record_id :: "source_record ⇒ string" where
   "record_id (Source_Record i t a d p u l r) = i"
 
 fun record_title :: "source_record ⇒ string" where
@@ -42,54 +40,54 @@ fun record_locator :: "source_record ⇒ string" where
 fun record_role :: "source_record ⇒ string" where
   "record_role (Source_Record i t a d p u l r) = r"
 
-definition expected_source_ids :: "source_id list" where
-  "expected_source_ids = [S01, S02, S03, S04, S05, S06, S07, S08]"
+definition expected_source_ids :: "string list" where
+  "expected_source_ids = [''S01'', ''S02'', ''S03'', ''S04'', ''S05'', ''S06'', ''S07'', ''S08'']"
 
 definition source_inventory :: "source_record list" where
   "source_inventory =
-    [Source_Record S01
+    [Source_Record ''S01''
        ''On the Theory of Problems and Their Solution Spaces''
        ''Theophilus Agama'' ''2022-11-15'' 7
        ''https://www.scienceopen.com/hosted-document?doi=10.14293/111.000/000051.v1''
        ''https://www.scienceopen.com/document_file/bdd67e97-0150-4050-8b0a-03e256372ebc/ScienceOpenPreprint/logic%20theory.pdf''
        ''Foundational problem and solution spaces'',
-     Source_Record S02
+     Source_Record ''S02''
        ''On the Topology of Problems and Their Solutions''
        ''Theophilus Agama'' ''2023-03-07'' 7
        ''https://www.scienceopen.com/hosted-document?doi=10.14293/111.000/000058.v1''
        ''https://www.scienceopen.com/document_file/614ed3ab-a585-45d4-8e26-970e7c23be05/ScienceOpenPreprint/problem%20topology.pdf''
        ''Separability and quotient spaces'',
-     Source_Record S03
+     Source_Record ''S03''
        ''On the Time Complexity of Problem and Solution Spaces''
        ''Theophilus Agama'' ''2024-09-07'' 6
        ''https://mail.vixra.org/pdf/2409.0036v1.pdf''
        ''viXra:2409.0036v1''
        ''Resolution and verification complexity'',
-     Source_Record S04
+     Source_Record ''S04''
        ''Analysis on the Topology of Problem Spaces''
        ''Theophilus Agama'' ''2024-10-19'' 7
        ''https://www.vixra.org/pdf/2410.0112v1.pdf''
        ''viXra:2410.0112v1''
        ''Topological constructions'',
-     Source_Record S05
+     Source_Record ''S05''
        ''On Maps Between Problem and Solution Spaces''
        ''Theophilus Agama'' ''2024-12-01'' 5
        ''https://www.vixra.org/pdf/2412.0001v1.pdf''
        ''viXra:2412.0001v1''
        ''Maps and isotope framework'',
-     Source_Record S06
+     Source_Record ''S06''
        ''A Progress on the P vs NP Problem''
        ''Theophilus Agama'' ''2024-12-19'' 13
        ''https://mail.vixra.org/pdf/2412.0121v1.pdf''
        ''viXra:2412.0121v1; user attachment pvsnp.pdf''
        ''Target P versus NP manuscript'',
-     Source_Record S07
+     Source_Record ''S07''
        ''Problem Theory''
        ''Theophilus Agama'' ''2024-12-17'' 24
        ''https://www.vixra.org/pdf/2412.0103v1.pdf''
        ''viXra:2412.0103v1''
        ''2024 consolidated predecessor'',
-     Source_Record S08
+     Source_Record ''S08''
        ''Problem Theory and Application to the P vs NP Problem''
        ''Theophilus Agama'' ''2026-06-25'' 33
        ''https://www.vixra.org/pdf/2412.0103v2.pdf''
