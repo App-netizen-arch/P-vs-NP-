@@ -84,12 +84,14 @@
       "id": "S08",
       "title": "Problem Theory and Application to the P vs NP Problem",
       "author": "Theophilus Agama",
-      "date": "2026-04-10",
+      "date": "2026-06-25",
       "type": "consolidated manuscript",
-      "url": "https://www.academia.edu/165595257/PROBLEM_THEORY_AND_APPLICATION_TO_THE_P_VS_NP_PROBLEM",
+      "url": "https://vixra.org/pdf/2412.0103v2.pdf",
       "doi": "10.13140/RG.2.2.35010.34244",
-      "role": "34-page consolidated manuscript with Section 15 application",
-      "status": "indexed text identified; full retrieval pending"
+      "role": "33-page revised consolidated manuscript; expanded to include Section 15 application to P vs NP",
+      "status": "full PDF text retrieved; 33-page v2 replaced 24-page v1 on 2026-06-25; Section 15 proof sketch inspected; detailed theorem-by-theorem comparison pending",
+      "identifier": "viXra:2412.0103v2",
+      "record_notes": "Academia record lists an April 10, 2026 manuscript date and 34 pages; viXra v2 is listed as replaced June 25, 2026 and its parsed PDF contains 33 pages. Treat these as distinct metadata observations until title-page and pagination are reconciled."
     }
   ]
 }
