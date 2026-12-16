@@ -27,15 +27,14 @@ jobs:
   isabelle-build:
     name: Isabelle/HOL Phase 0 build
     runs-on: ubuntu-latest
+    container:
+      image: makarius/isabelle:Isabelle2025-2
+    env:
+      PATH: /home/isabelle/Isabelle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
       - name: Record Isabelle version
-        run: docker run --rm makarius/isabelle:Isabelle2025-2 version
+        run: isabelle version
       - name: Build Phase 0 session
-        run: >-
-          docker run --rm
-          -v "$GITHUB_WORKSPACE:/work"
-          -w /work
-          makarius/isabelle:Isabelle2025-2
-          build -D formal Problem_Space_Reconstruction
+        run: isabelle build -D formal Problem_Space_Reconstruction
