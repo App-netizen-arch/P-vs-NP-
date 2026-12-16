@@ -7,7 +7,7 @@
 
 ## Purpose and governing rules
 
-The project will reconstruct the argument in S06, using S01–S05 as its cited foundations and S07–S08 as later consolidated versions. The task is an independent mathematical investigation, not an assumption that the claimed conclusion is correct. The result may be a proof, a conditional theorem, a counterexample to an intermediate statement, or a documented failure to derive the conclusion.
+The project will reconstruct the argument in S06, using S01–S05 as its five cited foundations. S07 (17 December 2024) is a consolidated predecessor that predates the S06 target's 19 December 2024 date. S08 is a later consolidated PDF whose selected viXra v2 file is dated 25 June 2026; its separate Academia record has different date/page metadata and is not assumed to be the same file or version. The task is an independent mathematical investigation, not an assumption that the claimed conclusion is correct. The result may be a proof, a conditional theorem, a counterexample to an intermediate statement, or a documented failure to derive the conclusion.
 
 The original terminology and inference sequence will be recorded before any repair is considered. A proposed repair must be put in a separately named branch or theory and must state exactly which hypotheses or definitions were added or changed. No claim is promoted to a theorem merely because it appears in a source manuscript.
 
@@ -19,11 +19,11 @@ The original terminology and inference sequence will be recorded before any repa
 
 **Goal:** Freeze the documentary basis for the reconstruction.
 
-**Work:** Identify S01–S08; recover complete PDF text; record stable URLs, dates, identifiers, page counts, and license/access information; inventory definitions and labelled results; map the target bibliography to upstream sources; compare S06 with the later consolidated versions; provide an Isabelle provenance theory and Python manifest validator.
+**Work:** Identify S01–S08; retrieve and parse the selected primary PDF texts; record stable locators, document/record dates, identifiers, page counts and license/access information; index selected definitions and labelled results without calling the index exhaustive; map the target bibliography to S01–S05; distinguish the S02 and S08 hosted records; compare S06 with S07 and S08; provide an Isabelle provenance theory and Python manifest validator.
 
 **Artifacts:** sources/source-manifest.json, docs/phase-0/*, formal/phase0/Phase0_Provenance.thy, python/validate_source_manifest.py, unit tests, CI workflow, and a phase report.
 
-**Exit criteria:** The eight records validate; the source texts and known access limitations are documented; the target's cited references are located; the definition/theorem crosswalk and version comparison are committed; the Python checks pass; and the pinned Isabelle session builds. Any unresolved metadata discrepancy is explicitly retained rather than silently reconciled.
+**Exit criteria:** The eight selected records validate against the reviewed metadata baseline; known version and access limitations are documented; the five target references are located; selected source-navigation and version-comparison notes are committed; the Isabelle theory is a current generated export of the manifest; Python tests and the pinned Isabelle session build pass. Phase 0 does not authenticate external files or audit mathematical correctness. Any unresolved metadata discrepancy is explicitly retained rather than silently reconciled.
 
 ### Phase 1 — Formal semantic model of problems and solutions
 

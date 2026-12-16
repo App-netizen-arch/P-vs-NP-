@@ -5,13 +5,13 @@
 | ID | Primary retrieval target | Result | Pages | Notes |
 |---|---|---|---:|---|
 | S01 | ScienceOpen DOI 10.14293/111.000/000051.v1; PDF logic theory.pdf | Full PDF text retrieved and parsed | 7 | ScienceOpen record states electronic preprint date 15 Nov 2022 and CC BY 4.0. |
-| S02 | ScienceOpen DOI 10.14293/111.000/000058.v1; PDF problem topology.pdf | Full PDF text retrieved and parsed | 7 | ScienceOpen record states electronic preprint date 7 Mar 2023 and CC BY 4.0. |
+| S02 | ScienceOpen DOI 10.14293/111.000/000058.v1; PDF problem topology.pdf | Primary PDF parsed | 7 | ScienceOpen date 7 Mar 2023, CC BY 4.0. Separate viXra:2303.0051v1 copy is 6 pages and is not selected here. |
 | S03 | viXra:2409.0036v1.pdf | Full PDF text retrieved and parsed | 6 | Date 7 Sep 2024; definitions and labelled time-complexity results indexed. |
 | S04 | viXra:2410.0112v1.pdf | Full PDF text retrieved and parsed | 7 | Date 19 Oct 2024; topological sections and labelled results indexed. |
 | S05 | viXra:2412.0001v1.pdf | Full PDF text retrieved and parsed | 5 | Date 1 Dec 2024; map and isotope sections indexed. |
 | S06 | User attachment pvsnp.pdf and viXra:2412.0121v1.pdf | Attachment text read in full; archive PDF text parsed and 13 page images inspected | 13 | Document date 19 Dec 2024; archive submission date 20 Dec 2024. Bibliographic/page-sequence match recorded; no byte-level identity claim. |
-| S07 | viXra:2412.0103v1.pdf | Full PDF text retrieved and parsed | 24 | Problem Theory, dated 17 Dec 2024; consolidated predecessor. |
-| S08 | viXra:2412.0103v2.pdf | Full PDF text retrieved and parsed | 33 | PDF says 25 Jun 2026; Section 15 is the P vs NP application. Academia DOI record reports 10 Apr 2026 and 34 pages; discrepancy retained. |
+| S07 | viXra:2412.0103v1.pdf | Primary PDF parsed | 24 | Dated 17 Dec 2024; consolidated predecessor to S06, which is dated 19 Dec 2024. |
+| S08 | viXra:2412.0103v2.pdf | Primary PDF parsed | 33 | PDF title page says 25 Jun 2026; Section 15 is the P vs NP application. Separate Academia record reports 10 Apr 2026 and 34 pages; identity is not established. |
 
 ## Primary PDF locations
 

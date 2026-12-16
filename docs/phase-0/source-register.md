@@ -1,6 +1,6 @@
 # Phase 0 — Source register and version control
 
-**Status:** Source recovery, documentary crosswalk, and CI provenance checks complete.  
+**Status:** Corrected source corpus and manifest baseline recorded; corrected CI re-verification pending.  
 **Baseline:** 16 December 2026.
 
 ## Identified source corpus
@@ -18,17 +18,17 @@
 
 ## Bibliography closure
 
-The five references in S06 are all recovered and represented by S01–S05. S07 and S08 are retained as later consolidation/version-comparison sources, not as references cited in the S06 bibliography.
+The five references in S06 are recovered and represented by S01–S05. S07 is a consolidated predecessor dated two days before S06; S08 is the later 2026 consolidated comparison PDF. Neither is cited in the S06 bibliography.
 
 ## Provenance and access notes
 
 S01 and S02 ScienceOpen records state CC BY 4.0. No redistribution license was established for S03–S08, so the repository uses source links and bibliographic/statement indexes rather than mirroring those full PDF binaries. The target attachment is matched to the archive bibliographically and by page count/page sequence; no binary checksum equivalence is asserted.
 
-S08 has conflicting metadata observations: the viXra PDF itself states 25 June 2026 and has 33 pages; the associated Academia record gives 10 April 2026 and 34 pages. Both are preserved in the source manifest and source-corpus audit.
+S02's selected 7-page PDF is the ScienceOpen DOI version; a distinct viXra copy is 6 pages. S06 attachment/archive matching is bibliographic and page-sequence based only. S07's date precedes S06. S08's selected viXra v2 PDF is 33 pages and dated 25 June 2026; the separate Academia record reports 10 April 2026 and 34 pages, and no file/version identity is assumed.
 
-## Phase 0 CI record
+## Corrected CI record
 
-GitHub Actions run [#49749373483](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/49749373483) passed both the Python manifest/unit-test job and the Isabelle2025-2 session build. The formal Isabelle theory checks the source-ID inventory and page counts; full bibliographic metadata remain in the JSON manifest and are validated by Python.
+The previous successful Actions run predates this corrective audit and does not verify the updated manifest/export checks. The correction commit must pass both the Python validation/export job and the pinned Isabelle2025-2 session before Phase 0 is reclosed.
 
 ## Navigation
 
