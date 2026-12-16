@@ -41,58 +41,58 @@ fun record_role :: "source_record ⇒ String.literal" where
   "record_role (Source_Record i t a d p u l r) = r"
 
 definition expected_source_ids :: "String.literal list" where
-  "expected_source_ids = [STR ''S01STR '', STR ''S02STR '', STR ''S03STR '', STR ''S04STR '', STR ''S05STR '', STR ''S06STR '', STR ''S07STR '', STR ''S08STR '']"
+  "expected_source_ids = [STR ''S01'', STR ''S02'', STR ''S03'', STR ''S04'', STR ''S05'', STR ''S06'', STR ''S07'', STR ''S08'']"
 
 definition source_inventory :: "source_record list" where
   "source_inventory =
-    [Source_Record STR ''S01STR ''
-       STR ''On the Theory of Problems and Their Solution SpacesSTR ''
-       STR ''Theophilus AgamaSTR '' STR ''2022-11-15STR '' 7
-       STR ''https://www.scienceopen.com/hosted-document?doi=10.14293/111.000/000051.v1STR ''
-       STR ''https://www.scienceopen.com/document_file/bdd67e97-0150-4050-8b0a-03e256372ebc/ScienceOpenPreprint/logic%20theory.pdfSTR ''
-       STR ''Foundational problem and solution spacesSTR '',
-     Source_Record STR ''S02STR ''
-       STR ''On the Topology of Problems and Their SolutionsSTR ''
-       STR ''Theophilus AgamaSTR '' STR ''2023-03-07STR '' 7
-       STR ''https://www.scienceopen.com/hosted-document?doi=10.14293/111.000/000058.v1STR ''
-       STR ''https://www.scienceopen.com/document_file/614ed3ab-a585-45d4-8e26-970e7c23be05/ScienceOpenPreprint/problem%20topology.pdfSTR ''
-       STR ''Separability and quotient spacesSTR '',
-     Source_Record STR ''S03STR ''
-       STR ''On the Time Complexity of Problem and Solution SpacesSTR ''
-       STR ''Theophilus AgamaSTR '' STR ''2024-09-07STR '' 6
-       STR ''https://mail.vixra.org/pdf/2409.0036v1.pdfSTR ''
-       STR ''viXra:2409.0036v1STR ''
-       STR ''Resolution and verification complexitySTR '',
-     Source_Record STR ''S04STR ''
-       STR ''Analysis on the Topology of Problem SpacesSTR ''
-       STR ''Theophilus AgamaSTR '' STR ''2024-10-19STR '' 7
-       STR ''https://www.vixra.org/pdf/2410.0112v1.pdfSTR ''
-       STR ''viXra:2410.0112v1STR ''
-       STR ''Topological constructionsSTR '',
-     Source_Record STR ''S05STR ''
-       STR ''On Maps Between Problem and Solution SpacesSTR ''
-       STR ''Theophilus AgamaSTR '' STR ''2024-12-01STR '' 5
-       STR ''https://www.vixra.org/pdf/2412.0001v1.pdfSTR ''
-       STR ''viXra:2412.0001v1STR ''
-       STR ''Maps and isotope frameworkSTR '',
-     Source_Record STR ''S06STR ''
-       STR ''A Progress on the P vs NP ProblemSTR ''
-       STR ''Theophilus AgamaSTR '' STR ''2024-12-19STR '' 13
-       STR ''https://mail.vixra.org/pdf/2412.0121v1.pdfSTR ''
-       STR ''viXra:2412.0121v1; user attachment pvsnp.pdfSTR ''
-       STR ''Target P versus NP manuscriptSTR '',
-     Source_Record STR ''S07STR ''
-       STR ''Problem TheorySTR ''
-       STR ''Theophilus AgamaSTR '' STR ''2024-12-17STR '' 24
-       STR ''https://www.vixra.org/pdf/2412.0103v1.pdfSTR ''
-       STR ''viXra:2412.0103v1STR ''
-       STR ''2024 consolidated predecessorSTR '',
-     Source_Record STR ''S08STR ''
-       STR ''Problem Theory and Application to the P vs NP ProblemSTR ''
-       STR ''Theophilus AgamaSTR '' STR ''2026-06-25STR '' 33
-       STR ''https://www.vixra.org/pdf/2412.0103v2.pdfSTR ''
-       STR ''viXra:2412.0103v2; Academia DOI 10.13140/RG.2.2.35010.34244STR ''
-       STR ''2026 revised consolidated manuscriptSTR '']"
+    [Source_Record STR ''S01''
+       STR ''On the Theory of Problems and Their Solution Spaces''
+       STR ''Theophilus Agama'' STR ''2022-11-15'' 7
+       STR ''https://www.scienceopen.com/hosted-document?doi=10.14293/111.000/000051.v1''
+       STR ''https://www.scienceopen.com/document_file/bdd67e97-0150-4050-8b0a-03e256372ebc/ScienceOpenPreprint/logic%20theory.pdf''
+       STR ''Foundational problem and solution spaces'',
+     Source_Record STR ''S02''
+       STR ''On the Topology of Problems and Their Solutions''
+       STR ''Theophilus Agama'' STR ''2023-03-07'' 7
+       STR ''https://www.scienceopen.com/hosted-document?doi=10.14293/111.000/000058.v1''
+       STR ''https://www.scienceopen.com/document_file/614ed3ab-a585-45d4-8e26-970e7c23be05/ScienceOpenPreprint/problem%20topology.pdf''
+       STR ''Separability and quotient spaces'',
+     Source_Record STR ''S03''
+       STR ''On the Time Complexity of Problem and Solution Spaces''
+       STR ''Theophilus Agama'' STR ''2024-09-07'' 6
+       STR ''https://mail.vixra.org/pdf/2409.0036v1.pdf''
+       STR ''viXra:2409.0036v1''
+       STR ''Resolution and verification complexity'',
+     Source_Record STR ''S04''
+       STR ''Analysis on the Topology of Problem Spaces''
+       STR ''Theophilus Agama'' STR ''2024-10-19'' 7
+       STR ''https://www.vixra.org/pdf/2410.0112v1.pdf''
+       STR ''viXra:2410.0112v1''
+       STR ''Topological constructions'',
+     Source_Record STR ''S05''
+       STR ''On Maps Between Problem and Solution Spaces''
+       STR ''Theophilus Agama'' STR ''2024-12-01'' 5
+       STR ''https://www.vixra.org/pdf/2412.0001v1.pdf''
+       STR ''viXra:2412.0001v1''
+       STR ''Maps and isotope framework'',
+     Source_Record STR ''S06''
+       STR ''A Progress on the P vs NP Problem''
+       STR ''Theophilus Agama'' STR ''2024-12-19'' 13
+       STR ''https://mail.vixra.org/pdf/2412.0121v1.pdf''
+       STR ''viXra:2412.0121v1; user attachment pvsnp.pdf''
+       STR ''Target P versus NP manuscript'',
+     Source_Record STR ''S07''
+       STR ''Problem Theory''
+       STR ''Theophilus Agama'' STR ''2024-12-17'' 24
+       STR ''https://www.vixra.org/pdf/2412.0103v1.pdf''
+       STR ''viXra:2412.0103v1''
+       STR ''2024 consolidated predecessor'',
+     Source_Record STR ''S08''
+       STR ''Problem Theory and Application to the P vs NP Problem''
+       STR ''Theophilus Agama'' STR ''2026-06-25'' 33
+       STR ''https://www.vixra.org/pdf/2412.0103v2.pdf''
+       STR ''viXra:2412.0103v2; Academia DOI 10.13140/RG.2.2.35010.34244''
+       STR ''2026 revised consolidated manuscript'']"
 
 fun nonempty_record :: "source_record ⇒ bool" where
   "nonempty_record (Source_Record i t a d p u l r) ⟷
