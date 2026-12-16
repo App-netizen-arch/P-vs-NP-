@@ -2,20 +2,23 @@
 
 Each mathematical research phase has a dedicated Isabelle theory and a corresponding Python verification track.
 
-## Phase 0 — build verified
+## Phase 0 — generated register consistency
 
-Phase 0 formalizes the finite S01–S08 source-ID datatype, the ordered eight-entry inventory, and the page-count function. It proves inventory length, distinctness, and the page-count sequence. It introduces no axioms for problem-space mathematics, complexity theory, isotopes, P, or NP.
+Phase0_Provenance.thy is generated from sources/source-manifest.json by python/generate_phase0_theory.py. CI uses --check to fail if the committed theory is stale relative to the validated JSON manifest. The theory proves the length, distinctness, order and page-count sequence of the finite source inventory. It introduces no axioms for problem-space mathematics, complexity theory, isotopes, P or NP.
 
-Full bibliographic strings, dates, URLs, identifiers, access notes, and research roles are stored in sources/source-manifest.json and structurally checked by the Python validator. The Isabelle theory is intentionally a small provenance model, not a formalization of the underlying papers.
+**Important boundary:** the theorem proves internal properties of the generated register. It does not establish that remote PDFs are authentic, that their metadata are correct, or that the papers' mathematical claims are valid. The Python baseline validator checks the manifest's structure and reviewed metadata; it does not fetch files.
 
-With Isabelle installed, run from the repository root:
+With Isabelle2025-2 installed, run from the repository root:
 
 ~~~bash
+python python/validate_source_manifest.py
+python -m unittest discover -s python/tests -v
+python python/generate_phase0_theory.py --check
 isabelle version
 isabelle build -D formal Problem_Space_Reconstruction
 ~~~
 
-The local execution environment used during Phase 0 did not contain an Isabelle executable. The pinned GitHub Actions build completed successfully with Isabelle2025-2 in run [#49749373483](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/49749373483).
+GitHub Actions is the authoritative recorded build environment for the pinned Isabelle session.
 
 ## Formalization policy
 
