@@ -10,8 +10,9 @@ begin
   does not define these encoders, a language, or a verifier.
 *)
 
-locale source_decision_bridge = problem_model +
-  fixes encode_problem :: "'problem => input_instance"
+locale source_decision_bridge =
+  fixes solves :: "'solution => 'problem => bool"
+    and encode_problem :: "'problem => input_instance"
     and encode_solution :: "'solution => certificate"
     and verifies :: verifier_relation
     and language :: decision_language
