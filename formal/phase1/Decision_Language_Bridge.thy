@@ -25,7 +25,7 @@ locale source_decision_bridge = problem_model +
 begin
 
 lemma source_solution_iff_verifier_certificate:
-  "(EX x. solves x y) <-> (EX w. verifies (encode_problem y) w"
+  "(EX x. solves x y) <-> (EX w. verifies (encode_problem y) w)"
   using solves_iff_encoded_verifier verifier_witness_has_source_solution
   by blast
 
