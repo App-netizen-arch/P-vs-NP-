@@ -1,7 +1,12 @@
 """Tests for the Phase 1 typed semantic model."""
+import sys
 import unittest
+from pathlib import Path
 
-from phase1_semantics import (
+PYTHON_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PYTHON_ROOT))
+
+from phase1_semantics import (  # noqa: E402
     Certificate,
     DecisionLanguage,
     EncodedInput,
