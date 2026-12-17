@@ -2,13 +2,13 @@ theory Phase0_Provenance
   imports Main
 begin
 
-text ‹
-Phase 0 formalization boundary:
-This theory records a finite list of source identifiers and stable locators.
-Its lemmas check only that the recorded identifiers are distinct and that
-the target identifier is associated with the target archive locator.
-No theorem about P, NP, algorithms, or the truth of the manuscript is stated.
-›
+(*
+  Phase 0 formalization boundary:
+  This theory records a finite list of source identifiers and stable locators.
+  Its lemmas check only that the recorded identifiers are distinct and that
+  the target identifier is associated with the target archive locator.
+  No theorem about P, NP, algorithms, or the truth of the manuscript is stated.
+*)
 
 datatype source_id =
     Target_Paper
