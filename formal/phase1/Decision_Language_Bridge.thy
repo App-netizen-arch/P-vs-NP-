@@ -1,5 +1,5 @@
 theory Decision_Language_Bridge
-  imports Decision_Language_Model
+  imports Decision_Language_Model Problem_Model
 begin
 
 (*
