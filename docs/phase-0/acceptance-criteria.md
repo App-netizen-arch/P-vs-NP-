@@ -17,7 +17,7 @@ Establish an auditable, reproducible record of the exact source corpus before in
 - [x] Separate source assertions from independently proved results.
 - [x] Implement strict source-manifest validation and automated tests.
 - [x] Add a small Isabelle/HOL provenance theory that checks the finite source-identifier inventory only.
-- [ ] Obtain a passing Python + Isabelle GitHub Actions run for the final Phase 0 commit.
+- [x] Obtain a passing Python + Isabelle GitHub Actions run for the Phase 0 implementation commit.
 
 ## Verification commands
 
@@ -33,4 +33,4 @@ Phase 0 is bibliographic and documentary. Its Isabelle theory checks only the co
 
 ## Current status
 
-Source recovery and documentary crosswalk are implemented. Phase certification remains pending the final CI run.
+Source recovery, documentary crosswalk, Python validation, and the Isabelle/HOL provenance session are complete. GitHub Actions run #49 passed both jobs on commit `2ba84c60bfaa7e32c4a853c4f460bc69e54d8f06`.

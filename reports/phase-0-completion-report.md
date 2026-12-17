@@ -46,9 +46,9 @@ The Isabelle theory defines a finite source-ID datatype and checks inventory siz
 
 - Source-document extraction: completed for both repository PDF and viXra v1 PDF.
 - Text-level source comparison: matching 13-page extracted text.
-- Python validator and tests: implemented; final execution is required in CI.
-- Isabelle theory: implemented; final session build is required in CI.
-- CI: configured with separate Python and Isabelle jobs; passing run must be checked against the final commit before Phase 0 is certified complete.
+- Python validator and tests: passed in GitHub Actions run #49; all seven unit tests passed.
+- Isabelle theory: passed the `P_vs_NP_Scaffold` session build using Isabelle2026 in GitHub Actions run #49.
+- CI: GitHub Actions run [#49](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50055733105) passed both jobs on implementation commit `2ba84c60bfaa7e32c4a853c4f460bc69e54d8f06`.
 
 ## Mathematical findings
 
@@ -58,4 +58,4 @@ The extracted text has OCR/layout artifacts in mathematical notation. Later audi
 
 ## Phase 0 verdict
 
-Source recovery and provenance documentation are complete. Phase 0's formal completion gate remains **pending** until the Python and Isabelle CI jobs pass on the final commit and the run is recorded. No P=NP conclusion is established.
+Source recovery and provenance documentation are complete. The Python validator, all seven tests, and the Isabelle2026 session build passed in GitHub Actions run #49. Phase 0 is **complete**. No P=NP conclusion is established.

@@ -4,7 +4,7 @@ This repository is a research workspace for a source-faithful reconstruction and
 
 ## Current state
 
-- **Phase 0:** source identity and provenance reconstructed; automated validation and Isabelle provenance checks are implemented. Phase certification remains contingent on the CI run recorded for the corresponding commit.
+- **Phase 0:** complete. Source provenance, the definition/theorem crosswalk, Python validation, and the Isabelle/HOL provenance theory passed GitHub Actions run #49.
 - **Mathematical status:** the manuscript's claim (P=NP) is an author claim, not an established result of this repository. No P-vs-NP theorem is claimed proved here.
 - Later phase directories remain scaffolding until their obligations are actually discharged.
 

@@ -17,7 +17,7 @@ Independently reconstruct and audit Theophilus Agama's *A Progress on the P vs N
 
 ## Phase 0 — Source recovery and provenance
 
-**Implementation status:** source corpus recovered and documented on the `phase-0/source-recovery` branch. The target was identified as viXra:2412.0121 v1. The repository's old `version-comparison-2412.0103.md` filename was a source-identity error: viXra:2412.0103 is *Problem Theory*, not the target P-vs-NP paper. The corrected record is `docs/phase-0/version-comparison-2412.0121.md`.
+**Implementation status:** complete on `phase-0/source-recovery`. The target was identified as viXra:2412.0121 v1. The repository's old `version-comparison-2412.0103.md` filename was a source-identity error: viXra:2412.0103 is *Problem Theory*, not the target P-vs-NP paper. The corrected record is `docs/phase-0/version-comparison-2412.0121.md`. Python validation and the Isabelle/HOL session both passed GitHub Actions run #49.
 
 Deliverables:
 - `docs/phase-0/source-register.md`
@@ -29,7 +29,7 @@ Deliverables:
 - Python manifest validator and tests
 - Isabelle provenance theory
 
-**Certification gate:** Phase 0 is complete only after Python tests, the Isabelle session build, and the corresponding GitHub Actions run pass. Phase 0 does not establish any mathematical claim in the paper.
+**Certification gate:** passed. GitHub Actions run #49 (commit `2ba84c60bfaa7e32c4a853c4f460bc69e54d8f06`) reports success for both the Python and Isabelle2026 jobs. Phase 0 does not establish any mathematical claim in the paper.
 
 ## Phase 1 — Formal semantic model
 
@@ -65,4 +65,4 @@ A phase requires inspected source material, Isabelle build evidence, executable 
 
 ## Current status
 
-Phase 0 implementation is in progress pending its automated verification gate. Phases 1–7 are not certified complete. No result for P versus NP is claimed.
+Phase 0 is complete and independently checked by the successful Python + Isabelle2026 CI run. Phases 1–7 are not certified complete. No result for P versus NP is claimed.
