@@ -1,4 +1,4 @@
-name: Scaffold checks
+name: Research verification
 
 on:
   push:
@@ -6,14 +6,27 @@ on:
   workflow_dispatch:
 
 jobs:
-  python-scaffold:
+  python:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Check Python syntax
+      - name: Compile Python sources
         run: python -m compileall -q python
-      - name: Run available tests
+      - name: Validate Phase 0 source manifest
+        run: python python/validate_source_manifest.py sources/source-manifest.json
+      - name: Run Python tests
         run: python -m unittest discover -s python/tests -v
+
+  isabelle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Isabelle/HOL session
+        run: |
+          docker run --rm \
+            -v "${{ github.workspace }}:/workspace" \
+            makarius/isabelle:Isabelle2026 \
+            build -D /workspace/formal P_vs_NP_Scaffold
