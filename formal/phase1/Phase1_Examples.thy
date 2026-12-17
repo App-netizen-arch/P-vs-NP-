@@ -29,7 +29,7 @@ lemma demo_problem_space:
 proof (rule set_eqI)
   fix V
   show "V \<in> demo.problem_space Whole_Problem Whole_Answer \<longleftrightarrow>
-        V = Component_Problem"
+        V \<in> {Component_Problem}"
     by (cases V) (simp_all add: demo.problem_space_def)
 qed
 
@@ -39,7 +39,7 @@ lemma demo_solution_space:
 proof (rule set_eqI)
   fix T
   show "T \<in> demo.solution_space Whole_Problem Whole_Answer \<longleftrightarrow>
-        T = Whole_Answer \<or> T = Component_Answer"
+        T \<in> {Whole_Answer, Component_Answer}"
     by (cases T) (simp_all add: demo.solution_space_def demo_problem_space)
 qed
 
