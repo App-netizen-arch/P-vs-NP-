@@ -24,7 +24,7 @@ Phase 1 must give explicit types and domains to problems, solutions, solving, su
 | P1-10 | Check whether the minimal typed interface entails Theorem 1.6. | Separate finite witness; do not assume Y in P_Y(X) in the Phase 1 locale. | Countermodel to minimal interface found; full source claim deferred to Phase 2 |
 | P1-11 | Give a source-faithful construction of induced-space membership. | Explicitly define which subproblems are required and which subsequent problems are "obtained"; justify it from printed source text without circularly assuming Prop. 1.1 or Thm. 1.6. | Open |
 | P1-12 | Bridge abstract source problems to encoded decision languages. | Supply a typed encoding/representation map and prove its preservation properties, or document that the source does not provide one. | Open |
-| P1-13 | Reproduce formal and executable checks. | Python unit tests, Isabelle2026 session build, and GitHub Actions on the Phase 1 branch. | Pending CI |
+| P1-13 | Reproduce formal and executable checks. | Python unit tests, Isabelle2026 session build, and GitHub Actions on the Phase 1 branch. | Passed | GitHub Actions run [#68](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50073661800) passed both jobs on commit `50ee907663b9bba4b12149fef9fc75b670f9daa0`: Python compilation, Phase 0 manifest validation, all 34 repository tests, and Isabelle2026 session `P_vs_NP_Scaffold`. |
 
 ## Formalization cautions
 

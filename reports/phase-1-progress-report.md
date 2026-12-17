@@ -35,7 +35,12 @@ The manuscript's opening definitions were inspected on the rendered public viXra
 
 ## Verification state
 
-The code and formal theories are committed for CI verification. Phase 1 is not complete: the exact construction of induced-space membership and the bridge to standard decision languages remain open.
+GitHub Actions run [#68](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50073661800) passed both jobs on commit `50ee907663b9bba4b12149fef9fc75b670f9daa0`:
+- Python compilation and Phase 0 source-manifest validation passed.
+- All 34 repository unit tests passed.
+- Isabelle2026 built the `P_vs_NP_Scaffold` session successfully, including the new Phase 1 theories.
+
+This validates the current formal statements and executable finite checks. It does not close the semantic obligations P1-11 or P1-12. Phase 1 is not complete: the exact construction of induced-space membership and the bridge to standard decision languages remain open.
 
 ## Mathematical boundary
 

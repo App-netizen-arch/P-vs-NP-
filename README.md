@@ -5,7 +5,7 @@ This repository is a research workspace for a source-faithful reconstruction and
 ## Current state
 
 - **Phase 0:** complete and merged into main. Its source records, corrected printed-page crosswalk, documentary-obligation ledger, 18 Python tests, and Isabelle/HOL provenance theory passed GitHub Actions run #56.
-- **Phase 1:** initial formal semantic model implemented on phase-1/formal-semantics; CI and the remaining source-interpretation obligations are pending. The audit records the 2022 predecessor's v1/v2 change in the self-membership statement.
+- **Phase 1:** initial formal semantic model implemented on `phase-1/formal-semantics`; Python (34 tests) and Isabelle2026 passed in GitHub Actions run #68. The semantic membership and decision-language bridge obligations remain open. The audit records the 2022 predecessor's v1/v2 change in the self-membership statement.
 - **Mathematical status:** the manuscript's claim (P=NP) is an author claim, not an established result of this repository. No P-vs-NP theorem is claimed proved.
 
 ## Rules
