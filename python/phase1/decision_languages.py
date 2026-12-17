@@ -115,5 +115,15 @@ def source_decision_bridge_is_exact(
             ):
                 return False
 
+        # Soundness on the supplied finite certificate pool: an accepted
+        # certificate must be the encoding of at least one source solution.
+        for certificate in certificate_values:
+            if verifier(encoded_problem, certificate) and not any(
+                (solution, problem) in solves
+                and solution_encodings[solution] == certificate
+                for solution in solution_values
+            ):
+                return False
+
     return True
 
