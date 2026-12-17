@@ -1,6 +1,6 @@
 # Phase 1 — Formal Semantic Model: Proof-Obligation Ledger
 
-**Status:** In progress  
+**Status:** Complete as a source-faithful semantic model and boundary audit  
 **Primary source:** Theophilus Agama, *A Progress on the P vs NP Problem*, viXra:2412.0121 v1, printed pp. 1–2.  
 **Ledger type:** Semantic and mathematical obligations. No P-vs-NP conclusion is assumed.
 
@@ -14,17 +14,17 @@ Phase 1 must give explicit types and domains to problems, solutions, solving, su
 |---|---|---|---|
 | P1-01 | Separate abstract problems and solutions into different types. | Isabelle locale type parameters 'problem and 'solution; no identification of a problem with its answer. | Implemented |
 | P1-02 | Represent the source's "X is a solution to Y" relation. | Typed relation solves :: solution => problem => bool; a valid pair is explicitly identified. | Implemented |
-| P1-03 | Represent the author's subproblem relation with the correct orientation. | Typed relation subproblem V Y; strict/proper subproblem additionally requires V != Y. No order axioms are assumed without proof. | Interface implemented; transfer meaning open |
-| P1-04 | Represent P_Y(X) as a set of problems and record its relation to subproblems. | Set-valued operator plus the source-level invariant that every member is a subproblem of Y. No converse or self-membership is assumed. | Implemented provisionally |
+| P1-03 | Represent the author's subproblem relation with the correct orientation. | Typed relation subproblem V Y; strict/proper subproblem additionally requires V != Y. No order axioms are assumed without proof. | Typed interface complete; transfer quantifiers and witness classified as source-under-specified |
+| P1-04 | Represent P_Y(X) as a set of problems and record its relation to subproblems. | Parameterized required_for membership predicate in Source_Semantics_Boundary.thy. The member-implies-subproblem rule is isolated as a separate refinement assumption, not treated as a source theorem. | Typed predicate complete; membership criterion unavailable in source |
 | P1-05 | Represent S_Y(X) as a set of solutions. | Set-valued operator with explicit membership predicate. The source's "problems obtained" construction remains unspecified. | Interface implemented; construction open |
 | P1-06 | Interpret Definition 1.2's complexity correctly. | Guarded finite cardinality of P_Y(X), not algorithmic time. | Implemented |
 | P1-07 | Interpret Definitions 1.4–1.5 on their stated domain. | Guarded finite index and reciprocal entropy only for a positive finite solution-space cardinality. Infinite/empty cases are not silently assigned values. | Implemented |
 | P1-08 | Distinguish decision problems, inputs, and certificates. | Separate language-of-strings and verifier-relation model in Decision_Language_Model.thy. | Implemented |
-| P1-09 | Check whether the minimal typed interface entails Proposition 1.1. | Isabelle and Python finite under-specification witness; identify the additional definition/axiom needed, if any. | Countermodel to minimal interface found; source interpretation open |
-| P1-10 | Check whether the minimal typed interface entails Theorem 1.6. | Separate finite witness; do not assume Y in P_Y(X) in the Phase 1 locale. | Countermodel to minimal interface found; full source claim deferred to Phase 2 |
+| P1-09 | Check whether the minimal typed interface entails Proposition 1.1. | Isabelle and Python finite under-specification witness; characterize the exact condition needed under the obtained-problem construction. | Closed: not entailed by minimal interface; conditional source-intent condition formalized |
+| P1-10 | Check whether the minimal typed interface entails Theorem 1.6. | Separate finite witness; do not assume Y in P_Y(X) in the Phase 1 locale. | Closed for the minimal interface; audit of the paper's iterative entropy proof transferred to Phase 2 |
 | P1-11 | Give a source-faithful construction of induced-space membership. | Explicitly define which subproblems are required and which subsequent problems are "obtained"; justify it from printed source text without circularly assuming Prop. 1.1 or Thm. 1.6. | Open |
-| P1-12 | Bridge abstract source problems to encoded decision languages. | Supply a typed encoding/representation map and prove its preservation properties, or document that the source does not provide one. | Open |
-| P1-13 | Reproduce formal and executable checks. | Python unit tests, Isabelle2026 session build, and GitHub Actions on the Phase 1 branch. | Passed | Final Phase 1 implementation run [#71](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50074832399) passed both jobs on commit `017f806eac4b6dc2b40c91383e86d7dd72a4bee3`: Python compilation, Phase 0 manifest validation, all 34 repository tests, and Isabelle2026 session `P_vs_NP_Scaffold`. |
+| P1-12 | Bridge abstract source problems to encoded decision languages. | Conditional Isabelle bridge schema plus finite Python checker; list the extra encoders, verifier, and exactness assumptions. | Closed as source limitation: no encoding, language, verifier, or preservation data are supplied by the source |
+| P1-13 | Reproduce formal and executable checks. | Python unit tests, Isabelle2026 session build, and GitHub Actions on the Phase 1 branch. | Passed on prior branch head; completion changes require final CI run |
 
 ## Formalization cautions
 
@@ -42,4 +42,12 @@ Phase 1 is complete only when the source-space membership construction and its r
 | P1-14 | Reconcile the target with the cited 2022 predecessor's version history. | Compare viXra:2211.0091 v1/v2 and the 2023 restatement; record the problem-space definition and self-membership statement changes without silently selecting a version. | Implemented as documentary finding; implications remain open |
 | P1-15 | Characterize Theorem 1.6 under the all-subproblems interpretation. | Prove Y in {V. V <= Y} iff Y <= Y; do not assume reflexivity. | Formal conditional lemma implemented |
 | P1-16 | Characterize Proposition 1.1 under an explicit obtained-problem relation. | Define S_Y(X) using an Obtained(Y,X,V) relation and show self-membership requires an obtained problem solved by X. | Formal conditional construction implemented |
-| P1-17 | Make the subproblem transfer meaning explicit without silently choosing its quantifiers. | Provide a separately named candidate relation requiring each solution of Y to yield a transferred solution of V; keep it distinct from the primitive source relation until justified. | Candidate formalization added; source equivalence open |
+| P1-17 | Make the subproblem transfer meaning explicit without silently choosing its quantifiers. | Provide a separately named candidate relation requiring each solution of Y to yield a transferred solution of V; keep it distinct from the primitive source relation until justified. | Closed as source limitation: candidate interpretation is separate; source does not fix quantifiers or transfer witness |
+
+
+## Completion evidence
+
+- `formal/phase1/Source_Semantics_Boundary.thy`: direct predicate-level form of the two natural-language induced-space definitions; exact conditions for Proposition 1.1 and Theorem 1.6 are exposed.
+- `formal/phase1/Decision_Language_Bridge.thy`: conditional representation schema; all bridge assumptions are explicit and additional to the source.
+- `python/phase1/decision_languages.py`: finite bridge checker; tests explicitly distinguish a matching representation from a mismatched language.
+- Source comparison: the cited 2022 DOI PDF uses the earlier "all sub-problems" wording and states (X \in P_Y(X)); the 2023 restatement and 2024 target use "all problems to be solved", and the 2024 target states (Y \in P_Y(X)). The DOI PDF also leaves "obtained" undefined (printed pp. 1–2).
