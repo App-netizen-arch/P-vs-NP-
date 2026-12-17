@@ -17,7 +17,7 @@ Independently reconstruct and audit Theophilus Agama's *A Progress on the P vs N
 
 ## Phase 0 — Source recovery and provenance
 
-**Implementation status:** documentary corrections applied on the phase-0/source-recovery branch; final certification awaits the correction commit's CI result. The target is viXra:2412.0121 v1. The previously confused viXra:2412.0103 record is the distinct paper *Problem Theory*, not the P-vs-NP target.
+**Implementation status:** complete on `phase-0/source-recovery`. The target is viXra:2412.0121 v1. The previously confused viXra:2412.0103 record is the distinct paper *Problem Theory*, not the P-vs-NP target. The repository snapshot SHA fields, rendered-page crosswalk locators, and Phase 0 documentary-obligation ledger have been corrected.
 
 Deliverables:
 - docs/phase-0/source-register.md
@@ -33,9 +33,9 @@ Deliverables:
 
 **Snapshot correction:** the inspected base commit is d7f2616df825b7cd75054451b292a5139b9eedf9; its actual root tree SHA is 1f2cd6cee559b3b2af49822c294660f61df4a6b8. These are separate Git objects and are recorded separately in the manifest and source register.
 
-**Crosswalk correction:** locators now use the printed PDF page numbers checked against rendered pages. Section 5.1 remains on printed p. 12.
+**Crosswalk correction:** locators use printed PDF page numbers checked against rendered pages, including spanning results: Proposition 2.2 on pp. 5–6, Proposition 2.3 on pp. 6–7, and Section 5.1 on p. 12.
 
-**CI history:** push run [#50](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50056017761) passed both jobs for the implementation head commit 587ddf14c0419b3e6d4714855d625b887f1ad1cb. PR run [#51](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50056225665) passed both jobs on the PR merge ref f54e1fb0623952d341f84a67e19ca535774eb083, which combined that head with the base branch. The documentation correction commit must pass its own CI gate before certification.
+**Final CI:** GitHub Actions run [#54](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50066334303) passed on final source-navigation commit `8d08ef1b43ff432f57b32b87121c3f069096f6ff`. Python compilation, source-manifest validation, all 18 unit tests, and the Isabelle2026 `P_vs_NP_Scaffold` session passed.
 
 **Scope boundary:** Phase 0 establishes source identity, provenance, and navigation only. It does not establish any mathematical claim in the paper.
 
@@ -73,4 +73,4 @@ A phase requires inspected source material, Isabelle build evidence where formal
 
 ## Current status
 
-Phase 0's correction set is implemented and awaiting its own CI gate. Phases 1–7 are not certified complete. No result for P versus NP is claimed.
+Phase 0 is complete on the correction branch. Phases 1–7 are not certified complete. No result for P versus NP is claimed.

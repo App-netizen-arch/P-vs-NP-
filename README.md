@@ -4,7 +4,7 @@ This repository is a research workspace for a source-faithful reconstruction and
 
 ## Current state
 
-- **Phase 0:** documentary source recovery and provenance are complete on the correction branch, subject to the correction commit's CI gate. The source register, printed-page crosswalk, source manifest, documentary-obligation ledger, Python validator, and Isabelle/HOL provenance theory are present.
+- **Phase 0:** complete on `phase-0/source-recovery`. The source register, corrected printed-page crosswalk, commit/tree provenance, documentary-obligation ledger, Python validator (18 tests), and Isabelle/HOL provenance theory passed GitHub Actions run #54.
 - **Mathematical status:** the manuscript's claim (P=NP) is an author claim, not an established result of this repository. No P-vs-NP theorem is claimed proved here.
 - Later phase directories remain scaffolding until their obligations are actually discharged.
 
@@ -37,7 +37,7 @@ This repository is a research workspace for a source-faithful reconstruction and
 - reports/: phase and final reports.
 - sources/: reviewed source manifest.
 
-A phase is complete only after its source analysis, formal build, Python checks, obligation ledger, report, and CI evidence are all reviewed.
+A phase is complete only after its source analysis, formal build, Python checks, obligation ledger, report, and CI evidence are all reviewed. Phase 0's ledger is documentary/provenance-focused; it does not certify a mathematical result.
 
 ## Phase 0 quick checks
 

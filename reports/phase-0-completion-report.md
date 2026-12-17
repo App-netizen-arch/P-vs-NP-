@@ -65,13 +65,15 @@ The validator is intentionally local and structural: it does not make network ca
 
 The Isabelle theory defines a finite source-ID datatype and checks inventory size, locator distinctness, and the two key target/disambiguation locators. It contains no P-vs-NP theorem and no assumptions intended to prove one.
 
-## Verification status before the correction commit
+## Final verification
 
 - Source-document extraction: completed for both repository PDF and viXra v1 PDF.
-- Text-level source comparison: matching 13-page extracted text.
-- Earlier implementation CI: push run [#50](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50056017761) passed both jobs for head commit 587ddf14c0419b3e6d4714855d625b887f1ad1cb.
-- Earlier PR integration CI: run [#51](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50056225665) passed both jobs on merge ref f54e1fb0623952d341f84a67e19ca535774eb083.
-- The correction commit's own Python + Isabelle CI result is required to close ledger item P0-12 and issue the unconditional Phase 0 certification.
+- Text-level source comparison: matching 13-page extracted text; byte identity is not claimed.
+- Git snapshot: inspected commit and root tree SHA are separately recorded and independently corroborated by GitHub's Git commit object.
+- Crosswalk: printed-page locators, including the spanning results Proposition 2.2 (pp. 5–6) and Proposition 2.3 (pp. 6–7), were corrected against rendered PDF pages.
+- Python: compile step, manifest validation, and all 18 unit tests passed.
+- Isabelle: the Isabelle2026 `P_vs_NP_Scaffold` session build passed.
+- Combined CI evidence: GitHub Actions run [#54](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50066334303) passed both jobs on final source-navigation commit `8d08ef1b43ff432f57b32b87121c3f069096f6ff`.
 
 ## Mathematical findings
 
@@ -81,4 +83,4 @@ The extracted text has OCR/layout artifacts in mathematical notation. Later audi
 
 ## Phase 0 verdict
 
-The documentary corrections have been applied, and the Phase 0 ledger records the remaining CI gate explicitly. Final certification is conditional on the correction commit passing the Python and Isabelle workflows. No P=NP conclusion is established.
+Phase 0 is **complete** against its documentary acceptance criteria. All ledger items P0-01 through P0-12 are closed, and the final correction commit passed both Python and Isabelle CI jobs in run #54. This certifies provenance, source navigation, documentary records, and reproducible scaffold checks only. It does not validate or establish the manuscript's mathematical argument or the claim P=NP.

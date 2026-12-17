@@ -19,7 +19,7 @@ Establish an auditable, reproducible record of the exact source corpus before in
 - [x] Implement strict source-manifest validation and automated tests, including malformed-type edge cases.
 - [x] Add a small Isabelle/HOL provenance theory that checks the finite source-identifier inventory only.
 - [x] Add the Phase 0 documentary-obligation ledger.
-- [ ] Obtain passing Python + Isabelle GitHub Actions evidence for the correction commit.
+- [x] Obtain passing Python + Isabelle GitHub Actions evidence for the final correction commit (run #54).
 
 ## Verification commands
 
@@ -37,4 +37,4 @@ The general roadmap requires a proof-obligation ledger for every phase. Phase 0'
 
 ## Current status
 
-The correction set has been committed to the existing PR branch. The earlier implementation checks passed in GitHub Actions runs #50 and #51. The correction commit must pass its own Python and Isabelle CI checks before unconditional Phase 0 certification.
+The correction set is committed to the existing PR branch. GitHub Actions run [#54](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50066334303) passed on final source-navigation commit `8d08ef1b43ff432f57b32b87121c3f069096f6ff`: Python compilation, manifest validation, all 18 unit tests, and the Isabelle2026 session build. The Phase 0 acceptance gate is passed.
