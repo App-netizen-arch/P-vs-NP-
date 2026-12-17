@@ -5,7 +5,7 @@ This repository is a research workspace for a source-faithful reconstruction and
 ## Current state
 
 - **Phase 0:** complete and merged into main. Its source records, corrected printed-page crosswalk, documentary-obligation ledger, 18 Python tests, and Isabelle/HOL provenance theory passed GitHub Actions run #56.
-- **Phase 1:** complete as a formal semantic interface and source-boundary audit on `phase-1/formal-semantics`. New Isabelle theories expose the undefined `required_for` and `obtained` predicates and give a conditional bridge to decision languages; finite Python checks test proposed encodings. The cited 2022 DOI version, later viXra replacement, 2023 restatement, and 2024 target are compared separately. The source does not supply unique induced-space membership rules or an encoding/verifier map. Completion CI is pending on the updated PR head.
+- **Phase 1:** complete and CI-verified on `phase-1/formal-semantics`. GitHub Actions push run [#111](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50079079166) and PR run [#112](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50079085001) passed Python compilation, manifest validation, all 37 repository tests, and Isabelle2026 on code commit `dedb89146c8cb02b2f2b4e11dc7720efef071fa5`. New Isabelle theories expose the undefined `required_for` and `obtained` predicates and give a conditional bridge to decision languages; finite Python checks test proposed encodings. The source does not supply unique induced-space membership rules or an encoding/verifier map.
 - **Mathematical status:** the manuscript's claim (P=NP) is an author claim, not an established result of this repository. No P-vs-NP theorem is claimed proved.
 
 ## Rules
