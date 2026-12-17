@@ -8,17 +8,17 @@ datatype demo_solution = Whole_Answer | Component_Answer
 fun demo_solves :: "demo_solution \<Rightarrow> demo_problem \<Rightarrow> bool" where
   "demo_solves Whole_Answer Whole_Problem = True"
 | "demo_solves Component_Answer Component_Problem = True"
-| "_ _ = False"
+| "demo_solves _ _ = False"
 
 fun demo_furnishes :: "demo_problem \<Rightarrow> demo_problem \<Rightarrow> bool" where
   "demo_furnishes Whole_Problem Component_Problem = True"
-| "_ _ = False"
+| "demo_furnishes _ _ = False"
 
 fun demo_required_for ::
   "demo_problem \<Rightarrow> demo_solution \<Rightarrow> demo_problem \<Rightarrow> bool"
 where
   "demo_required_for Whole_Problem Whole_Answer Component_Problem = True"
-| "_ _ _ = False"
+| "demo_required_for _ _ _ = False"
 
 interpretation demo: abstract_problem_model
   demo_solves demo_furnishes demo_required_for
@@ -38,7 +38,7 @@ lemma demo_component_is_subproblem:
   by (simp add: demo.subproblem_of_def)
 
 lemma demo_subproblem_relation_is_not_reflexive:
-  "¬ demo.subproblem_of Whole_Problem Whole_Problem"
+  "\<not> demo.subproblem_of Whole_Problem Whole_Problem"
   by (simp add: demo.subproblem_of_def)
 
 lemma demo_provided_solution_belongs_to_solution_space:
