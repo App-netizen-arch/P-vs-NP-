@@ -23,7 +23,7 @@ The target is viXra:2412.0121 v1. The previously confused viXra:2412.0103 record
 
 ## Phase 1 — Formal semantic model
 
-**Status:** initial formal semantic interface implemented on `phase-1/formal-semantics`; the implementation CI gate passed in run [#68](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50073661800) on commit `50ee907663b9bba4b12149fef9fc75b670f9daa0`. The remaining source-interpretation obligations are still open.
+**Status:** initial formal semantic interface implemented on `phase-1/formal-semantics`. GitHub Actions run [#71](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50074832399) passed Python compilation, manifest validation, all 34 repository tests, and the Isabelle2026 session on commit `017f806eac4b6dc2b40c91383e86d7dd72a4bee3`. The remaining source-interpretation obligations are still open.
 
 Deliverables:
 - formal/phase1/Problem_Model.thy

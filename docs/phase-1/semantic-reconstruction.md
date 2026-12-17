@@ -30,11 +30,11 @@ The Isabelle theories under formal/phase1/ separate the following types and obje
 - problem_space y x represents P_Y(X) as a set of problems.
 - solution_space y x represents S_Y(X) as a set of solutions.
 
-The only structural membership condition currently formalized is:
+The working locale uses one provisional structural membership condition:
 
     v in problem_space y x  ==>  subproblem v y
 
-This reflects the source's identification of members of an induced problem space as subproblems. It does not impose the converse, reflexivity, transitivity, or the membership of y itself.
+This is an explicit model assumption, not a theorem derived from the prose. It does not impose the converse, reflexivity, transitivity, or membership of y itself. Whether the target's phrase "all problems to be solved" entails this exact condition remains part of the source-semantics audit.
 
 The source statements
 
