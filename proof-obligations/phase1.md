@@ -37,3 +37,8 @@ Phase 1 must give explicit types and domains to problems, solutions, solving, su
 ## Exit condition
 
 Phase 1 is complete only when the source-space membership construction and its relationship to the standard encoded decision-language model have been resolved or formally documented as unbridgeable from the source. Every additional axiom must be listed, justified by a source locator, and kept separate from the author's original statements. No P=NP theorem is claimed in this phase.
+
+
+| P1-14 | Reconcile the target with the cited 2022 predecessor's version history. | Compare viXra:2211.0091 v1/v2 and the 2023 restatement; record the problem-space definition and self-membership statement changes without silently selecting a version. | Implemented as documentary finding; implications remain open |
+| P1-15 | Characterize Theorem 1.6 under the all-subproblems interpretation. | Prove Y in {V. V <= Y} iff Y <= Y; do not assume reflexivity. | Formal conditional lemma implemented |
+| P1-16 | Characterize Proposition 1.1 under an explicit obtained-problem relation. | Define S_Y(X) using an Obtained(Y,X,V) relation and show self-membership requires an obtained problem solved by X. | Formal conditional construction implemented |

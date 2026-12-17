@@ -45,6 +45,13 @@
       "title": "On the theory of problems and their solution spaces",
       "authors": ["Theophilus Agama"],
       "locator": "https://doi.org/10.14293/111.000/000051.v1",
+      "alternate_locator": "https://vixra.org/abs/2211.0091",
+      "archive_current_version": "v2",
+      "archive_version_history": [
+        "v1 submitted 2022-11-15 17:26:39",
+        "v2 replaced 2022-12-12 14:00:40"
+      ],
+      "archive_version_note": "The viXra archive says an important correction was made to the problem-space definition. The v1-to-v2 change also changes Theorem 2.6 from X in P_Y(X) to Y in P_Y(X).",
       "version": "v1",
       "source_status": "preprint_record",
       "published_date": "2022-11-15",

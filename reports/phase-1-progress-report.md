@@ -40,3 +40,16 @@ The code and formal theories are committed for CI verification. Phase 1 is not c
 ## Mathematical boundary
 
 No proof or disproof of P=NP is claimed. No polynomial-time verifier or algorithm has been established. The next phase of work must resolve the open semantic obligations without silently strengthening the source.
+
+
+## Predecessor version finding
+
+The 2022 predecessor viXra:2211.0091 has v1 (15 November 2022) and v2 (12 December 2022). The archive notes a problem-space definition correction. The inspected PDFs show that v1 states X ∈ P_Y(X), while v2 changes this to Y ∈ P_Y(X); Definition 2.1 is also rewritten from “all sub-problems” to “all problems to be solved”. The 2024 target uses the v2 statement form. The target bibliography cites DOI 10.14293/111.000/000051.v1, so the exact relationship between that DOI version and the later viXra replacement remains a version-provenance question.
+
+## Conditional semantic interpretations
+
+The Isabelle formalization now provides:
+- an all-subproblems construction, for which target self-membership is equivalent to reflexivity of the subproblem relation;
+- an obtained-problem relation construction for S_Y(X), for which X ∈ S_Y(X) requires an obtained problem that X solves.
+
+Neither reflexivity nor the required obtained-problem condition is assumed. The formal models expose those assumptions explicitly.

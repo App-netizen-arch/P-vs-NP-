@@ -95,3 +95,32 @@ Finite tests are consistency and counterexample-search tools. They cannot establ
 ## 7. Phase 1 boundary
 
 This phase does not prove or disprove P=NP. It creates a typed semantic interface and isolates exactly which connections still need justification. The next work is to decide, from the source text, whether a defensible membership construction can be formalized for P_Y(X) and S_Y(X), and whether the author's abstract objects can be mapped to standard encoded decision problems without adding assumptions not present in the manuscript.
+
+
+## 8. Predecessor-paper version history and statement drift
+
+The target cites the 2022 work *On the theory of problems and their solution spaces* as reference [2]. The related viXra archive entry is [viXra:2211.0091](https://vixra.org/abs/2211.0091). Its history lists v1 submitted 15 November 2022 and v2 replaced 12 December 2022. The archive comment explicitly notes that an important correction was made to the problem-space definition.
+
+A comparison of the two public PDFs reveals a material change:
+
+| Item | viXra v1 (15 Nov 2022) | viXra v2 (12 Dec 2022) |
+|---|---|---|
+| Definition 2.1 | Describes P_Y(X) using “all sub-problems” of the problem to be solved. | Describes P_Y(X) as the collection of “all problems to be solved” to provide X for Y. |
+| Theorem 2.6 | States X ∈ P_Y(X). | States Y ∈ P_Y(X). |
+
+In both versions, Definition 2.3 describes S_Y(X) using solutions to problems “obtained” after providing X to Y, and Proposition 2.1 states X ∈ S_Y(X) by virtue of that definition.
+
+The 2023 paper *On the topology of problems and their solutions* restates the problem space as the collection of problems to be solved to provide X for Y and defines V ≤ Y by solution transfer. The 2024 target uses this corrected problem-space wording and its Theorem 1.6 states Y ∈ P_Y(X), matching the v2 form of the 2022 predecessor.
+
+This matters for faithful reconstruction: v1's statement X ∈ P_Y(X) is type-inconsistent with its own declared categories (X is called a solution, while P_Y(X) is a set of problems), unless a further identification or coercion is supplied. v2 changes the theorem to Y ∈ P_Y(X), which at least has matching problem/set element types. This is a record of statement drift, not a conclusion about the author's intent.
+
+The target bibliography cites DOI 10.14293/111.000/000051.v1. The presence of a later viXra v2 replacement does not establish that the target author intended to cite or rely on that later version. The relationship between those publication records must remain explicit in subsequent audit work.
+
+## 9. Conditional constructions now available
+
+The formal model keeps the exact source-space membership operators abstract, but provides two inspectable constructions:
+
+1. An all-subproblems interpretation, P_Y(X) = {V | V ≤ Y}. Under this interpretation, Y ∈ P_Y(X) is equivalent to Y ≤ Y, i.e. reflexivity of the subproblem relation. The formal theory proves this equivalence but does not assume reflexivity.
+2. A generated solution-space interpretation, S_Y(X) = {T | there exists V such that Obtained(Y,X,V) and T solves V}. Under this interpretation, X ∈ S_Y(X) is equivalent to the existence of an obtained problem V that X solves. If V = Y is among the obtained problems, and X solves Y, then Proposition 1.1 follows. The source does not define the Obtained relation or explicitly establish this condition.
+
+These are conditional interpretations, not replacements for the source definitions. They isolate the missing semantic data without smuggling the desired propositions in as axioms.

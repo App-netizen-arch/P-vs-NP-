@@ -37,7 +37,7 @@ Deliverables:
 - proof-obligations/phase1.md
 - reports/phase-1-progress-report.md
 
-The source's abstract problems and solutions are separate typed objects. The induced spaces are kept as set-valued operators because the opening definitions do not yet provide a complete membership construction. The source's "complexity" and "index" are represented as cardinalities, not running-time functions. The standard decision-language/certificate model is separate and does not yet claim polynomial verifier bounds.
+The source's abstract problems and solutions are separate typed objects. The induced spaces are kept as set-valued operators because the opening definitions do not yet provide a complete membership construction. Conditional all-subproblems and obtained-problem interpretations are also formalized without assuming reflexivity or Proposition 1.1. The 2022 predecessor v1/v2 difference is recorded: v1 states X in P_Y(X), while v2 and the 2024 target state Y in P_Y(X). The source's "complexity" and "index" are represented as cardinalities, not running-time functions. The standard decision-language/certificate model is separate and does not yet claim polynomial verifier bounds.
 
 **Open obligations:** justify the exact members of P_Y(X) and S_Y(X), test Proposition 1.1 without assuming it, and either prove a source-faithful bridge to encoded decision languages or document that the manuscript does not provide one. Phase 1 does not assume Theorem 1.6 or any P-vs-NP conclusion.
 

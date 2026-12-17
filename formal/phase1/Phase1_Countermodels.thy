@@ -31,7 +31,7 @@ definition toy_problem_space ::
   "toy_problem_space y x = {}"
 
 interpretation empty_space_model:
-  induced_space_model toy_solves toy_subproblem toy_solution_space toy_problem_space
+  induced_space_model toy_solves toy_subproblem toy_problem_space toy_solution_space
   by unfold_locales (simp add: toy_problem_space_def)
 
 lemma toy_pair_is_a_solution_pair:
