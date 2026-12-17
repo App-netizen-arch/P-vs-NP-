@@ -1,9 +1,12 @@
 """Tests for the Phase 0 provenance manifest validator."""
 import copy
 import json
+import sys
 import unittest
 from pathlib import Path
 
+PYTHON_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PYTHON_ROOT))
 from validate_source_manifest import validate_manifest
 
 
