@@ -43,7 +43,7 @@ lemma reciprocal_entropy_defined_iff:
 lemma reciprocal_entropy_requires_finite_positive_index:
   assumes "reciprocal_entropy A = Some e"
   shows "finite A & card A > 0"
-  using assms by (auto simp: reciprocal_entropy_def)
+  using assms by (auto simp: reciprocal_entropy_def split: if_splits)
 
 locale induced_space_model =
   fixes solves :: "'solution => 'problem => bool"
@@ -105,8 +105,7 @@ lemma solution_space_index_finite:
 lemma solution_space_entropy_domain:
   assumes "solution_space_entropy y x = Some e"
   shows "finite (solution_space y x) & card (solution_space y x) > 0"
-  using assms
-  by (simp add: solution_space_entropy_def reciprocal_entropy_defined_iff)
+  using assms by (auto simp: solution_space_entropy_def reciprocal_entropy_def split: if_splits)
 
 lemma proposition_1_1_is_separate_membership_claim:
   "proposition_1_1_statement y x \<longleftrightarrow> x : solution_space y x"
