@@ -1,5 +1,5 @@
 theory Source_Semantics_Boundary
-  imports Solution_Model Subproblem_Relation
+  imports Problem_Model
 begin
 
 (*
@@ -11,8 +11,10 @@ begin
   inventing membership rules for them.
 *)
 
-locale source_induced_space = problem_model +
-  fixes required_for :: "'problem => 'problem => 'solution => bool"
+locale source_induced_space =
+  fixes solves :: "'solution => 'problem => bool"
+    and subproblem :: "'problem => 'problem => bool"
+    and required_for :: "'problem => 'problem => 'solution => bool"
     and obtained :: "'problem => 'solution => 'problem => bool"
 begin
 
@@ -37,7 +39,8 @@ lemma theorem_1_6_exact_missing_condition:
   by (simp add: source_problem_space_member_iff)
 
 lemma proposition_1_1_exact_missing_condition:
-  "x : source_solution_space y x <-> (EX v. obtained y x v & solves x v)"
+  "x : source_solution_space y x
+   <-> (EX v. obtained y x v & solves x v)"
   by (simp add: source_solution_space_member_iff)
 
 lemma proposition_1_1_if_original_problem_is_obtained:
