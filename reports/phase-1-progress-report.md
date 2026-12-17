@@ -80,7 +80,12 @@ The Phase 1 ledger `proof-obligations/phase1.md` records each obligation and its
 
 ## 5. Verification
 
-The earlier implementation passed GitHub Actions run [#73](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50075385854) on PR head `a49ec9686cd2c78bb8b10635d81331f8b6202b80`, with both Python and Isabelle2026 jobs successful. The completion additions in this report are subject to a fresh CI run; the final report and ledger will be updated with that run's result before Phase 1 is marked verified on the PR head.
+GitHub Actions passed both jobs on the completed code commit `dedb89146c8cb02b2f2b4e11dc7720efef071fa5`:
+
+- Push run [#111](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50079079166): Python compilation, Phase 0 manifest validation, all 37 repository unit tests, and Isabelle2026 all succeeded.
+- Pull-request run [#112](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50079085001): the same Python and Isabelle2026 jobs all succeeded.
+
+The code commit contains the completed source-boundary and conditional bridge theories. Later commits in this branch are documentation-only status updates. The PR remains a draft and has not been merged.
 
 ## 6. Mathematical boundary
 
