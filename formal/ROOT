@@ -10,10 +10,12 @@ session P_vs_NP_Scaffold = HOL +
     phase6
   theories
     Phase0_Provenance
+    Decision_Language_Model
     Problem_Model
     Solution_Model
     Subproblem_Relation
     Induced_Spaces
+    Phase1_Examples
     Reducibility
     Regularity
     Separability

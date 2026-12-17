@@ -1,0 +1,48 @@
+theory Phase1_Examples
+  imports Induced_Spaces
+begin
+
+datatype demo_problem = Whole_Problem | Component_Problem | Unrelated_Problem
+datatype demo_solution = Whole_Answer | Component_Answer
+
+fun demo_solves :: "demo_solution ⇒ demo_problem ⇒ bool" where
+  "demo_solves Whole_Answer Whole_Problem = True"
+| "demo_solves Component_Answer Component_Problem = True"
+| "_ _ = False"
+
+fun demo_furnishes :: "demo_problem ⇒ demo_problem ⇒ bool" where
+  "demo_furnishes Whole_Problem Component_Problem = True"
+| "_ _ = False"
+
+fun demo_required_for ::
+  "demo_problem ⇒ demo_solution ⇒ demo_problem ⇒ bool"
+where
+  "demo_required_for Whole_Problem Whole_Answer Component_Problem = True"
+| "_ _ _ = False"
+
+interpretation demo: abstract_problem_model
+  demo_solves demo_furnishes demo_required_for
+  by unfold_locales
+
+lemma demo_problem_space:
+  "demo.problem_space Whole_Problem Whole_Answer = {Component_Problem}"
+  by (simp add: demo.problem_space_def)
+
+lemma demo_solution_space:
+  "demo.solution_space Whole_Problem Whole_Answer =
+     {Whole_Answer, Component_Answer}"
+  by (auto simp: demo.solution_space_def demo.problem_space_def)
+
+lemma demo_component_is_subproblem:
+  "demo.subproblem_of Component_Problem Whole_Problem"
+  by (simp add: demo.subproblem_of_def)
+
+lemma demo_subproblem_relation_is_not_reflexive:
+  "¬ demo.subproblem_of Whole_Problem Whole_Problem"
+  by (simp add: demo.subproblem_of_def)
+
+lemma demo_provided_solution_belongs_to_solution_space:
+  "Whole_Answer ∈ demo.solution_space Whole_Problem Whole_Answer"
+  by (simp add: demo.solution_space_def)
+
+end
