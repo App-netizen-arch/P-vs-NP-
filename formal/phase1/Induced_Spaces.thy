@@ -5,16 +5,15 @@ begin
 (*
   Definitions 1.1-1.5 (printed pp. 1-2).
 
-  P_Y(X) and S_Y(X) are modelled as set-valued operators. The source says
-  that members of P_Y(X) are subproblems of Y; this is recorded as the one
-  membership invariant used by Proposition 1.2's proof. We do not assume
-  Y : P_Y(X) (Theorem 1.6), nor X : S_Y(X) (Proposition 1.1). They remain
-  separately testable claims.
+  The induced-space operators remain explicit parameters. The only structural
+  invariant imposed on P_Y(X) is that each member is a subproblem of Y.
+  Proposition 1.1 (X in S_Y(X)) and Theorem 1.6 (Y in P_Y(X)) are not added
+  as axioms.
 
-  Complexity and index are cardinalities, not running times. The source
-  does not define how infinite cardinalities are converted into real numbers
-  for its entropy expression. The finite-cardinality interface below
-  returns None outside its justified domain.
+  Complexity and index are set cardinalities, not running-time functions.
+  Since Isabelle's real numbers do not represent arbitrary infinite
+  cardinalities, reciprocal entropy is defined only for finite, nonempty
+  solution spaces.
 *)
 
 definition finite_cardinality :: "'a set => nat option" where
@@ -23,7 +22,7 @@ definition finite_cardinality :: "'a set => nat option" where
 
 definition reciprocal_entropy :: "'a set => real option" where
   "reciprocal_entropy A =
-    (if finite A \<and> card A > 0
+    (if finite A & card A > 0
      then Some (inverse (real (card A)))
      else None)"
 
@@ -33,28 +32,29 @@ lemma finite_cardinality_finite:
   using assms by (simp add: finite_cardinality_def)
 
 lemma finite_cardinality_infinite:
-  assumes "\<not> finite A"
+  assumes "~ finite A"
   shows "finite_cardinality A = None"
   using assms by (simp add: finite_cardinality_def)
 
 lemma reciprocal_entropy_defined_iff:
-  "reciprocal_entropy A \<noteq> None \<longleftrightarrow> finite A \<and> card A > 0"
+  "reciprocal_entropy A ~= None <-> finite A & card A > 0"
   by (auto simp: reciprocal_entropy_def)
 
 lemma reciprocal_entropy_requires_finite_positive_index:
   assumes "reciprocal_entropy A = Some e"
-  shows "finite A \<and> card A > 0"
+  shows "finite A & card A > 0"
   using assms by (auto simp: reciprocal_entropy_def)
 
-locale induced_space_model = solution_model +
+locale induced_space_model = problem_model +
   fixes problem_space :: "'problem => 'solution => 'problem set"
+    and solution_space :: "'problem => 'solution => 'solution set"
   assumes problem_space_members_are_subproblems:
-    "v \<in> problem_space y x \<Longrightarrow> subproblem v y"
+    "v : problem_space y x ==> subproblem v y"
 begin
 
 definition problem_space_member ::
   "'problem => 'solution => 'problem => bool" where
-  "problem_space_member y x v \<longleftrightarrow> v \<in> problem_space y x"
+  "problem_space_member y x v <-> v : problem_space y x"
 
 definition problem_space_complexity ::
   "'problem => 'solution => nat option" where
@@ -71,16 +71,20 @@ definition solution_space_entropy ::
   "solution_space_entropy y x =
     reciprocal_entropy (solution_space y x)"
 
+definition proposition_1_1_statement ::
+  "'problem => 'solution => bool" where
+  "proposition_1_1_statement y x <-> x : solution_space y x"
+
 definition theorem_1_6_statement ::
   "'problem => 'solution => bool" where
-  "theorem_1_6_statement y x \<longleftrightarrow> y \<in> problem_space y x"
+  "theorem_1_6_statement y x <-> y : problem_space y x"
 
 lemma problem_space_member_iff:
-  "problem_space_member y x v \<longleftrightarrow> v \<in> problem_space y x"
+  "problem_space_member y x v <-> v : problem_space y x"
   by (simp add: problem_space_member_def)
 
 lemma problem_space_member_is_subproblem:
-  assumes "v \<in> problem_space y x"
+  assumes "v : problem_space y x"
   shows "subproblem v y"
   using assms problem_space_members_are_subproblems by blast
 
@@ -98,13 +102,22 @@ lemma solution_space_index_finite:
 
 lemma solution_space_entropy_domain:
   assumes "solution_space_entropy y x = Some e"
-  shows "finite (solution_space y x) \<and> card (solution_space y x) > 0"
+  shows "finite (solution_space y x) & card (solution_space y x) > 0"
   using assms
   by (simp add: solution_space_entropy_def reciprocal_entropy_defined_iff)
 
-lemma theorem_1_6_is_a_separate_claim:
-  "theorem_1_6_statement y x \<longleftrightarrow> y \<in> problem_space y x"
+lemma proposition_1_1_is_separate_membership_claim:
+  "proposition_1_1_statement y x <-> x : solution_space y x"
+  by (simp add: proposition_1_1_statement_def)
+
+lemma theorem_1_6_is_separate_membership_claim:
+  "theorem_1_6_statement y x <-> y : problem_space y x"
   by (simp add: theorem_1_6_statement_def)
+
+lemma theorem_1_6_under_all_subproblems_interpretation:
+  assumes "problem_space y x = all_subproblems_space subproblem y"
+  shows "theorem_1_6_statement y x <-> subproblem y y"
+  using assms by (simp add: theorem_1_6_statement_def all_subproblems_space_member_iff)
 
 end
 

@@ -14,6 +14,7 @@ from phase1.source_semantics import (  # noqa: E402
 from phase1.decision_languages import (  # noqa: E402
     certificate_represents_language_on_finite_domain,
     has_certificate,
+    solutions_to_obtained_problems,
 )
 
 
@@ -126,6 +127,20 @@ class DecisionLanguageTests(unittest.TestCase):
                 language, instances, certificates, verifier
             )
         )
+
+    def test_solution_to_original_problem_is_in_derived_space_if_it_is_obtained(self):
+        solves = frozenset({("X", "Y")})
+        result = solutions_to_obtained_problems(
+            frozenset({"Y"}), solves
+        )
+        self.assertIn("X", result)
+
+    def test_solution_to_original_problem_is_not_automatically_in_derived_space(self):
+        solves = frozenset({("X", "Y")})
+        result = solutions_to_obtained_problems(
+            frozenset(), solves
+        )
+        self.assertNotIn("X", result)
 
 
 if __name__ == "__main__":
