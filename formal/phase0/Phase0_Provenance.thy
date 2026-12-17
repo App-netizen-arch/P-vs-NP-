@@ -19,7 +19,7 @@ datatype source_id =
   | Topology_Analysis_2024
   | Maps_2024
 
-fun source_locator :: "source_id \\<Rightarrow> string" where
+fun source_locator :: "source_id \<Rightarrow> string" where
   "source_locator Target_Paper = ''https://vixra.org/abs/2412.0121''"
 | "source_locator Problem_Theory_Disambiguation = ''https://vixra.org/abs/2412.0103''"
 | "source_locator Topology_2023 = ''https://doi.org/10.14293/111.000/000058.v1''"
