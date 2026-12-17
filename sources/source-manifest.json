@@ -1,5 +1,112 @@
 {
-  "status": "placeholder",
-  "note": "Initial scaffold only; reconstruct and review source metadata before use.",
-  "sources": []
+  "schema_version": 1,
+  "status": "reviewed",
+  "review_date": "2026-12-17",
+  "repository_snapshot": {
+    "repository": "App-netizen-arch/P-vs-NP-",
+    "branch": "main",
+    "tree_sha": "d7f2616df825b7cd75054451b292a5139b9eedf9"
+  },
+  "sources": [
+    {
+      "id": "target-vixra-2412.0121-v1",
+      "role": "primary",
+      "title": "A Progress on the P vs NP Problem",
+      "authors": ["Theophilus Agama"],
+      "locator": "https://vixra.org/abs/2412.0121",
+      "version": "v1",
+      "source_status": "preprint_repository_record",
+      "printed_date": "2024-12-19",
+      "submitted_at": "2024-12-20T00:42:02",
+      "pages": 13,
+      "local_copy": {
+        "path": "docs/papers/pvsnp.pdf",
+        "bytes": 258073,
+        "git_blob_sha1": "34f5175925567035d2ab0930e9c6ce47773f8b2e"
+      },
+      "comparison": "Repository PDF and public v1 PDF yielded matching 13-page extracted text; binary identity was not tested."
+    },
+    {
+      "id": "support-topology-2023",
+      "role": "supporting_reference",
+      "title": "On the topology of problems and their solutions",
+      "authors": ["Theophilus Agama"],
+      "locator": "https://doi.org/10.14293/111.000/000058.v1",
+      "alternate_locator": "https://vixra.org/abs/2303.0051",
+      "version": "v1",
+      "source_status": "preprint_record",
+      "published_date": "2023-03-07",
+      "target_reference_number": 1
+    },
+    {
+      "id": "support-theory-2022",
+      "role": "supporting_reference",
+      "title": "On the theory of problems and their solution spaces",
+      "authors": ["Theophilus Agama"],
+      "locator": "https://doi.org/10.14293/111.000/000051.v1",
+      "version": "v1",
+      "source_status": "preprint_record",
+      "published_date": "2022-11-15",
+      "target_reference_number": 2
+    },
+    {
+      "id": "support-time-complexity-2024",
+      "role": "supporting_reference",
+      "title": "On the time complexity of problem and solution spaces",
+      "authors": ["Theophilus Agama"],
+      "locator": "https://vixra.org/abs/2409.0036",
+      "version": "v1",
+      "source_status": "preprint_repository_record",
+      "submitted_date": "2024-09-07",
+      "pages": 6,
+      "target_reference_number": 3
+    },
+    {
+      "id": "support-topology-analysis-2024",
+      "role": "supporting_reference",
+      "title": "Analysis on the topology of problem spaces",
+      "authors": ["Theophilus Agama"],
+      "locator": "https://vixra.org/abs/2410.0112",
+      "version": "v1",
+      "source_status": "preprint_repository_record",
+      "submitted_date": "2024-10-19",
+      "pages": 7,
+      "target_reference_number": 4
+    },
+    {
+      "id": "support-maps-2024",
+      "role": "supporting_reference",
+      "title": "On maps between problem and solution spaces",
+      "authors": ["Theophilus Agama"],
+      "locator": "https://vixra.org/abs/2412.0001",
+      "version": "v1",
+      "source_status": "preprint_repository_record",
+      "submitted_date": "2024-12-01",
+      "pages": 5,
+      "target_reference_number": 5
+    },
+    {
+      "id": "disambiguation-vixra-2412.0103",
+      "role": "disambiguation",
+      "title": "Problem Theory",
+      "authors": ["Theophilus Agama"],
+      "locator": "https://vixra.org/abs/2412.0103",
+      "version": "v2",
+      "source_status": "distinct_preprint_record",
+      "pages": 33,
+      "note": "Not the target manuscript; its record has a separate v1/v2 history."
+    }
+  ],
+  "crosswalk": [
+    {"id": "abstract-main-claim", "source_id": "target-vixra-2412.0121-v1", "locator": "Abstract, p. 1"},
+    {"id": "problem-solution-spaces", "source_id": "target-vixra-2412.0121-v1", "locator": "Section 1, Definitions 1.1-1.5, pp. 1-3"},
+    {"id": "induced-space-membership", "source_id": "target-vixra-2412.0121-v1", "locator": "Section 1, Theorem 1.6, pp. 2-3"},
+    {"id": "structural-problem-classes", "source_id": "target-vixra-2412.0121-v1", "locator": "Section 1, Definitions 1.7-1.10, Propositions 1.2-1.4, Theorem 1.11, pp. 3-4"},
+    {"id": "resolution-verification-equilibrium", "source_id": "target-vixra-2412.0121-v1", "locator": "Section 2, Definitions 2.1-2.3, pp. 4-5"},
+    {"id": "complexity-transfer-results", "source_id": "target-vixra-2412.0121-v1", "locator": "Section 2, Propositions 2.1-2.3, Theorems 2.5, 2.7, 2.8, Corollary 2.1, pp. 5-8"},
+    {"id": "aggregate-complexity", "source_id": "target-vixra-2412.0121-v1", "locator": "Section 2.1, Definition 2.10 and Proposition 2.4, pp. 8-9"},
+    {"id": "topology-maps", "source_id": "target-vixra-2412.0121-v1", "locator": "Section 3, Definitions 3.1-3.3, Proposition 3.1, Theorem 3.4, pp. 9-10"},
+    {"id": "isotopes", "source_id": "target-vixra-2412.0121-v1", "locator": "Section 4, Definitions 4.1-4.6, Propositions 4.1-4.2, pp. 11-12"},
+    {"id": "p-vs-np-sketch", "source_id": "target-vixra-2412.0121-v1", "locator": "Section 5.1, p. 13"}
+  ]
 }
