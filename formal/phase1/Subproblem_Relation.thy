@@ -8,8 +8,28 @@ begin
   The source does not specify a transformation on encodings or solutions,
   so subproblem is kept as a primitive typed relation.
 
+  A candidate operational reading is provided separately below. It is not
+  identified with the source relation unless an interpretation is justified.
   No reflexivity, transitivity, antisymmetry, or total-order axiom is added.
 *)
+
+definition subproblem_via_transfer ::
+  \"('solution => 'problem => 'problem => 'solution => bool) =>
+   ('solution => 'problem => bool) =>
+   'problem => 'problem => bool\" where
+  \"subproblem_via_transfer transfer solves v y =
+    (ALL x. solves x y --> (EX t. transfer x y v t & solves t v))\"
+
+lemma subproblem_via_transfer_characterization:
+  \"subproblem_via_transfer transfer solves v y =
+    (ALL x. solves x y --> (EX t. transfer x y v t & solves t v))\"
+  by (simp add: subproblem_via_transfer_def)
+
+lemma subproblem_via_transfer_supplies_target_solution:
+  assumes \"subproblem_via_transfer transfer solves v y\"
+      and \"solves x y\"
+  obtains t where \"transfer x y v t\" and \"solves t v\"
+  using assms by (auto simp: subproblem_via_transfer_def)
 
 definition all_subproblems_space ::
   "('problem => 'problem => bool) => 'problem => 'problem set" where

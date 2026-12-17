@@ -63,6 +63,7 @@ The natural-language definitions do not yet provide a complete construction for 
 2. The subproblem relation is described by a solution-transfer statement, but no transfer map or relation between encodings/solutions is supplied.
 3. Definition 1.3 refers to "problems obtained" after providing X for Y, but does not formally define that class of obtained problems or how their solution sets are collected.
 4. The connection between the generic source notions and encoded decision languages is not supplied.
+5. The phrase "furnishes a solution" in the definition of V <= Y does not specify whether every solution to Y transfers, whether one chosen solution suffices, or what transfer operation produces the solution to V.
 
 For this reason the Isabelle model uses set-valued operators as explicit parameters. This preserves the author's objects without inventing a membership rule. A later interpretation can refine these operators only if it is justified by the text.
 
@@ -124,3 +125,7 @@ The formal model keeps the exact source-space membership operators abstract, but
 2. A generated solution-space interpretation, S_Y(X) = {T | there exists V such that Obtained(Y,X,V) and T solves V}. Under this interpretation, X ∈ S_Y(X) is equivalent to the existence of an obtained problem V that X solves. If V = Y is among the obtained problems, and X solves Y, then Proposition 1.1 follows. The source does not define the Obtained relation or explicitly establish this condition.
 
 These are conditional interpretations, not replacements for the source definitions. They isolate the missing semantic data without smuggling the desired propositions in as axioms.
+
+## 10. Candidate formalization of subproblem transfer
+
+Subproblem_Relation.thy now includes a separate relation called subproblem_via_transfer. It states that for every solution x of Y, there exists a solution t of V together with a transfer witness relating x and t. This is one plausible formal reading of the phrase that a solution to Y furnishes a solution to V. The source does not specify the quantifiers or define the transfer witness, so the candidate relation is not equated with the source's primitive subproblem relation. Its adequacy remains open under P1-17.

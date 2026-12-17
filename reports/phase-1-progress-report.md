@@ -27,7 +27,7 @@ The manuscript's opening definitions were inspected on the rendered public viXra
 ## Important findings
 
 1. Definitions 1.1–1.3 use abstract "problem" and "solution" objects. They do not give a formal encoding of inputs, languages, or certificates.
-2. The subproblem relation is described in terms of a solution to Y furnishing a solution to V. The paper does not define a transfer map or prove standard reduction properties at this stage.
+2. The subproblem relation is described in terms of a solution to Y furnishing a solution to V. The paper does not define a transfer map or state the quantifiers. A separate candidate transfer-witness relation is formalized, but it is not equated with the source primitive until justified.
 3. P_Y(X) and S_Y(X) are described verbally, but no complete membership construction is supplied for either induced space.
 4. Definition 1.2's "complexity" is the number of elements of a set. It is not algorithmic time complexity.
 5. The reciprocal entropy E[S] = 1/I[S_Y(X)] needs a finite positive index to be represented as an ordinary real number. The source does not specify the empty or infinite cases.
@@ -40,7 +40,7 @@ GitHub Actions run [#68](https://github.com/App-netizen-arch/P-vs-NP-/actions/ru
 - All 34 repository unit tests passed.
 - Isabelle2026 built the `P_vs_NP_Scaffold` session successfully, including the new Phase 1 theories.
 
-This validates the current formal statements and executable finite checks. It does not close the semantic obligations P1-11 or P1-12. Phase 1 is not complete: the exact construction of induced-space membership and the bridge to standard decision languages remain open.
+This validates the current formal statements and executable finite checks. It does not close the semantic obligations P1-11, P1-12, or P1-17. Phase 1 is not complete: the exact construction of induced-space membership and the bridge to standard decision languages remain open.
 
 ## Mathematical boundary
 
