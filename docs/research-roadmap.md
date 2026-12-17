@@ -23,7 +23,7 @@ The target is viXra:2412.0121 v1. The previously confused viXra:2412.0103 record
 
 ## Phase 1 — Formal semantic model
 
-**Status:** complete as a source-faithful typed semantic model and boundary audit on `phase-1/formal-semantics`. The branch now contains explicit `required_for` and `obtained` membership predicates, conditional self-membership results, and a conditional schema for bridging to decision languages. The source does not provide unique membership rules or an encoding/verifier bridge; these are documented source limitations, not filled with assumptions. Completion changes are awaiting the final CI run on the updated PR head.
+**Status:** complete and CI-verified on `phase-1/formal-semantics`. Push run [#111](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50079079166) and PR run [#112](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50079085001) passed Python compilation, Phase 0 manifest validation, all 37 tests, and Isabelle2026 on code commit `dedb89146c8cb02b2f2b4e11dc7720efef071fa5`. The branch contains explicit `required_for` and `obtained` predicates, conditional self-membership results, and a conditional schema for bridging to decision languages. The source does not provide unique membership rules or an encoding/verifier bridge; these are documented source limitations, not filled with assumptions.
 
 Deliverables:
 - formal/phase1/Problem_Model.thy
@@ -71,4 +71,4 @@ A phase requires inspected source material, Isabelle build evidence where formal
 
 ## Current status
 
-Phase 0 is complete and merged. Phase 1 is complete as a formalization and source-boundary audit, pending final CI verification of its completion commit. Phases 2–7 are not certified complete. No result for P versus NP is claimed.
+Phase 0 is complete and merged. Phase 1 is complete as a source-boundary audit and passes CI (push run #111 and PR run #112). Phases 2–7 are not certified complete. No result for P versus NP is claimed.
