@@ -1,16 +1,25 @@
 # Phase 0 Completion Report — Source Recovery and Provenance
 
 **Review date:** 2026-12-17  
-**Target repository:** `App-netizen-arch/P-vs-NP-`  
-**Target artifact:** `docs/papers/pvsnp.pdf`
+**Target repository:** App-netizen-arch/P-vs-NP-  
+**Target artifact:** docs/papers/pvsnp.pdf
 
 ## Executive result
 
-The target manuscript has been identified as Theophilus Agama's *A Progress on the P vs NP Problem*, dated 19 December 2024 in the manuscript and matching viXra:2412.0121 v1 (archive submission 20 December 2024). The repository PDF is 13 pages, 258,073 bytes, and has Git blob SHA-1 `34f5175925567035d2ab0930e9c6ce47773f8b2e`.
+The target manuscript has been identified as Theophilus Agama's *A Progress on the P vs NP Problem*, dated 19 December 2024 in the manuscript and matching viXra:2412.0121 v1 (archive submission 20 December 2024). The repository PDF is 13 pages, 258,073 bytes, and has Git blob SHA-1 34f5175925567035d2ab0930e9c6ce47773f8b2e.
 
-A critical provenance correction was made: viXra:2412.0103 is a different paper, *Problem Theory*, not another version of the P-vs-NP manuscript. The previous scaffold's version-comparison filename was therefore wrong and has been corrected to `version-comparison-2412.0121.md`.
+A critical provenance correction was made: viXra:2412.0103 is a different paper, *Problem Theory*, not another version of the P-vs-NP manuscript. The previous scaffold's version-comparison filename was therefore wrong and has been corrected to version-comparison-2412.0121.md.
 
 The public viXra v1 PDF and repository PDF yielded matching extracted 13-page text. This is a content-level match only; no binary checksum comparison is claimed.
+
+## Repository snapshot correction
+
+The source snapshot is recorded using distinct Git identifiers:
+
+- Inspected main commit SHA: d7f2616df825b7cd75054451b292a5139b9eedf9.
+- Root tree SHA belonging to that commit: 1f2cd6cee559b3b2af49822c294660f61df4a6b8.
+
+The GitHub Git commit API returns these as separate fields. The earlier manifest mistakenly copied the commit SHA into the tree field; the manifest, source register, and retrieval log now distinguish them.
 
 ## Source corpus recovered
 
@@ -23,39 +32,53 @@ The target manuscript's five cited supporting works were located by DOI or publi
 
 The source register distinguishes public identifiers from publication status. The viXra records are preprint records and do not establish peer review. The cited background works are not mathematically audited in Phase 0.
 
+## Corrected printed-page crosswalk
+
+Rendered pages of the public v1 PDF were checked. The crosswalk now records:
+- Definitions 1.4–1.5 and Theorem 1.6 on p. 2; Definition 1.7 on p. 2.
+- Definitions 1.8–1.10 and Propositions 1.2–1.4 on p. 3; Theorem 1.11 on p. 4.
+- Definitions 2.1–2.3 on p. 4; Propositions 2.1–2.2 on p. 5; Theorem 2.5 and Proposition 2.3 on p. 6.
+- Theorem 2.7 on p. 7; Theorem 2.8 spans pp. 7–8; Corollary 2.1, Definition 2.10 and Proposition 2.4 on p. 8.
+- Definitions 3.1–3.3, Proposition 3.1 and Theorem 3.4 on p. 9.
+- Definitions 4.1–4.5 on p. 10; Proposition 4.1, Definition 4.6 and Proposition 4.2 on p. 11.
+- Section 5.1, the final P-vs-NP sketch, on p. 12.
+
 ## Deliverables
 
-- Source register: `docs/phase-0/source-register.md`
-- Retrieval log: `docs/phase-0/source-retrieval-log.md`
-- Corpus audit: `docs/phase-0/source-corpus-audit.md`
-- Definition/theorem crosswalk: `docs/phase-0/definition-theorem-crosswalk.md`
-- Version comparison: `docs/phase-0/version-comparison-2412.0121.md`
-- Machine-readable manifest: `sources/source-manifest.json`
-- Python validator: `python/validate_source_manifest.py`
-- Python tests: `python/tests/test_source_manifest.py`
-- Isabelle/HOL provenance theory: `formal/phase0/Phase0_Provenance.thy`
-- CI workflow: `.github/workflows/verify.yml`
+- Source register: docs/phase-0/source-register.md
+- Retrieval log: docs/phase-0/source-retrieval-log.md
+- Corpus audit: docs/phase-0/source-corpus-audit.md
+- Definition/theorem crosswalk: docs/phase-0/definition-theorem-crosswalk.md
+- Version comparison: docs/phase-0/version-comparison-2412.0121.md
+- Machine-readable manifest: sources/source-manifest.json
+- Python validator: python/validate_source_manifest.py
+- Python tests: python/tests/test_source_manifest.py
+- Isabelle/HOL provenance theory: formal/phase0/Phase0_Provenance.thy
+- Documentary-obligation ledger: proof-obligations/phase0.md
+- CI workflow: .github/workflows/verify.yml
 
 ## Independent checks implemented
 
-The Python validator checks manifest schema, required fields, unique source identifiers, exactly one primary target, target artifact metadata, crosswalk references, and explicit disambiguation of viXra:2412.0103. Its unit tests cover valid input, placeholder rejection, duplicate IDs, missing primary source, malformed Git SHA, unknown crosswalk references, and duplicate crosswalk IDs.
+The Python validator checks manifest schema, strict data types, valid ISO review date, known source roles, HTTPS locators, unique source identifiers, exactly one primary target, the exact target/disambiguation locators, primary artifact metadata, Git SHA-1 field formats, and crosswalk references. Its expanded tests cover malformed booleans, dates, roles, author entries, byte counts, locators, hashes, duplicate IDs, unknown references, and malformed crosswalk source identifiers.
+
+The validator is intentionally local and structural: it does not make network calls, verify that an arbitrary Git object exists, or establish that archive metadata is true.
 
 The Isabelle theory defines a finite source-ID datatype and checks inventory size, locator distinctness, and the two key target/disambiguation locators. It contains no P-vs-NP theorem and no assumptions intended to prove one.
 
-## Verification status
+## Verification status before the correction commit
 
 - Source-document extraction: completed for both repository PDF and viXra v1 PDF.
 - Text-level source comparison: matching 13-page extracted text.
-- Python validator and tests: passed in GitHub Actions run #49; all seven unit tests passed.
-- Isabelle theory: passed the `P_vs_NP_Scaffold` session build using Isabelle2026 in GitHub Actions run #49.
-- CI: GitHub Actions run [#49](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50055733105) passed both jobs on implementation commit `2ba84c60bfaa7e32c4a853c4f460bc69e54d8f06`.
+- Earlier implementation CI: push run [#50](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50056017761) passed both jobs for head commit 587ddf14c0419b3e6d4714855d625b887f1ad1cb.
+- Earlier PR integration CI: run [#51](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50056225665) passed both jobs on merge ref f54e1fb0623952d341f84a67e19ca535774eb083.
+- The correction commit's own Python + Isabelle CI result is required to close ledger item P0-12 and issue the unconditional Phase 0 certification.
 
 ## Mathematical findings
 
-**No mathematical result is claimed in this report.** The abstract asserts (P=NP), and Section 5.1 sketches an argument from an arbitrary (pin NP) to (pin P). Whether the definitions are coherent, the intermediate results valid, the isotope construction legitimate, and the final transfer establishes a uniform polynomial-time algorithm remains entirely open for the later phases.
+**No mathematical result is claimed in this report.** The abstract asserts (P=NP), and Section 5.1 sketches an argument from an arbitrary (p in NP) to (p in P). Whether the definitions are coherent, the intermediate results valid, the isotope construction legitimate, and the final transfer establishes a uniform polynomial-time algorithm remains open for the later phases.
 
 The extracted text has OCR/layout artifacts in mathematical notation. Later audits must inspect the rendered PDF pages when resolving subscripts, inequalities, sums, and fractions. Finite experiments cannot establish asymptotic complexity claims.
 
 ## Phase 0 verdict
 
-Source recovery and provenance documentation are complete. The Python validator, all seven tests, and the Isabelle2026 session build passed in GitHub Actions run #49. Phase 0 is **complete**. No P=NP conclusion is established.
+The documentary corrections have been applied, and the Phase 0 ledger records the remaining CI gate explicitly. Final certification is conditional on the correction commit passing the Python and Isabelle workflows. No P=NP conclusion is established.

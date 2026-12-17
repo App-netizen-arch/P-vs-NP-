@@ -17,19 +17,27 @@ Independently reconstruct and audit Theophilus Agama's *A Progress on the P vs N
 
 ## Phase 0 — Source recovery and provenance
 
-**Implementation status:** complete on `phase-0/source-recovery`. The target was identified as viXra:2412.0121 v1. The repository's old `version-comparison-2412.0103.md` filename was a source-identity error: viXra:2412.0103 is *Problem Theory*, not the target P-vs-NP paper. The corrected record is `docs/phase-0/version-comparison-2412.0121.md`. Python validation and the Isabelle/HOL session both passed GitHub Actions run #49.
+**Implementation status:** documentary corrections applied on the phase-0/source-recovery branch; final certification awaits the correction commit's CI result. The target is viXra:2412.0121 v1. The previously confused viXra:2412.0103 record is the distinct paper *Problem Theory*, not the P-vs-NP target.
 
 Deliverables:
-- `docs/phase-0/source-register.md`
-- `docs/phase-0/source-retrieval-log.md`
-- `docs/phase-0/source-corpus-audit.md`
-- `docs/phase-0/definition-theorem-crosswalk.md`
-- `docs/phase-0/version-comparison-2412.0121.md`
-- `sources/source-manifest.json`
-- Python manifest validator and tests
-- Isabelle provenance theory
+- docs/phase-0/source-register.md
+- docs/phase-0/source-retrieval-log.md
+- docs/phase-0/source-corpus-audit.md
+- docs/phase-0/definition-theorem-crosswalk.md
+- docs/phase-0/version-comparison-2412.0121.md
+- sources/source-manifest.json
+- python/validate_source_manifest.py and python/tests/test_source_manifest.py
+- formal/phase0/Phase0_Provenance.thy
+- proof-obligations/phase0.md
+- reports/phase-0-completion-report.md
 
-**Certification gate:** passed. GitHub Actions run #49 (commit `2ba84c60bfaa7e32c4a853c4f460bc69e54d8f06`) reports success for both the Python and Isabelle2026 jobs. Phase 0 does not establish any mathematical claim in the paper.
+**Snapshot correction:** the inspected base commit is d7f2616df825b7cd75054451b292a5139b9eedf9; its actual root tree SHA is 1f2cd6cee559b3b2af49822c294660f61df4a6b8. These are separate Git objects and are recorded separately in the manifest and source register.
+
+**Crosswalk correction:** locators now use the printed PDF page numbers checked against rendered pages. Section 5.1 remains on printed p. 12.
+
+**CI history:** push run [#50](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50056017761) passed both jobs for the implementation head commit 587ddf14c0419b3e6d4714855d625b887f1ad1cb. PR run [#51](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50056225665) passed both jobs on the PR merge ref f54e1fb0623952d341f84a67e19ca535774eb083, which combined that head with the base branch. The documentation correction commit must pass its own CI gate before certification.
+
+**Scope boundary:** Phase 0 establishes source identity, provenance, and navigation only. It does not establish any mathematical claim in the paper.
 
 ## Phase 1 — Formal semantic model
 
@@ -61,8 +69,8 @@ Rebuild from a clean checkout, rerun Python tests and Isabelle sessions, review 
 
 ## Completion requirements
 
-A phase requires inspected source material, Isabelle build evidence, executable Python tests/experiments, a proof-obligation ledger, a report, and passing CI. The existence of placeholder files is not completion.
+A phase requires inspected source material, Isabelle build evidence where formalization is relevant, executable Python tests/experiments, a phase-specific proof-obligation ledger, a report, and passing CI. For Phase 0, the ledger is documentary/provenance-focused rather than mathematical; mathematical proof obligations begin in Phase 1. The existence of placeholder files is not completion.
 
 ## Current status
 
-Phase 0 is complete and independently checked by the successful Python + Isabelle2026 CI run. Phases 1–7 are not certified complete. No result for P versus NP is claimed.
+Phase 0's correction set is implemented and awaiting its own CI gate. Phases 1–7 are not certified complete. No result for P versus NP is claimed.

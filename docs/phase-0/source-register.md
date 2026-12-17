@@ -1,8 +1,17 @@
 # Phase 0 Source Register
 
 **Review date:** 2026-12-17  
-**Repository:** `App-netizen-arch/P-vs-NP-`  
-**Snapshot inspected:** default branch `main`, tree SHA `d7f2616df825b7cd75054451b292a5139b9eedf9`.
+**Repository:** App-netizen-arch/P-vs-NP-  
+**Snapshot inspected:** default branch main.
+
+## Repository snapshot identity
+
+The snapshot is pinned by two distinct Git object identifiers:
+
+- **Commit SHA:** d7f2616df825b7cd75054451b292a5139b9eedf9
+- **Tree SHA:** 1f2cd6cee559b3b2af49822c294660f61df4a6b8
+
+The commit SHA identifies the commit object. The tree SHA identifies the root tree object recorded by that commit. They are not interchangeable. The GitHub Git commit API returned both values for the inspected commit; the machine-readable manifest stores them under separate field names.
 
 ## Primary source
 
@@ -17,9 +26,9 @@
 - **Length:** 13 pages
 - **Category:** Set Theory and Logic
 - **Archive type/status:** viXra describes itself as a preprint repository; the record warns that hosted papers may not have been peer reviewed.
-- **Repository copy:** `docs/papers/pvsnp.pdf`
+- **Repository copy:** docs/papers/pvsnp.pdf
 - **Repository file size:** 258,073 bytes
-- **Git blob SHA-1:** `34f5175925567035d2ab0930e9c6ce47773f8b2e`
+- **Git blob SHA-1:** 34f5175925567035d2ab0930e9c6ce47773f8b2e
 - **Public PDF:** [viXra v1 PDF](https://vixra.org/pdf/2412.0121v1.pdf)
 - **Author's headline conclusion:** (P=NP). This is recorded as a source claim only, not as a result verified by this project.
 
@@ -48,7 +57,7 @@ The DOI and archive records above establish source identity and public availabil
 - **Archive record:** [viXra:2412.0103](https://vixra.org/abs/2412.0103)
 - **Archive history:** v1 submitted 17 December 2024; v2 replaced 25 June 2026.
 - **Length:** 33 pages on the archive record.
-- **Why recorded:** Its identifier is close to the target's viXra:2412.0121 identifier, and the initial scaffold's comparison filename incorrectly used `2412.0103`. The two works have different titles, lengths, and contents. Do not use viXra:2412.0103 as the target manuscript.
+- **Why recorded:** Its identifier is close to the target's viXra:2412.0121 identifier, and the initial scaffold's comparison filename incorrectly used 2412.0103. The two works have different titles, lengths, and contents. Do not use viXra:2412.0103 as the target manuscript.
 
 ## Bibliographic limitations
 
