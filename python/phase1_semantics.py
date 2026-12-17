@@ -141,3 +141,59 @@ def verifier_accepts(
 ) -> bool:
     """Evaluate a verifier relation; no runtime or NP bound is implied."""
     return bool(verifier(item, certificate))
+
+def solution_space_from_obtained(
+    problem: Problem,
+    solution: Solution,
+    obtained: FrozenSet[tuple[Problem, Solution, Problem]],
+    solves: FrozenSet[tuple[Solution, Problem]],
+) -> FrozenSet[Solution]:
+    """Construct Definition 1.3 from a separate finite obtained-problem relation.
+
+    The source does not explicitly identify the problems "obtained" in
+    Definition 1.3 with the required problems in P_Y(X). This helper keeps
+    that relation independent. Callers may test the direct identification by
+    passing triples corresponding to required_for.
+
+    Only valid target/solution pairs are accepted, matching
+    FiniteProblemModel.problem_space and solution_space.
+    """
+    if (solution, problem) not in solves:
+        raise ValueError("the supplied solution does not solve the target problem")
+    return frozenset(
+        candidate
+        for candidate, obtained_problem in solves
+        if (problem, solution, obtained_problem) in obtained
+    )
+
+
+def furnishes_via_transfer(
+    parent: Problem,
+    child: Problem,
+    solves: FrozenSet[tuple[Solution, Problem]],
+    transfers: FrozenSet[tuple[Solution, Problem, Problem, Solution]],
+) -> bool:
+    """One explicit candidate reading of "a solution to parent furnishes a
+    solution to child".
+
+    For every solution of parent, the transfer relation must supply a target
+    solution of child. The source prose does not fix these quantifiers or
+    define a transfer witness, so this function is not identified with the
+    primitive FiniteProblemModel.furnishes relation. With no source solutions,
+    the universal condition is vacuously true.
+    """
+    source_solutions = {
+        solution for solution, solved_problem in solves
+        if solved_problem == parent
+    }
+    return all(
+        any(
+            source == solution
+            and source_problem == parent
+            and target_problem == child
+            and (target_solution, child) in solves
+            for source, source_problem, target_problem, target_solution in transfers
+        )
+        for solution in source_solutions
+    )
+
