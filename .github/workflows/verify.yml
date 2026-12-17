@@ -28,6 +28,5 @@ jobs:
         run: |
           docker run --rm \
             -v "${{ github.workspace }}:/workspace" \
-            -w /workspace \
             makarius/isabelle:Isabelle2026 \
-            isabelle build -D formal P_vs_NP_Scaffold
+            build -D /workspace/formal P_vs_NP_Scaffold
