@@ -26,12 +26,22 @@ interpretation demo: abstract_problem_model
 
 lemma demo_problem_space:
   "demo.problem_space Whole_Problem Whole_Answer = {Component_Problem}"
-  by (simp add: demo.problem_space_def)
+proof (rule set_eqI)
+  fix V
+  show "V \<in> demo.problem_space Whole_Problem Whole_Answer \<longleftrightarrow>
+        V = Component_Problem"
+    by (cases V) (simp_all add: demo.problem_space_def)
+qed
 
 lemma demo_solution_space:
   "demo.solution_space Whole_Problem Whole_Answer =
      {Whole_Answer, Component_Answer}"
-  by (auto simp: demo.solution_space_def demo.problem_space_def)
+proof (rule set_eqI)
+  fix T
+  show "T \<in> demo.solution_space Whole_Problem Whole_Answer \<longleftrightarrow>
+        T = Whole_Answer \<or> T = Component_Answer"
+    by (cases T) (simp_all add: demo.solution_space_def demo_problem_space)
+qed
 
 lemma demo_component_is_subproblem:
   "demo.subproblem_of Component_Problem Whole_Problem"
