@@ -17,13 +17,15 @@ Independently reconstruct and audit Theophilus Agama's *A Progress on the P vs N
 
 ## Phase 0 — Source recovery and provenance
 
-**Status:** complete on phase-0/source-recovery. See proof-obligations/phase0.md and reports/phase-0-completion-report.md. The final PR-head workflow is run #57; source recovery and CI evidence do not establish a mathematical claim.
+**Status:** complete on phase-0/source-recovery. See proof-obligations/phase0.md and reports/phase-0-completion-report.md. The final PR-head workflow was run #57; source recovery and CI evidence do not establish a mathematical claim.
 
 ## Phase 1 — Formal semantic model
 
 **Status:** implementation in progress on phase-1/semantic-model.
 
-Phase 1 formalizes the abstract carriers for problems and solutions, the solving relation, the subproblem relation, and the induced problem/solution spaces. It separately types decision languages, inputs, certificates, and verifier acceptance without asserting a bridge to the abstract model.
+Phase 1 introduces separate abstract problem and solution carriers, the solving relation, the source's furnished-subproblem relation, and the induced problem space. It tests a direct reading of the induced solution space as solutions to required problems without inserting the supplied solution by fiat. Proposition 1.1 is not established under this reading; the source's relation between “problems required” and “problems obtained” remains open.
+
+Decision languages, encoded inputs, certificates and verifier acceptance are typed separately. No bridge to the abstract problem model is assumed.
 
 Primary deliverables:
 - docs/phase-1/semantic-model.md
@@ -33,7 +35,7 @@ Primary deliverables:
 - proof-obligations/phase1.md
 - reports/phase-1-initial-report.md
 
-The relationship between membership in P_Y(X) and the separately defined subproblem relation is kept explicit; any coherence condition is an added assumption unless established from the source. Order laws are deferred to Phase 2, infinite cardinality/complexity to Phase 3, and the verifier/encoding bridge to Phase 4.
+Order laws are deferred to Phase 2, infinite cardinality/complexity to Phase 3, and the encoding/verifier bridge to Phase 4.
 
 ## Phase 2 — Foundational structural claims
 
@@ -65,4 +67,4 @@ A phase requires inspected source material, formal build evidence where formaliz
 
 ## Current status
 
-Phase 0 is documented and reproduced on its review branch. Phase 1 is now under construction. No P-versus-NP result is claimed.
+Phase 0 is documented and reproduced on its review branch. Phase 1 is under construction. No P-versus-NP result is claimed.

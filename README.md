@@ -5,7 +5,7 @@ This repository is a research workspace for a source-faithful reconstruction and
 ## Current state
 
 - **Phase 0:** source identity, provenance, source navigation, documentary ledger, and provenance tooling passed review on phase-0/source-recovery.
-- **Phase 1:** typed semantic-model implementation is in progress on phase-1/semantic-model; formal and Python verification is pending CI.
+- **Phase 1:** typed semantic-model implementation is in progress on phase-1/semantic-model; the exact relationship between Definitions 1.1 and 1.3 and Proposition 1.1 is intentionally left open rather than assumed.
 - **Mathematical status:** the manuscript's claim (P=NP) is an author claim, not an established result of this repository. No P-vs-NP theorem is claimed proved here.
 - Later phase directories remain scaffolding until their obligations are actually discharged.
 
