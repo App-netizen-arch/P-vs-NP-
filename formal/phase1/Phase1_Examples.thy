@@ -43,7 +43,7 @@ proof (rule set_eqI)
 qed
 
 lemma demo_whole_answer_solves_target:
-  "demo.solves Whole_Answer Whole_Problem"
+  "demo_solves Whole_Answer Whole_Problem"
   by simp
 
 (* Counterinterpretation to the inference that X solves Y alone implies
