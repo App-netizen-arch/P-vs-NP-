@@ -50,8 +50,7 @@ lemma demo_whole_answer_solves_target:
    X belongs to the solution set of the required subproblems of Y. *)
 lemma demo_proposition_1_1_not_entailed:
   "Whole_Answer \<notin> demo.solution_space Whole_Problem Whole_Answer"
-  by (simp add: demo.solution_space_def demo.problem_space_def
-      split: demo_problem.splits)
+  by (simp add: demo_solution_space)
 
 lemma demo_component_is_subproblem:
   "demo.subproblem_of Component_Problem Whole_Problem"
