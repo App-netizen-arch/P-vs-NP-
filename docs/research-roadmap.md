@@ -21,21 +21,18 @@ Independently reconstruct and audit Theophilus Agama's *A Progress on the P vs N
 
 ## Phase 1 — Formal semantic model
 
-**Status:** implementation in progress on phase-1/semantic-model.
+**Status:** complete as a typed semantic reconstruction and source-boundary audit on `phase-1/semantic-model`.
 
-Phase 1 introduces separate abstract problem and solution carriers, the solving relation, the source's furnished-subproblem relation, and the induced problem space. It tests a direct reading of the induced solution space as solutions to required problems without inserting the supplied solution by fiat. Proposition 1.1 is not established under this reading; the source's relation between “problems required” and “problems obtained” remains open.
+The phase introduces separate problem and solution carriers, the solving relation, the source's furnished-subproblem direction, the required-problem predicate, and induced problem/solution spaces. It formalizes the direct reading of Definition 1.3 as solutions to members of P_Y(X), but does not insert X by fiat. The finite Isabelle model shows that solves X Y alone does not provide the required self-membership witness under that reading.
 
-Decision languages, encoded inputs, certificates and verifier acceptance are typed separately. No bridge to the abstract problem model is assumed.
+The “problems obtained” phrase in Definition 1.3 is also formalized through an independent relation. The direct reading is recovered only under an explicit equality assumption; the source does not itself state that equality. A candidate universal solution-transfer interpretation of “furnishes” is formalized separately from the primitive relation. These alternatives make the semantic boundary inspectable rather than silently deciding the author's intent.
 
-Primary deliverables:
-- docs/phase-1/semantic-model.md
-- formal/phase1/
-- python/phase1_semantics.py
-- python/tests/test_phase1_semantics.py
-- proof-obligations/phase1.md
-- reports/phase-1-initial-report.md
+GitHub Actions passed both jobs on code commit `f9dcb903a3080b0fddfb04d3028305409961f32c`: push run [#166](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50089895225) and PR run [#167](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50089909532). Both ran Python compilation, Phase 0 manifest validation, all 39 repository tests, and the Isabelle2026 session.
 
-Order laws are deferred to Phase 2, infinite cardinality/complexity to Phase 3, and the encoding/verifier bridge to Phase 4.
+Carry-over boundaries:
+- Phase 2: derive or refute order laws and audit the proof of Theorem 1.6.
+- Phase 3: define finite/infinite cardinalities and complexity semantics.
+- Phase 4: justify any encoding from abstract problems/solutions to a decision language and resource-bounded verifier.
 
 ## Phase 2 — Foundational structural claims
 
@@ -67,4 +64,4 @@ A phase requires inspected source material, formal build evidence where formaliz
 
 ## Current status
 
-Phase 0 is documented and reproduced on its review branch. Phase 1 is under construction. No P-versus-NP result is claimed.
+Phase 0 is documented and reproduced. Phase 1 is complete on its review branch. Phases 2–7 are not certified complete. No P-versus-NP result is claimed.

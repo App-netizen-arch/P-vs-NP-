@@ -5,9 +5,9 @@ This repository is a research workspace for a source-faithful reconstruction and
 ## Current state
 
 - **Phase 0:** source identity, provenance, source navigation, documentary ledger, and provenance tooling passed review on phase-0/source-recovery.
-- **Phase 1:** typed semantic-model implementation is in progress on phase-1/semantic-model; the exact relationship between Definitions 1.1 and 1.3 and Proposition 1.1 is intentionally left open rather than assumed.
+- **Phase 1:** complete as a typed semantic reconstruction and source-boundary audit on `phase-1/semantic-model`. It distinguishes the direct interpretation of Definition 1.3 from an independent “obtained problems” relation, keeps furnishing transfer semantics conditional, and tests Proposition 1.1 without inserting it as an axiom. Push run [#166](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50089895225) and PR run [#167](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50089909532) passed Python compilation, manifest validation, all 39 tests, and Isabelle2026.
 - **Mathematical status:** the manuscript's claim (P=NP) is an author claim, not an established result of this repository. No P-vs-NP theorem is claimed proved here.
-- Later phase directories remain scaffolding until their obligations are actually discharged.
+- Later phases remain incomplete until their own proof obligations are discharged.
 
 ## Methodological rules
 
@@ -34,13 +34,13 @@ This repository is a research workspace for a source-faithful reconstruction and
 - docs/: roadmap, source audit, terminology, and phase records.
 - formal/: Isabelle/HOL session and phase theories.
 - python/: validators, finite models, experiments, and tests.
-- proof-obligations/: phase-specific documentary and mathematical obligations.
+- proof-obligations/: phase-specific proof-obligation ledgers.
 - reports/: phase and final reports.
 - sources/: reviewed source manifest.
 
-Phase 1 quick checks:
+## Verification commands
 
-- python -m unittest discover -s python/tests -v
-- isabelle build -D formal P_vs_NP_Scaffold
+- `python -m unittest discover -s python/tests -v`
+- `isabelle build -D formal P_vs_NP_Scaffold`
 
-The Phase 1 model distinguishes abstract problem/solution types from encoded decision languages, inputs, certificates, and verifier relations. It does not yet prove any source structural theorem or P-vs-NP claim.
+Phase 1 separates the manuscript's abstract problem/solution vocabulary from encoded decision languages, inputs, certificates, and verifier relations. It does not establish NP membership or any P-vs-NP conclusion.
