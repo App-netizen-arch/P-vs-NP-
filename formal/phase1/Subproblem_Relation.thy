@@ -16,18 +16,18 @@ definition all_subproblems_space ::
   "all_subproblems_space R y = {v. R v y}"
 
 lemma all_subproblems_space_member_iff:
-  "v : all_subproblems_space R y <-> R v y"
+  "v : all_subproblems_space R y \<longleftrightarrow> R v y"
   by (auto simp: all_subproblems_space_def)
 
 lemma self_member_all_subproblems_iff_reflexive:
-  "y : all_subproblems_space R y <-> R y y"
+  "y : all_subproblems_space R y \<longleftrightarrow> R y y"
   by (simp add: all_subproblems_space_member_iff)
 
 context problem_model
 begin
 
 lemma proper_subproblem_iff:
-  "proper_subproblem v y <-> subproblem v y & v ~= y"
+  "proper_subproblem v y \<longleftrightarrow> subproblem v y & v ~= y"
   by (simp add: proper_subproblem_def)
 
 lemma strict_subproblem_not_reflexive:
@@ -35,7 +35,7 @@ lemma strict_subproblem_not_reflexive:
   by (simp add: proper_subproblem_def)
 
 lemma self_is_subproblem_iff:
-  "y : all_subproblems_space subproblem y <-> subproblem y y"
+  "y : all_subproblems_space subproblem y \<longleftrightarrow> subproblem y y"
   by (simp add: self_member_all_subproblems_iff_reflexive)
 
 end

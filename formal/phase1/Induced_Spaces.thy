@@ -37,7 +37,7 @@ lemma finite_cardinality_infinite:
   using assms by (simp add: finite_cardinality_def)
 
 lemma reciprocal_entropy_defined_iff:
-  "reciprocal_entropy A ~= None <-> finite A & card A > 0"
+  "reciprocal_entropy A ~= None \<longleftrightarrow> finite A & card A > 0"
   by (auto simp: reciprocal_entropy_def)
 
 lemma reciprocal_entropy_requires_finite_positive_index:
@@ -54,7 +54,7 @@ begin
 
 definition problem_space_member ::
   "'problem => 'solution => 'problem => bool" where
-  "problem_space_member y x v <-> v : problem_space y x"
+  "problem_space_member y x v \<longleftrightarrow> v : problem_space y x"
 
 definition problem_space_complexity ::
   "'problem => 'solution => nat option" where
@@ -73,14 +73,14 @@ definition solution_space_entropy ::
 
 definition proposition_1_1_statement ::
   "'problem => 'solution => bool" where
-  "proposition_1_1_statement y x <-> x : solution_space y x"
+  "proposition_1_1_statement y x \<longleftrightarrow> x : solution_space y x"
 
 definition theorem_1_6_statement ::
   "'problem => 'solution => bool" where
-  "theorem_1_6_statement y x <-> y : problem_space y x"
+  "theorem_1_6_statement y x \<longleftrightarrow> y : problem_space y x"
 
 lemma problem_space_member_iff:
-  "problem_space_member y x v <-> v : problem_space y x"
+  "problem_space_member y x v \<longleftrightarrow> v : problem_space y x"
   by (simp add: problem_space_member_def)
 
 lemma problem_space_member_is_subproblem:
@@ -107,16 +107,16 @@ lemma solution_space_entropy_domain:
   by (simp add: solution_space_entropy_def reciprocal_entropy_defined_iff)
 
 lemma proposition_1_1_is_separate_membership_claim:
-  "proposition_1_1_statement y x <-> x : solution_space y x"
+  "proposition_1_1_statement y x \<longleftrightarrow> x : solution_space y x"
   by (simp add: proposition_1_1_statement_def)
 
 lemma theorem_1_6_is_separate_membership_claim:
-  "theorem_1_6_statement y x <-> y : problem_space y x"
+  "theorem_1_6_statement y x \<longleftrightarrow> y : problem_space y x"
   by (simp add: theorem_1_6_statement_def)
 
 lemma theorem_1_6_under_all_subproblems_interpretation:
   assumes "problem_space y x = all_subproblems_space subproblem y"
-  shows "theorem_1_6_statement y x <-> subproblem y y"
+  shows "theorem_1_6_statement y x \<longleftrightarrow> subproblem y y"
   using assms by (simp add: theorem_1_6_statement_def all_subproblems_space_member_iff)
 
 end

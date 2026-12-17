@@ -15,18 +15,18 @@ begin
 
 definition solution_space_member ::
   "'problem => 'solution => 'solution => bool" where
-  "solution_space_member y x t <-> t : solution_space y x"
+  "solution_space_member y x t \<longleftrightarrow> t : solution_space y x"
 
 definition proposition_1_1_statement ::
   "'problem => 'solution => bool" where
-  "proposition_1_1_statement y x <-> x : solution_space y x"
+  "proposition_1_1_statement y x \<longleftrightarrow> x : solution_space y x"
 
 lemma solution_space_member_iff:
-  "solution_space_member y x t <-> t : solution_space y x"
+  "solution_space_member y x t \<longleftrightarrow> t : solution_space y x"
   by (simp add: solution_space_member_def)
 
 lemma proposition_1_1_statement_iff:
-  "proposition_1_1_statement y x <-> x : solution_space y x"
+  "proposition_1_1_statement y x \<longleftrightarrow> x : solution_space y x"
   by (simp add: proposition_1_1_statement_def)
 
 end
@@ -40,12 +40,12 @@ definition obtained_solution_space ::
 
 lemma obtained_solution_space_member_iff:
   "t : obtained_solution_space obtained solves y x
-   <-> (EX v. obtained y x v & solves t v)"
+   \<longleftrightarrow> (EX v. obtained y x v & solves t v)"
   by (auto simp: obtained_solution_space_def)
 
 lemma self_solution_membership_condition:
   "x : obtained_solution_space obtained solves y x
-   <-> (EX v. obtained y x v & solves x v)"
+   \<longleftrightarrow> (EX v. obtained y x v & solves x v)"
   by (auto simp: obtained_solution_space_def)
 
 lemma self_solution_membership_if_original_problem_obtained:
