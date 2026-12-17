@@ -38,7 +38,7 @@
 | §4, Defs. 4.4–4.6, pp. 11–12 | Isotope spaces, isotope of a map, boundedness | Introduces isotope norms and bounded isotope spaces/maps. | Phase 5 |
 | §4, Prop. 4.1, p. 12 | Bounded isotope map characterization | Claims an operator-bound equivalence. | Phase 5 |
 | §4.1, Prop. 4.2, p. 12 | Bounded maps preserve bounded subspaces | Claims image boundedness. | Phase 5 |
-| §5.1, p. 13 | Final P-vs-NP sketch | Starts with (pin NP), invokes finite induced spaces, a surjective map from a problem (xin P), and an isotope bound, then concludes (pin P). | Phases 4–6 |
+| §5.1, p. 12 | Final P-vs-NP sketch | Starts with (pin NP), invokes finite induced spaces, a surjective map from a problem (xin P), and an isotope bound, then concludes (pin P). | Phases 4–6 |
 
 ## Important source-faithfulness notes
 
