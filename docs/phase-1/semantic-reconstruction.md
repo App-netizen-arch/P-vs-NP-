@@ -129,3 +129,63 @@ These are conditional interpretations, not replacements for the source definitio
 ## 10. Candidate formalization of subproblem transfer
 
 Subproblem_Relation.thy now includes a separate relation called subproblem_via_transfer. It states that for every solution x of Y, there exists a solution t of V together with a transfer witness relating x and t. This is one plausible formal reading of the phrase that a solution to Y furnishes a solution to V. The source does not specify the quantifiers or define the transfer witness, so the candidate relation is not equated with the source's primitive subproblem relation. Its adequacy remains open under P1-17.
+
+## 11. Final source-semantics boundary
+
+The target's wording is now represented directly by two explicit predicates in `Source_Semantics_Boundary.thy`:
+
+- `required_for(V,Y,X)`: V is one of the problems that must be solved to provide X as a solution to Y. The target does not give an independent membership test for this predicate.
+- `obtained(Y,X,V)`: V is a problem obtained after providing X for Y. The target does not define which V satisfy this relation.
+
+The corresponding spaces are constructed by set comprehension, so their membership conditions are no longer hidden inside an arbitrary set-valued function:
+
+```
+V ∈ P_Y(X)  iff  required_for(V,Y,X)
+T ∈ S_Y(X)  iff  exists V. obtained(Y,X,V) and solves(T,V)
+```
+
+The formal consequences are exact and conditional:
+
+```
+Y ∈ P_Y(X)  iff  required_for(Y,Y,X)
+X ∈ S_Y(X)  iff  exists V. obtained(Y,X,V) and solves(X,V)
+```
+
+Thus Theorem 1.6 requires the first condition. Proposition 1.1 follows if the original problem Y is among the problems obtained after providing X for Y, because X already solves Y. The paper states Proposition 1.1 and says it follows from Definition 1.3, but it does not spell out this membership rule. The parameter is kept explicit rather than inserted as an axiom.
+
+The provisional invariant used by the earlier `induced_space_model`,
+
+```
+V ∈ P_Y(X)  ==>  V ≤ Y
+```
+
+is not treated as a theorem of the 2024 definition. It is an optional refinement assumption. This distinction matters because the 2024 target says "all problems to be solved", whereas the 2022 DOI version uses the earlier phrase "all sub-problems of problem to be solved".
+
+## 12. Version-specific source evidence
+
+The cited DOI artifact can now be inspected directly: [Agama, *On the theory of problems and their solution spaces*, DOI 10.14293/111.000/000051.v1](https://africarxiv.ubuntunet.net/server/api/core/bitstreams/b993c98a-58b3-4d4c-8008-514fe0fbc57c/content). Its printed pp. 1–2 define P_Y(X) using "all sub-problems" and state Theorem 2.6 as X ∈ P_Y(X). That membership statement is ill-typed under the paper's own separate categories: X is a solution, while P_Y(X) is a set of problems. The 2024 target instead states Y ∈ P_Y(X), which is type-compatible, but changes the definition wording to "all the problems to be solved". The March 2023 restatement repeats that latter wording and retains the informal "obtained" construction for solution spaces.
+
+This means the DOI v1, the later viXra v2, the 2023 restatement, and the 2024 target must not be conflated. The exact DOI PDF does not repair the missing membership rule: it still does not define which problems are "obtained" for S_Y(X), nor does it supply an encoding into strings/certificates.
+
+## 13. Conditional bridge to decision languages
+
+`Decision_Language_Bridge.thy` gives a reusable locale for a future, explicit representation. It requires:
+1. an encoding of each abstract problem as an input string;
+2. an encoding of each abstract solution as a certificate;
+3. a verifier relation that agrees exactly with the source `solves` relation on encoded pairs;
+4. completeness of the source-solution encoding for verifier witnesses; and
+5. a decision language whose yes-instances are exactly the encoded solvable problems.
+
+Under those assumptions, the theory proves that encoded language membership is equivalent to existence of a verifying certificate. These assumptions are not extracted from the target paper. They are a contract that a future application must instantiate and prove. In particular, the locale does not impose polynomial certificate length or polynomial verifier runtime, so it does not by itself establish membership in NP.
+
+The Python helper `source_decision_bridge_is_exact` checks the corresponding finite-domain conditions on supplied encodings, a language, a verifier, and a finite certificate pool. Such a test can falsify a proposed finite representation; it cannot establish a universal or polynomial-time theorem.
+
+## 14. Phase 1 closure
+
+Phase 1 is complete as a formal semantic interface plus an explicit source-limit audit. We have not invented unique meanings for "required" or "obtained", and we have not silently equated abstract solutions with certificates. The unresolved mathematical content is now precisely located:
+
+- Phase 2: audit the iterative embeddings and entropy argument used for Theorem 1.6.
+- Phase 4: instantiate and justify a concrete encoding/verifier bridge, including resource bounds, if the source argument can support one.
+
+No P-vs-NP conclusion follows from Phase 1.
+
