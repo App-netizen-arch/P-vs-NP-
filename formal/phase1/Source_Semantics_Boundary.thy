@@ -27,20 +27,20 @@ definition source_solution_space ::
   "source_solution_space y x = {t. EX v. obtained y x v & solves t v}"
 
 lemma source_problem_space_member_iff:
-  "v : source_problem_space y x <-> required_for v y x"
+  "v : source_problem_space y x \\<longleftrightarrow> required_for v y x"
   by (auto simp: source_problem_space_def)
 
 lemma source_solution_space_member_iff:
-  "t : source_solution_space y x <-> (EX v. obtained y x v & solves t v)"
+  "t : source_solution_space y x \\<longleftrightarrow> (EX v. obtained y x v & solves t v)"
   by (auto simp: source_solution_space_def)
 
 lemma theorem_1_6_exact_missing_condition:
-  "y : source_problem_space y x <-> required_for y y x"
+  "y : source_problem_space y x \\<longleftrightarrow> required_for y y x"
   by (simp add: source_problem_space_member_iff)
 
 lemma proposition_1_1_exact_missing_condition:
   "x : source_solution_space y x
-   <-> (EX v. obtained y x v & solves x v)"
+   \\<longleftrightarrow> (EX v. obtained y x v & solves x v)"
   by (simp add: source_solution_space_member_iff)
 
 lemma proposition_1_1_if_original_problem_is_obtained:
