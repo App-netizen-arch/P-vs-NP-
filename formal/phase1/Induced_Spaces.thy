@@ -6,20 +6,20 @@ context abstract_problem_model
 begin
 
 (* required_for Y X V records that V is among the problems to be solved in
-   order to provide solution X to problem Y. *)
+   order to provide solution X for target problem Y. *)
 definition problem_space ::
   "'problem \<Rightarrow> 'solution \<Rightarrow> 'problem set"
 where
   "problem_space Y X = {V. required_for Y X V}"
 
-(* The explicit insertion of X records Proposition 1.1, which the source
-   states follows directly from Definition 1.3. The remaining members are
-   solutions to problems in the induced problem space. *)
+(* Direct reading of Definition 1.3 against Definition 1.1:
+   the solutions are solutions to members of the induced problem space.
+   X is NOT inserted by definition; Proposition 1.1 is audited separately. *)
 definition solution_space ::
   "'problem \<Rightarrow> 'solution \<Rightarrow> 'solution set"
 where
   "solution_space Y X =
-     insert X {T. \<exists>V. V \<in> problem_space Y X \<and> solves T V}"
+     {T. \<exists>V. V \<in> problem_space Y X \<and> solves T V}"
 
 lemma problem_space_membership_iff:
   "V \<in> problem_space Y X \<longleftrightarrow> required_for Y X V"
@@ -27,13 +27,22 @@ lemma problem_space_membership_iff:
 
 lemma solution_space_membership_iff:
   "T \<in> solution_space Y X \<longleftrightarrow>
-     T = X \<or> (\<exists>V. required_for Y X V \<and> solves T V)"
+     (\<exists>V. required_for Y X V \<and> solves T V)"
   by (auto simp: solution_space_def problem_space_def)
 
-lemma source_proposition_1_1:
-  assumes "solves X Y"
+lemma source_proposition_1_1_characterization:
+  "X \<in> solution_space Y X \<longleftrightarrow>
+     (\<exists>V. required_for Y X V \<and> solves X V)"
+  by (auto simp: solution_space_def problem_space_def)
+
+(* Proposition 1.1 is derivable under the explicit witness condition below.
+   Merely knowing that X solves Y does not supply this witness. *)
+lemma source_proposition_1_1_under_witness:
+  assumes target_solution: "solves X Y"
+    and witness: "\<exists>V. required_for Y X V \<and> solves X V"
   shows "X \<in> solution_space Y X"
-  by (simp add: solution_space_def)
+  using witness
+  by (auto simp: solution_space_def problem_space_def)
 
 end
 

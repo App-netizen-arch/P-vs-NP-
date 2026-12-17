@@ -34,14 +34,23 @@ proof (rule set_eqI)
 qed
 
 lemma demo_solution_space:
-  "demo.solution_space Whole_Problem Whole_Answer =
-     {Whole_Answer, Component_Answer}"
+  "demo.solution_space Whole_Problem Whole_Answer = {Component_Answer}"
 proof (rule set_eqI)
   fix T
   show "T \<in> demo.solution_space Whole_Problem Whole_Answer \<longleftrightarrow>
-        T \<in> {Whole_Answer, Component_Answer}"
+        T \<in> {Component_Answer}"
     by (cases T) (simp_all add: demo.solution_space_def demo_problem_space)
 qed
+
+lemma demo_whole_answer_solves_target:
+  "demo.solves Whole_Answer Whole_Problem"
+  by simp
+
+(* Counterinterpretation to the inference that X solves Y alone implies
+   X belongs to the solution set of the required subproblems of Y. *)
+lemma demo_proposition_1_1_not_entailed:
+  "Whole_Answer \<notin> demo.solution_space Whole_Problem Whole_Answer"
+  by (simp add: demo.solution_space_def demo.problem_space_def)
 
 lemma demo_component_is_subproblem:
   "demo.subproblem_of Component_Problem Whole_Problem"
@@ -50,9 +59,5 @@ lemma demo_component_is_subproblem:
 lemma demo_subproblem_relation_is_not_reflexive:
   "\<not> demo.subproblem_of Whole_Problem Whole_Problem"
   by (simp add: demo.subproblem_of_def)
-
-lemma demo_provided_solution_belongs_to_solution_space:
-  "Whole_Answer \<in> demo.solution_space Whole_Problem Whole_Answer"
-  by (simp add: demo.solution_space_def)
 
 end

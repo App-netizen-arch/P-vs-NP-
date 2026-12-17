@@ -43,16 +43,37 @@ class Phase1SemanticsTests(unittest.TestCase):
             frozenset({self.component}),
         )
 
-    def test_solution_space_contains_the_provided_solution(self):
-        self.assertIn(
+    def test_provided_solution_is_not_automatically_in_solution_space(self):
+        self.assertFalse(
+            self.model.provided_solution_has_space_witness(
+                self.whole, self.whole_answer
+            )
+        )
+        self.assertNotIn(
             self.whole_answer,
             self.model.solution_space(self.whole, self.whole_answer),
         )
 
     def test_solution_space_contains_solutions_to_required_problems(self):
-        self.assertIn(
-            self.component_answer,
+        self.assertEqual(
             self.model.solution_space(self.whole, self.whole_answer),
+            frozenset({self.component_answer}),
+        )
+
+    def test_provided_solution_enters_space_if_it_solves_a_required_problem(self):
+        model_with_witness = FiniteProblemModel(
+            problems=self.model.problems,
+            solutions=self.model.solutions,
+            solves=self.model.solves | frozenset({
+                (self.whole_answer, self.component),
+            }),
+            furnishes=self.model.furnishes,
+            required_for=self.model.required_for,
+        )
+        self.assertTrue(
+            model_with_witness.provided_solution_has_space_witness(
+                self.whole, self.whole_answer
+            )
         )
 
     def test_subproblem_orientation_matches_source_notation(self):

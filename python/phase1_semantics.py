@@ -7,6 +7,10 @@ The implementation deliberately keeps:
 
 as separate relations. No implication between the latter two is assumed
 unless a model explicitly satisfies the coherence condition.
+
+The solution space is interpreted directly as solutions to required problems.
+The supplied solution is not inserted by fiat: Proposition 1.1 is tested as
+a separate claim.
 """
 from __future__ import annotations
 
@@ -89,7 +93,7 @@ class FiniteProblemModel:
             raise ValueError("the supplied solution does not solve the target problem")
 
     def problem_space(self, problem: Problem, solution: Solution) -> FrozenSet[Problem]:
-        """P_Y(X): the problems recorded as required to provide X for Y."""
+        """P_Y(X): problems recorded as required to provide X for Y."""
         self._require_valid_pair(problem, solution)
         return frozenset(
             required
@@ -98,14 +102,19 @@ class FiniteProblemModel:
         )
 
     def solution_space(self, problem: Problem, solution: Solution) -> FrozenSet[Solution]:
-        """S_Y(X): X plus solutions to problems in P_Y(X)."""
+        """S_Y(X): solutions to problems in P_Y(X); X is not inserted."""
         required = self.problem_space(problem, solution)
-        derived = {
+        return frozenset(
             candidate
             for candidate, solved_problem in self.solves
             if solved_problem in required
-        }
-        return frozenset({solution, *derived})
+        )
+
+    def provided_solution_has_space_witness(
+        self, problem: Problem, solution: Solution
+    ) -> bool:
+        """Whether X itself solves at least one problem in the induced space."""
+        return solution in self.solution_space(problem, solution)
 
     def is_subproblem(self, candidate: Problem, target: Problem) -> bool:
         """V ≤ Y means a solution to Y furnishes a solution to V."""
