@@ -62,3 +62,58 @@ def solutions_to_obtained_problems(
         for solution, problem in solves
         if problem in obtained_problems
     )
+
+def source_decision_bridge_is_exact(
+    problems: Iterable[Problem],
+    solutions: Iterable[Solution],
+    solves: frozenset[tuple[Solution, Problem]],
+    problem_encodings: Mapping[Problem, Instance],
+    solution_encodings: Mapping[Solution, Certificate],
+    language: frozenset[Instance],
+    certificates: Iterable[Certificate],
+    verifier: Verifier,
+) -> bool:
+    """Check a proposed source-to-language bridge on a finite test domain.
+
+    For every source problem, this checks agreement among (i) existence of a
+    source solution, (ii) membership of its encoding in the proposed language,
+    and (iii) existence of a verifier-accepted certificate in the supplied
+    finite certificate pool. It also checks that each encoded source solution
+    verifies its corresponding problem.
+
+    This is an executable finite-domain audit only. It does not establish a
+    general representation theorem, an encoding-length bound, or polynomial
+    verifier runtime. The source paper supplies none of the maps or bridge
+    conditions; callers must provide them explicitly.
+    """
+    problem_values = tuple(problems)
+    solution_values = tuple(solutions)
+    certificate_values = tuple(certificates)
+
+    if any(problem not in problem_encodings for problem in problem_values):
+        return False
+    if any(solution not in solution_encodings for solution in solution_values):
+        return False
+
+    for problem in problem_values:
+        encoded_problem = problem_encodings[problem]
+        source_has_solution = any(
+            (solution, problem) in solves for solution in solution_values
+        )
+        language_accepts = encoded_problem in language
+        verifier_accepts = any(
+            verifier(encoded_problem, certificate)
+            for certificate in certificate_values
+        )
+
+        if not (source_has_solution == language_accepts == verifier_accepts):
+            return False
+
+        for solution in solution_values:
+            if (solution, problem) in solves and not verifier(
+                encoded_problem, solution_encodings[solution]
+            ):
+                return False
+
+    return True
+
