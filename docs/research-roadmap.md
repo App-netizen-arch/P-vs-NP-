@@ -23,7 +23,7 @@ The target is viXra:2412.0121 v1. The previously confused viXra:2412.0103 record
 
 ## Phase 1 — Formal semantic model
 
-**Status:** initial formal semantic interface implemented on `phase-1/formal-semantics`. GitHub Actions run [#71](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50074832399) passed Python compilation, manifest validation, all 34 repository tests, and the Isabelle2026 session on commit `017f806eac4b6dc2b40c91383e86d7dd72a4bee3`. The remaining source-interpretation obligations are still open.
+**Status:** complete as a source-faithful typed semantic model and boundary audit on `phase-1/formal-semantics`. The branch now contains explicit `required_for` and `obtained` membership predicates, conditional self-membership results, and a conditional schema for bridging to decision languages. The source does not provide unique membership rules or an encoding/verifier bridge; these are documented source limitations, not filled with assumptions. Completion changes are awaiting the final CI run on the updated PR head.
 
 Deliverables:
 - formal/phase1/Problem_Model.thy
@@ -39,7 +39,7 @@ Deliverables:
 
 The source's abstract problems and solutions are separate typed objects. The induced spaces are kept as set-valued operators because the opening definitions do not yet provide a complete membership construction. Conditional all-subproblems and obtained-problem interpretations are also formalized without assuming reflexivity or Proposition 1.1. The 2022 predecessor v1/v2 difference is recorded: v1 states X in P_Y(X), while v2 and the 2024 target state Y in P_Y(X). The source's "complexity" and "index" are represented as cardinalities, not running-time functions. The standard decision-language/certificate model is separate and does not yet claim polynomial verifier bounds.
 
-**Open obligations:** justify the exact members of P_Y(X) and S_Y(X), test Proposition 1.1 without assuming it, and either prove a source-faithful bridge to encoded decision languages or document that the manuscript does not provide one. Phase 1 does not assume Theorem 1.6 or any P-vs-NP conclusion.
+**Phase 1 closure:** exact induced-space membership predicates are parameterized because the manuscript and inspected predecessor texts do not operationalize them; the decision-language bridge is conditional and its missing source data are enumerated. Phase 2 audits the iterative entropy proof of Theorem 1.6. Phase 4 handles any justified concrete encoding and resource-bounded verifier. No P-vs-NP conclusion is assumed.
 
 ## Phase 2 — Foundational structural claims
 
@@ -71,4 +71,4 @@ A phase requires inspected source material, Isabelle build evidence where formal
 
 ## Current status
 
-Phase 0 is complete. Phase 1 is in progress. Phases 2–7 are not certified complete. No result for P versus NP is claimed.
+Phase 0 is complete and merged. Phase 1 is complete as a formalization and source-boundary audit, pending final CI verification of its completion commit. Phases 2–7 are not certified complete. No result for P versus NP is claimed.
