@@ -4,9 +4,9 @@ This repository is a research workspace for a source-faithful reconstruction and
 
 ## Current state
 
-- **Phase 0:** complete on `phase-0/source-recovery`. The source register, corrected printed-page crosswalk, commit/tree provenance, documentary-obligation ledger, Python validator (18 tests), and Isabelle/HOL provenance theory passed GitHub Actions run #54.
-- **Mathematical status:** the manuscript's claim (P=NP) is an author claim, not an established result of this repository. No P-vs-NP theorem is claimed proved here.
-- Later phase directories remain scaffolding until their obligations are actually discharged.
+- **Phase 0:** complete and merged into main. Its source records, corrected printed-page crosswalk, documentary-obligation ledger, 18 Python tests, and Isabelle/HOL provenance theory passed GitHub Actions run #56.
+- **Phase 1:** initial formal semantic model implemented on phase-1/formal-semantics; its CI gate and remaining semantic obligations are pending.
+- **Mathematical status:** the manuscript's claim (P=NP) is an author claim, not an established result of this repository. No P-vs-NP theorem is claimed proved.
 
 ## Rules
 
@@ -37,15 +37,14 @@ This repository is a research workspace for a source-faithful reconstruction and
 - reports/: phase and final reports.
 - sources/: reviewed source manifest.
 
-A phase is complete only after its source analysis, formal build, Python checks, obligation ledger, report, and CI evidence are all reviewed. Phase 0's ledger is documentary/provenance-focused; it does not certify a mathematical result.
+A phase is complete only after its source analysis, formal build, Python checks, obligation ledger, report, and CI evidence are all reviewed.
 
-## Phase 0 quick checks
+## Verification commands
 
-Run:
-- python python/validate_source_manifest.py sources/source-manifest.json
-- python -m unittest discover -s python/tests -v
-- isabelle build -D formal P_vs_NP_Scaffold
+python python/validate_source_manifest.py sources/source-manifest.json
+python -m unittest discover -s python/tests -v
+isabelle build -D formal P_vs_NP_Scaffold
 
 The primary-source identity is **viXra:2412.0121**, not viXra:2412.0103 (a different paper titled *Problem Theory*). See the Phase 0 source register, version comparison, and proof-obligations/phase0.md.
 
-The Phase 0 validator checks local record structure and consistency. It does not fetch external records or verify arbitrary Git objects.
+Phase 1 deliberately separates the manuscript's abstract problem/solution vocabulary from conventional decision languages and certificates. It is still an audit in progress, not a P=NP result.
