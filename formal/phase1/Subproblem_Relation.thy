@@ -14,21 +14,21 @@ begin
 *)
 
 definition subproblem_via_transfer ::
-  \"('solution => 'problem => 'problem => 'solution => bool) =>
+  "('solution => 'problem => 'problem => 'solution => bool) =>
    ('solution => 'problem => bool) =>
-   'problem => 'problem => bool\" where
-  \"subproblem_via_transfer transfer solves v y =
-    (ALL x. solves x y --> (EX t. transfer x y v t & solves t v))\"
+   'problem => 'problem => bool" where
+  "subproblem_via_transfer transfer solves v y =
+    (ALL x. solves x y --> (EX t. transfer x y v t & solves t v))"
 
 lemma subproblem_via_transfer_characterization:
-  \"subproblem_via_transfer transfer solves v y =
-    (ALL x. solves x y --> (EX t. transfer x y v t & solves t v))\"
+  "subproblem_via_transfer transfer solves v y =
+    (ALL x. solves x y --> (EX t. transfer x y v t & solves t v))"
   by (simp add: subproblem_via_transfer_def)
 
 lemma subproblem_via_transfer_supplies_target_solution:
-  assumes \"subproblem_via_transfer transfer solves v y\"
-      and \"solves x y\"
-  obtains t where \"transfer x y v t\" and \"solves t v\"
+  assumes "subproblem_via_transfer transfer solves v y"
+      and "solves x y"
+  obtains t where "transfer x y v t" and "solves t v"
   using assms by (auto simp: subproblem_via_transfer_def)
 
 definition all_subproblems_space ::
