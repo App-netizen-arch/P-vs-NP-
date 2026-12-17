@@ -24,7 +24,7 @@ Phase 1 must give explicit types and domains to problems, solutions, solving, su
 | P1-10 | Check whether the minimal typed interface entails Theorem 1.6. | Separate finite witness; do not assume Y in P_Y(X) in the Phase 1 locale. | Closed for the minimal interface; audit of the paper's iterative entropy proof transferred to Phase 2 |
 | P1-11 | Give a source-faithful construction of induced-space membership. | Expose required_for and obtained as explicit membership predicates; establish whether the source determines them uniquely. | Closed as source limitation: predicates are formalized, but the target and inspected predecessor texts do not define their membership rules |
 | P1-12 | Bridge abstract source problems to encoded decision languages. | Conditional Isabelle bridge schema plus finite Python checker; list the extra encoders, verifier, and exactness assumptions. | Closed as source limitation: no encoding, language, verifier, or preservation data are supplied by the source |
-| P1-13 | Reproduce formal and executable checks. | Python unit tests, Isabelle2026 session build, and GitHub Actions on the Phase 1 branch. | Pending final CI for completion commit |
+| P1-13 | Reproduce formal and executable checks. | Python unit tests, Isabelle2026 session build, and GitHub Actions on the Phase 1 branch. | Passed: push run [#111](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50079079166) and PR run [#112](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50079085001), both on code commit `dedb89146c8cb02b2f2b4e11dc7720efef071fa5`; all 37 Python tests, manifest validation, compilation, and Isabelle2026 session succeeded |
 
 ## Formalization cautions
 
@@ -36,7 +36,7 @@ Phase 1 must give explicit types and domains to problems, solutions, solving, su
 
 ## Exit condition
 
-Phase 1 is complete as a source-faithful semantic model and boundary audit. The two induced-space membership relations are explicit parameters, and the abstract-to-language bridge is a conditional schema; the inspected source texts do not supply the data needed to instantiate them. Every added assumption is separated from the source statements. The iterative Theorem 1.6 proof audit and any resource-bounded verifier construction belong to Phases 2 and 4 respectively. No P=NP theorem is claimed.
+Phase 1 is complete as a source-faithful semantic model and boundary audit. The latest code commit passed both Python and Isabelle2026 CI (runs #111 and #112). The two induced-space membership relations are explicit parameters, and the abstract-to-language bridge is a conditional schema; the inspected source texts do not supply the data needed to instantiate them. Every added assumption is separated from the source statements. The iterative Theorem 1.6 proof audit and any resource-bounded verifier construction belong to Phases 2 and 4 respectively. No P=NP theorem is claimed.
 
 
 | P1-14 | Reconcile the target with the cited 2022 predecessor's version history. | Compare the DOI v1 PDF, viXra:2211.0091 v1/v2, and the 2023 restatement; record wording and self-membership changes without conflating versions. | Documentary reconciliation complete; mathematical consequences transferred to Phase 2 |
@@ -50,4 +50,5 @@ Phase 1 is complete as a source-faithful semantic model and boundary audit. The 
 - `formal/phase1/Source_Semantics_Boundary.thy`: direct predicate-level form of the two natural-language induced-space definitions; exact conditions for Proposition 1.1 and Theorem 1.6 are exposed.
 - `formal/phase1/Decision_Language_Bridge.thy`: conditional representation schema; all bridge assumptions are explicit and additional to the source.
 - `python/phase1/decision_languages.py`: finite bridge checker; tests explicitly distinguish a matching representation from a mismatched language.
+- CI: [push run #111](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50079079166) and [PR run #112](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50079085001), both successful on code commit `dedb89146c8cb02b2f2b4e11dc7720efef071fa5`; 37 Python tests and the Isabelle2026 session passed.
 - Source comparison: the cited 2022 DOI PDF uses the earlier "all sub-problems" wording and states (X \in P_Y(X)); the 2023 restatement and 2024 target use "all problems to be solved", and the 2024 target states (Y \in P_Y(X)). The DOI PDF also leaves "obtained" undefined (printed pp. 1–2).
