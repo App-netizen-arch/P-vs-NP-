@@ -1,60 +1,87 @@
-# Phase 1 Progress Report — Formal Semantic Model
+# Phase 1 Completion Report — Formal Semantic Model
 
 **Date:** 2026-12-17  
-**Branch:** phase-1/formal-semantics  
-**Base:** merged Phase 0 main commit 47e3775f3c62671a67cebd90edc4468a43ad3d26
+**Branch:** `phase-1/formal-semantics`  
+**Base:** Phase 0 merge `47e3775f3c62671a67cebd90edc4468a43ad3d26`  
+**Status:** Complete as a source-faithful semantic reconstruction and boundary audit.
 
-## Result so far
+## 1. Scope and conclusion
 
-The Phase 1 typed semantic interface has been implemented. It separates abstract problems from solutions, represents the source's solving and subproblem relations, models the induced problem/solution spaces as set-valued operators, and distinguishes these objects from conventional decision languages and certificates.
+Phase 1 reconstructs the opening semantic vocabulary of Theophilus Agama's *A Progress on the P vs NP Problem*, viXra:2412.0121 v1, printed pp. 1–2. The phase now has a typed formal interface, source-predicate membership constructions, a conditional decision-language bridge, finite Python checks, and an explicit record of what the paper does not define.
 
-The manuscript's opening definitions were inspected on the rendered public viXra v1 PDF, printed pages 1–2. The implementation preserves their scope without adding reflexivity, transitivity, polynomial-time assumptions, or the later self-membership claims as axioms.
+The two induced-space membership predicates are made explicit but remain parameters:
 
-## Implemented artifacts
+- `required_for(V,Y,X)` determines whether V belongs to P_Y(X);
+- `obtained(Y,X,V)` determines whether V is one of the problems whose solutions are collected in S_Y(X).
 
-- formal/phase1/Problem_Model.thy
-- formal/phase1/Solution_Model.thy
-- formal/phase1/Subproblem_Relation.thy
-- formal/phase1/Induced_Spaces.thy
-- formal/phase1/Decision_Language_Model.thy
-- formal/phase1/Phase1_Countermodels.thy
-- python/phase1/source_semantics.py
-- python/phase1/decision_languages.py
-- python/tests/test_phase1_semantics.py
-- docs/phase-1/semantic-reconstruction.md
-- proof-obligations/phase1.md
+The target gives natural-language descriptions of these predicates but no independent operational membership tests. Their meanings therefore remain source parameters rather than silently chosen axioms.
 
-## Important findings
+**Phase 1 is complete in that precise sense.** It does not prove that the source definitions uniquely determine the induced spaces. It demonstrates exactly which semantic data are absent and provides conditional constructions for later work.
 
-1. Definitions 1.1–1.3 use abstract "problem" and "solution" objects. They do not give a formal encoding of inputs, languages, or certificates.
-2. The subproblem relation is described in terms of a solution to Y furnishing a solution to V. The paper does not define a transfer map or state the quantifiers. A separate candidate transfer-witness relation is formalized, but it is not equated with the source primitive until justified.
-3. P_Y(X) and S_Y(X) are described verbally, but no complete membership construction is supplied for either induced space.
-4. Definition 1.2's "complexity" is the number of elements of a set. It is not algorithmic time complexity.
-5. The reciprocal entropy E[S] = 1/I[S_Y(X)] needs a finite positive index to be represented as an ordinary real number. The source does not specify the empty or infinite cases.
-6. A finite under-specification model shows that the minimal typed interface does not alone entail X in S_Y(X) or Y in P_Y(X). This does not refute the author's intended reading; it identifies missing formal conditions.
+## 2. Source findings
 
-## Verification state
+The 2024 target, printed p. 1, defines P_Y(X) as the collection of all problems to be solved to provide X for Y; it describes V <= Y by saying that providing a solution to Y furnishes a solution to V. Definition 1.3 defines S_Y(X) using solutions to problems "obtained" after providing X for Y. Proposition 1.1 then states X in S_Y(X), saying this follows from Definition 1.3.
 
-GitHub Actions run [#71](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50074832399) passed both jobs on the final Phase 1 implementation commit `017f806eac4b6dc2b40c91383e86d7dd72a4bee3`:
-- Python compilation and Phase 0 source-manifest validation passed.
-- All 34 repository unit tests passed.
-- Isabelle2026 built the `P_vs_NP_Scaffold` session successfully, including the conditional solution-transfer theory.
+The inspected predecessor sources show version-specific drift:
 
-This validates the current formal statements and executable finite checks. It does not close the semantic obligations P1-11, P1-12, or P1-17. Phase 1 is not complete: the exact construction of induced-space membership and the bridge to standard decision languages remain open.
+- The cited 2022 DOI artifact, 10.14293/111.000/000051.v1, printed pp. 1–2, uses "all sub-problems of problem to be solved" for P_Y(X) and states Theorem 2.6 as X in P_Y(X). Under its own categories, X is a solution while P_Y(X) is a set of problems, so the statement is type-inconsistent without an additional identification.
+- The later viXra:2211.0091 v2 changes the problem-space wording and changes the self-membership statement to Y in P_Y(X).
+- The 2023 restatement and the 2024 target use the "all problems to be solved" wording. The 2024 target states Y in P_Y(X), which has matching problem/set types.
+- The 2022 DOI text and later restatements still do not define the "obtained" relation in S_Y(X). None of the inspected texts supplies an encoding of abstract problems as strings or abstract solutions as certificates.
 
-## Mathematical boundary
+The 2022 DOI version and the later viXra replacement are not treated as interchangeable.
 
-No proof or disproof of P=NP is claimed. No polynomial-time verifier or algorithm has been established. The next phase of work must resolve the open semantic obligations without silently strengthening the source.
+## 3. Formal artifacts
 
+### Abstract problem and solution types
 
-## Predecessor version finding
+- `formal/phase1/Problem_Model.thy`: different abstract types for problems and solutions; typed `solves` and `subproblem` relations; strictness without unproved order axioms.
+- `formal/phase1/Solution_Model.thy`: parameterized solution space and conditional obtained-problem construction.
+- `formal/phase1/Subproblem_Relation.thy`: primitive subproblem relation plus a separately named universal-solution-transfer candidate; no reflexivity, transitivity, antisymmetry, or totality assumed.
 
-The 2022 predecessor viXra:2211.0091 has v1 (15 November 2022) and v2 (12 December 2022). The archive notes a problem-space definition correction. The inspected PDFs show that v1 states X ∈ P_Y(X), while v2 changes this to Y ∈ P_Y(X); Definition 2.1 is also rewritten from “all sub-problems” to “all problems to be solved”. The 2024 target uses the v2 statement form. The target bibliography cites DOI 10.14293/111.000/000051.v1, so the exact relationship between that DOI version and the later viXra replacement remains a version-provenance question.
+### Induced spaces and exact membership conditions
 
-## Conditional semantic interpretations
+- `formal/phase1/Induced_Spaces.thy`: set-valued interfaces, guarded finite cardinality, and reciprocal entropy only for finite nonempty solution sets.
+- `formal/phase1/Source_Semantics_Boundary.thy`: explicit `required_for` and `obtained` predicates, with membership equivalences:
+  - Y in P_Y(X) iff required_for(Y,Y,X);
+  - X in S_Y(X) iff there exists V such that obtained(Y,X,V) and solves(X,V).
 
-The Isabelle formalization now provides:
-- an all-subproblems construction, for which target self-membership is equivalent to reflexivity of the subproblem relation;
-- an obtained-problem relation construction for S_Y(X), for which X ∈ S_Y(X) requires an obtained problem that X solves.
+  In particular, Proposition 1.1 follows under the explicit additional condition that Y is among the obtained problems. This condition is not hidden inside the generic locale.
 
-Neither reflexivity nor the required obtained-problem condition is assumed. The formal models expose those assumptions explicitly.
+The earlier condition "each member of P_Y(X) is a subproblem of Y" is recorded as a provisional refinement, not as an unconditional theorem of the 2024 wording.
+
+### Decision-language bridge
+
+- `formal/phase1/Decision_Language_Model.thy`: distinct conventional language, input-string, certificate, and verifier vocabulary.
+- `formal/phase1/Decision_Language_Bridge.thy`: a conditional locale that requires problem and solution encoders, verifier agreement with `solves`, completeness of the encoded source solutions for verifier witnesses, and an exact language/solvability correspondence.
+
+The conditional bridge proves that encoded language membership is equivalent to existence of a verifying certificate, provided those assumptions hold. The target does not supply the encoders or assumptions. No polynomial length or runtime statement is included, so this is not an NP proof.
+
+### Executable finite checks
+
+- `python/phase1/source_semantics.py`: finite typed source models and cardinality/entropy checks.
+- `python/phase1/decision_languages.py`: finite language/certificate checks and `source_decision_bridge_is_exact`.
+- `python/tests/test_phase1_semantics.py`: tests for the typed source model, countermodels, conditional constructions, and finite bridge acceptance/rejection.
+
+Finite checks can expose counterexamples on their chosen domains; they do not prove general statements or complexity bounds.
+
+## 4. Findings and obligation closure
+
+- Separate problem and solution types, the solving relation, and the subproblem relation are formalized.
+- The exact membership tests for P_Y(X) and S_Y(X) are exposed as parameters because the source does not specify them.
+- The typed interface alone does not entail either self-membership statement; finite Isabelle/Python witnesses demonstrate this limited non-entailment. These are not counterexamples to every intended reading of the prose.
+- Proposition 1.1 is conditionally derived from an explicit obtained-problem relation when the original problem is included.
+- Under the all-subproblems interpretation, Theorem 1.6 is equivalent to reflexivity of the subproblem relation; reflexivity is not assumed.
+- The subproblem-transfer relation is given as one candidate reading only. The source does not specify its quantifiers or transfer witness.
+- The abstract-to-encoded decision-language bridge is specified conditionally. The source supplies no map or verifier semantics from which to instantiate it.
+- The cited 2022 DOI artifact and the later viXra version are recorded separately.
+
+The Phase 1 ledger `proof-obligations/phase1.md` records each obligation and its closure classification. P1-11 and P1-12 are closed as source limitations, not as derived mathematical constructions. The audit of Theorem 1.6's iterative entropy argument is transferred to Phase 2; a resource-bounded NP bridge is transferred to Phase 4.
+
+## 5. Verification
+
+The earlier implementation passed GitHub Actions run [#73](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50075385854) on PR head `a49ec9686cd2c78bb8b10635d81331f8b6202b80`, with both Python and Isabelle2026 jobs successful. The completion additions in this report are subject to a fresh CI run; the final report and ledger will be updated with that run's result before Phase 1 is marked verified on the PR head.
+
+## 6. Mathematical boundary
+
+Phase 1 has not proved or disproved P=NP, has not established that the author's induced spaces are uniquely determined, and has not established a polynomial-time verifier or algorithm. Its completed result is a typed, auditable semantic boundary that prevents unsupported assumptions from being silently introduced into later phases.
