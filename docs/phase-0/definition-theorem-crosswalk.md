@@ -21,9 +21,9 @@
 | §1, Thm. 1.11, p. 4 | Maximal proper subproblems imply regularity | Structural implication. | Phase 2 |
 | §2, Defs. 2.1–2.3, p. 4 | (C_r(T,U)), (C_v(T,U)), equilibrium | Introduces resolution and verification time for a problem/solution pair. | Phase 3 |
 | §2, Prop. 2.1, p. 5 | Subproblem complexity inequalities | Uses sums of subproblem costs. | Phase 3 |
-| §2, Prop. 2.2, p. 5 | Equilibrium descent claim | Claims existence of an equilibrium subproblem under regularity and pairwise inequality assumptions. | Phase 3 |
+| §2, Prop. 2.2, pp. 5–6 | Equilibrium descent claim | Claims existence of an equilibrium subproblem under regularity and pairwise inequality assumptions. | Phase 3 |
 | §2, Thm. 2.5, p. 6 | Polynomial maximal-subproblem resolution plus equilibrium | Claims polynomial verification time for the full problem. | Phase 3 |
-| §2, Prop. 2.3, p. 6 | Equilibrium from all proper subproblems | Claims equality of aggregate resolution and verification complexities. | Phase 3 |
+| §2, Prop. 2.3, pp. 6–7 | Equilibrium from all proper subproblems | Claims equality of aggregate resolution and verification complexities. | Phase 3 |
 | §2, Thm. 2.7, p. 7 | Irreducible problem has infinite resolution complexity or is unsolvable | Uses infinitely many proper subproblems and a convergence-to-zero argument. | Phase 2–3 |
 | §2, Thm. 2.8, pp. 7–8 | Extension principle | Claims equilibrium propagates from a minimal subproblem through a regular reducible problem. | Phase 3 |
 | §2, Cor. 2.1, p. 8 | Polynomial verification implies polynomial resolution under stated hypotheses | Depends on Theorem 2.8. | Phase 3 |

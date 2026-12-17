@@ -37,7 +37,7 @@ The source register distinguishes public identifiers from publication status. Th
 Rendered pages of the public v1 PDF were checked. The crosswalk now records:
 - Definitions 1.4–1.5 and Theorem 1.6 on p. 2; Definition 1.7 on p. 2.
 - Definitions 1.8–1.10 and Propositions 1.2–1.4 on p. 3; Theorem 1.11 on p. 4.
-- Definitions 2.1–2.3 on p. 4; Propositions 2.1–2.2 on p. 5; Theorem 2.5 and Proposition 2.3 on p. 6.
+- Definitions 2.1–2.3 on p. 4; Proposition 2.1 on p. 5; Proposition 2.2 spans pp. 5–6; Theorem 2.5 on p. 6; Proposition 2.3 spans pp. 6–7.
 - Theorem 2.7 on p. 7; Theorem 2.8 spans pp. 7–8; Corollary 2.1, Definition 2.10 and Proposition 2.4 on p. 8.
 - Definitions 3.1–3.3, Proposition 3.1 and Theorem 3.4 on p. 9.
 - Definitions 4.1–4.5 on p. 10; Proposition 4.1, Definition 4.6 and Proposition 4.2 on p. 11.
