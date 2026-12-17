@@ -45,8 +45,10 @@ lemma reciprocal_entropy_requires_finite_positive_index:
   shows "finite A & card A > 0"
   using assms by (auto simp: reciprocal_entropy_def)
 
-locale induced_space_model = problem_model +
-  fixes problem_space :: "'problem => 'solution => 'problem set"
+locale induced_space_model =
+  fixes solves :: "'solution => 'problem => bool"
+    and subproblem :: "'problem => 'problem => bool"
+    and problem_space :: "'problem => 'solution => 'problem set"
     and solution_space :: "'problem => 'solution => 'solution set"
   assumes problem_space_members_are_subproblems:
     "v : problem_space y x ==> subproblem v y"
