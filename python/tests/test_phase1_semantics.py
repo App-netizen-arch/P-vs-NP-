@@ -15,6 +15,7 @@ from phase1.decision_languages import (  # noqa: E402
     certificate_represents_language_on_finite_domain,
     has_certificate,
     solutions_to_obtained_problems,
+    source_decision_bridge_is_exact,
 )
 
 
@@ -141,6 +142,48 @@ class DecisionLanguageTests(unittest.TestCase):
             frozenset(), solves
         )
         self.assertNotIn("X", result)
+
+
+    def test_source_decision_bridge_accepts_exact_finite_representation(self):
+        problems = {"Y", "N"}
+        solutions = {"X"}
+        solves = frozenset({("X", "Y")})
+        problem_encodings = {"Y": "yes-input", "N": "no-input"}
+        solution_encodings = {"X": "witness"}
+        language = frozenset({"yes-input"})
+        certificates = {"witness"}
+        verifier = lambda instance, cert: (instance, cert) == ("yes-input", "witness")
+        self.assertTrue(
+            source_decision_bridge_is_exact(
+                problems, solutions, solves, problem_encodings,
+                solution_encodings, language, certificates, verifier
+            )
+        )
+
+    def test_source_decision_bridge_rejects_language_mismatch(self):
+        problems = {"Y", "N"}
+        solutions = {"X"}
+        solves = frozenset({("X", "Y")})
+        problem_encodings = {"Y": "yes-input", "N": "no-input"}
+        solution_encodings = {"X": "witness"}
+        language = frozenset({"yes-input", "no-input"})
+        certificates = {"witness"}
+        verifier = lambda instance, cert: (instance, cert) == ("yes-input", "witness")
+        self.assertFalse(
+            source_decision_bridge_is_exact(
+                problems, solutions, solves, problem_encodings,
+                solution_encodings, language, certificates, verifier
+            )
+        )
+
+    def test_source_decision_bridge_requires_total_encodings(self):
+        self.assertFalse(
+            source_decision_bridge_is_exact(
+                {"Y"}, {"X"}, frozenset({("X", "Y")}),
+                {}, {"X": "witness"}, frozenset({"yes-input"}),
+                {"witness"}, lambda _instance, _cert: True
+            )
+        )
 
 
 if __name__ == "__main__":
