@@ -1,36 +1,37 @@
-# P vs NP — Mathematical Reconstruction Project
+# P vs NP — Independent Argument Reconstruction
 
-This repository records a rigorous, source-traceable reconstruction of Theophilus Agama's problem-space and isotope framework, with the research objective of independently investigating the argument for P = NP in the target manuscript.
+This repository is a research workspace for an independent, source-faithful reconstruction and formal audit of the target P vs NP argument.
 
-## Research rules
+## Current state
+The repository has been reset to the planned scaffold. **All phase materials are placeholders until implemented and verified.** This scaffold does not establish (P=NP) or (P\ne NP).
 
-1. Preserve original terminology and the source's inference sequence before evaluating it.
-2. Do not silently repair, strengthen, or reinterpret a statement. Put any repaired argument in a separate, clearly labelled track.
-3. Every mathematical phase must include both an Isabelle/HOL formalization and a Python verification track.
-4. Python experiments are diagnostic; they do not replace proofs of universal statements or asymptotic complexity bounds.
-5. Isabelle certifies only the formal statements actually encoded. The correspondence between those statements and the source mathematics must be documented.
-6. No theorem is marked proved while required assumptions, constructions, or proof obligations remain unresolved.
-7. A negative result or a discovered gap is an acceptable research outcome. The project does not presuppose that P = NP follows.
+The former Phase 0 source audit, formal theory, and completion reports were intentionally removed in this reset. They must be reconstructed and revalidated before being treated as current evidence.
 
-## Start here
+## Rules
+- Reconstruct the actual source argument before proposing repairs.
+- Preserve source terminology, assumptions, quantifiers, and inference order.
+- Keep repairs and stronger assumptions in separate branches or theories.
+- Use Isabelle/HOL for formalization and Python for executable models and finite experiments.
+- Never represent finite experiments as proof of general or asymptotic claims.
+- Do not report a claim as proved if it depends on an unproved placeholder or unsupported axiom.
+- Report negative findings and limitations explicitly.
 
-- [Research roadmap](docs/research-roadmap.md)
-- [Phase 0 source register](docs/phase-0/source-register.md)
-- [Phase 0 definition/theorem crosswalk](docs/phase-0/definition-theorem-crosswalk.md)
-- [Phase 0 source-corpus audit](docs/phase-0/source-corpus-audit.md)
-- [Phase 0 acceptance criteria](docs/phase-0/acceptance-criteria.md)
-- [Phase 0 report](reports/phase-0-completion-report.md)
+## Planned phases
+0. Source recovery and provenance.
+1. Formal semantics of problems and solutions.
+2. Foundational structural claims.
+3. Resolution and verification complexity.
+4. Standard NP verifier bridge.
+5. Topology, maps, compactness, and isotopes.
+6. Full target P vs NP inference chain.
+7. Independent reproduction and final report.
 
-## Repository layout
+## Layout
+- `docs/`: roadmap, source audit, terminology, and phase records.
+- `formal/`: Isabelle/HOL session and phase theories.
+- `python/`: validators, finite models, experiments, and tests.
+- `proof-obligations/`: mathematical obligations and status.
+- `reports/`: phase and final reports.
+- `sources/`: source manifest.
 
-- docs/: research roadmap, source crosswalks, and audit protocols.
-- formal/: Isabelle/HOL sessions and theories, organized by phase.
-- python/: reproducible manifest checks, tests, and later-phase experiments.
-- sources/: machine-readable source metadata and canonical URLs.
-- proof-obligations/: theorem statements, dependencies, and unresolved obligations (added phase by phase).
-- reports/: phase reports and audit results.
-- .github/workflows/: continuous verification of Python tests and Isabelle sessions.
-
-## Current status
-
-**Phase 0 — source recovery and provenance: complete.** The corrected source records, version distinctions, selected crosswalk, manifest validator, manifest-to-Isabelle generator, and formal register are committed. The corrected GitHub Actions workflow passed the validator, all 29 unit tests, the generated-theory consistency check, and the Isabelle2025-2 session build. Phase 0 does not certify any theorem in the papers or establish P = NP.
+A phase is complete only after its source analysis, formal build, Python checks, obligation ledger, report, and CI evidence are all reviewed.

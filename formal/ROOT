@@ -1,6 +1,31 @@
-session Problem_Space_Reconstruction = HOL +
+session P_vs_NP_Scaffold = HOL +
   options [document = false]
-  directories
-    "phase0"
   theories
-    Phase0_Provenance
+    phase0/Phase0_Provenance
+    phase1/Problem_Model
+    phase1/Solution_Model
+    phase1/Subproblem_Relation
+    phase1/Induced_Spaces
+    phase2/Reducibility
+    phase2/Regularity
+    phase2/Separability
+    phase2/Quotient_Spaces
+    phase2/Foundational_Results
+    phase3/Resolution_Complexity
+    phase3/Verification_Complexity
+    phase3/Complexity_Sums
+    phase3/Equilibrium
+    phase4/Verifier_Model
+    phase4/Certificate_Bounds
+    phase4/NP_Bridge
+    phase5/Compactness
+    phase5/Boundedness
+    phase5/Problem_Maps
+    phase5/Compatibility
+    phase5/Isotopes
+    phase5/Map_Bounds
+    phase6/Target_Assumptions
+    phase6/Target_Lemmas
+    phase6/Surjective_Map
+    phase6/Isotope_Bound_Transfer
+    phase6/P_vs_NP_Argument
