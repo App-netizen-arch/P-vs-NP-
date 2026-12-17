@@ -186,5 +186,23 @@ class DecisionLanguageTests(unittest.TestCase):
         )
 
 
+    def test_source_decision_bridge_rejects_unmapped_verifier_witness(self):
+        problems = {"Y"}
+        solutions = {"X"}
+        solves = frozenset({("X", "Y")})
+        problem_encodings = {"Y": "yes-input"}
+        solution_encodings = {"X": "witness"}
+        language = frozenset({"yes-input"})
+        certificates = {"witness", "spurious"}
+        verifier = lambda instance, cert: instance == "yes-input" and cert in certificates
+        self.assertFalse(
+            source_decision_bridge_is_exact(
+                problems, solutions, solves, problem_encodings,
+                solution_encodings, language, certificates, verifier
+            )
+        )
+
+
+
 if __name__ == "__main__":
     unittest.main()
