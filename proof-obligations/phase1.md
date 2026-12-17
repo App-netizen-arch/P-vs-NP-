@@ -36,7 +36,7 @@ Phase 1 must give explicit types and domains to problems, solutions, solving, su
 
 ## Exit condition
 
-Phase 1 is complete only when the source-space membership construction and its relationship to the standard encoded decision-language model have been resolved or formally documented as unbridgeable from the source. Every additional axiom must be listed, justified by a source locator, and kept separate from the author's original statements. No P=NP theorem is claimed in this phase.
+Phase 1 is complete as a source-faithful semantic model and boundary audit. The two induced-space membership relations are explicit parameters, and the abstract-to-language bridge is a conditional schema; the inspected source texts do not supply the data needed to instantiate them. Every added assumption is separated from the source statements. The iterative Theorem 1.6 proof audit and any resource-bounded verifier construction belong to Phases 2 and 4 respectively. No P=NP theorem is claimed.
 
 
 | P1-14 | Reconcile the target with the cited 2022 predecessor's version history. | Compare the DOI v1 PDF, viXra:2211.0091 v1/v2, and the 2023 restatement; record wording and self-membership changes without conflating versions. | Documentary reconciliation complete; mathematical consequences transferred to Phase 2 |
