@@ -16,22 +16,22 @@ locale source_decision_bridge = problem_model +
     and verifies :: verifier_relation
     and language :: decision_language
   assumes solves_iff_encoded_verifier:
-      "solves x y <-> verifies (encode_problem y) (encode_solution x)"
+      "solves x y \\<longleftrightarrow> verifies (encode_problem y) (encode_solution x)"
     and verifier_witness_has_source_solution:
       "verifies (encode_problem y) w
        --> (EX x. solves x y & encode_solution x = w)"
     and language_is_source_solvability:
-      "encode_problem y : language <-> (EX x. solves x y)"
+      "encode_problem y : language \\<longleftrightarrow> (EX x. solves x y)"
 begin
 
 lemma source_solution_iff_verifier_certificate:
-  "(EX x. solves x y) <-> (EX w. verifies (encode_problem y) w)"
+  "(EX x. solves x y) \\<longleftrightarrow> (EX w. verifies (encode_problem y) w)"
   using solves_iff_encoded_verifier verifier_witness_has_source_solution
   by blast
 
 lemma language_membership_iff_verifier_certificate:
   "encode_problem y : language
-   <-> (EX w. verifies (encode_problem y) w)"
+   \\<longleftrightarrow> (EX w. verifies (encode_problem y) w)"
   using language_is_source_solvability
     source_solution_iff_verifier_certificate
   by blast
