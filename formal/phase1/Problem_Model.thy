@@ -6,18 +6,18 @@ begin
    types. No encoding as a language is built into this carrier. *)
 
 locale abstract_problem_model =
-  fixes solves :: "'solution ⇒ 'problem ⇒ bool"
-    and furnishes :: "'problem ⇒ 'problem ⇒ bool"
-    and required_for :: "'problem ⇒ 'solution ⇒ 'problem ⇒ bool"
+  fixes solves :: "'solution \<Rightarrow> 'problem \<Rightarrow> bool"
+    and furnishes :: "'problem \<Rightarrow> 'problem \<Rightarrow> bool"
+    and required_for :: "'problem \<Rightarrow> 'solution \<Rightarrow> 'problem \<Rightarrow> bool"
 begin
 
-definition solvable :: "'problem ⇒ bool" where
-  "solvable Y ⟷ (∃X. solves X Y)"
+definition solvable :: "'problem \<Rightarrow> bool" where
+  "solvable Y \<longleftrightarrow> (\<exists>X. solves X Y)"
 
 definition valid_problem_solution_pair ::
-  "'problem ⇒ 'solution ⇒ bool"
+  "'problem \<Rightarrow> 'solution \<Rightarrow> bool"
 where
-  "valid_problem_solution_pair Y X ⟷ solves X Y"
+  "valid_problem_solution_pair Y X \<longleftrightarrow> solves X Y"
 
 end
 
@@ -26,6 +26,6 @@ end
    subproblem under the separate furnishes relation. *)
 locale coherent_problem_model = abstract_problem_model +
   assumes required_problem_furnishes_subproblem:
-    "⋀Y X V. required_for Y X V ⟹ furnishes Y V"
+    "\<And>Y X V. required_for Y X V \<Longrightarrow> furnishes Y V"
 
 end

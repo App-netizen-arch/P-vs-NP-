@@ -5,17 +5,17 @@ begin
 datatype demo_problem = Whole_Problem | Component_Problem | Unrelated_Problem
 datatype demo_solution = Whole_Answer | Component_Answer
 
-fun demo_solves :: "demo_solution ⇒ demo_problem ⇒ bool" where
+fun demo_solves :: "demo_solution \<Rightarrow> demo_problem \<Rightarrow> bool" where
   "demo_solves Whole_Answer Whole_Problem = True"
 | "demo_solves Component_Answer Component_Problem = True"
 | "_ _ = False"
 
-fun demo_furnishes :: "demo_problem ⇒ demo_problem ⇒ bool" where
+fun demo_furnishes :: "demo_problem \<Rightarrow> demo_problem \<Rightarrow> bool" where
   "demo_furnishes Whole_Problem Component_Problem = True"
 | "_ _ = False"
 
 fun demo_required_for ::
-  "demo_problem ⇒ demo_solution ⇒ demo_problem ⇒ bool"
+  "demo_problem \<Rightarrow> demo_solution \<Rightarrow> demo_problem \<Rightarrow> bool"
 where
   "demo_required_for Whole_Problem Whole_Answer Component_Problem = True"
 | "_ _ _ = False"
@@ -42,7 +42,7 @@ lemma demo_subproblem_relation_is_not_reflexive:
   by (simp add: demo.subproblem_of_def)
 
 lemma demo_provided_solution_belongs_to_solution_space:
-  "Whole_Answer ∈ demo.solution_space Whole_Problem Whole_Answer"
+  "Whole_Answer \<in> demo.solution_space Whole_Problem Whole_Answer"
   by (simp add: demo.solution_space_def)
 
 end
