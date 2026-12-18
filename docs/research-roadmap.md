@@ -27,7 +27,7 @@ The phase introduces separate problem and solution carriers, the solving relatio
 
 The “problems obtained” phrase in Definition 1.3 is formalized through an independent relation. Full equality with the required-problem relation remains a stronger candidate interpretation; the weaker one-way required-to-obtained bridge needed by the later proof is also stated and checked conditionally. The proof of Theorem 1.6 uses that pointwise inference but does not derive a general bridge from the two definitions. “Furnishes” also remains a primitive relation with a separate candidate transfer semantics.
 
-Final GitHub Actions checks on review commit `cc8dd983884e28fa19f9008e5a5852c538907395`: push run [#181](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50270024861) and PR run [#182](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50270034164). Both passed Python compilation, Phase 0 manifest validation, all 40 repository tests, and the Isabelle2026 session.
+Code-review checks on `cc8dd983884e28fa19f9008e5a5852c538907395` passed in runs #181/#182. The final Phase 1 PR-head synchronization commit `a0e51cd2578a12cf5059313ca26c6dbb293d5d21` passed push run [#218](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50276333925) and PR run [#219](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50276338542); each passed compilation, manifest validation, all 40 tests, and Isabelle2026.
 
 Carry-over boundaries:
 - Phase 2: audit the logical scope of the contradiction assumption, derive or refute the coverage and required-to-obtained premises, test the claimed solution-space embeddings and entropy argument in Theorem 1.6, and then examine order-like structural claims.
