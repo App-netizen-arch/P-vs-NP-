@@ -45,6 +45,12 @@ definition problem_space_composition :: bool where
       y \<in> problem_space v u \<and> solves x y \<and> z \<in> problem_space y x
       \<longrightarrow> z \<in> problem_space v u)"
 
+definition solution_space_composition :: bool where
+  "solution_space_composition \<longleftrightarrow>
+    (\<forall>v u y x z.
+      x \<in> solution_space v u \<and> z \<in> solution_space y x
+      \<longrightarrow> z \<in> solution_space v u)"
+
 definition every_required_problem_is_solvable :: bool where
   "every_required_problem_is_solvable \<longleftrightarrow>
     (\<forall>v u y. solves u v \<and> y \<in> problem_space v u
@@ -66,6 +72,23 @@ proof
   show "z \<in> problem_space v u"
     using composition outer_requires_middle supplied_solves_middle z_member
     unfolding problem_space_composition_def by blast
+qed
+
+lemma solution_space_inclusion_under_bridge_and_composition:
+  assumes bridge: "required_to_obtained_bridge"
+    and composition: "solution_space_composition"
+    and outer_member: "y \<in> problem_space v u"
+    and supplied_solves_middle: "solves x y"
+  shows "solution_space y x \<subseteq> solution_space v u"
+proof
+  fix z
+  assume z_member: "z \<in> solution_space y x"
+  have x_member: "x \<in> solution_space v u"
+    using bridge outer_member supplied_solves_middle
+    unfolding required_to_obtained_bridge_def by blast
+  show "z \<in> solution_space v u"
+    using composition x_member z_member
+    unfolding solution_space_composition_def by blast
 qed
 
 lemma proposition_1_3_under_explicit_solvability_condition:
@@ -319,6 +342,17 @@ proof -
   show ?thesis
     unfolding embedding_model.problem_space_composition_def
     using outer middle inner missing by blast
+qed
+
+lemma embedding_solution_space_composition_fails:
+  "\<not> embedding_model.solution_space_composition"
+proof -
+  have outer: "S_A \<in> embedding_solution_space E_B S_B" by simp
+  have inner: "S_C \<in> embedding_solution_space E_A S_A" by simp
+  have missing: "S_C \<notin> embedding_solution_space E_B S_B" by simp
+  show ?thesis
+    unfolding embedding_model.solution_space_composition_def
+    using outer inner missing by blast
 qed
 
 lemma inclusion_does_not_imply_proper_inclusion:
