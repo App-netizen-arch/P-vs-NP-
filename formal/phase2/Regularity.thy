@@ -218,8 +218,11 @@ proof -
     fix x
     assume xA: "x \<in> image RA UNIV"
     then obtain n where x_eq: "x = RA n" by auto
-    obtain m where fm: "f m = RA n"
-      using covers[of "RA n"] by simp
+    have ra_subproblem: "regular_example_subproblem (RA n) RTop"
+      by simp
+    have ra_covered: "\<exists>i. f i = RA n"
+      using covers[OF ra_subproblem] .
+    then obtain m where fm: "f m = RA n" by blast
     show "x \<in> image f {..<k}"
     proof (cases "m < k")
       case True
