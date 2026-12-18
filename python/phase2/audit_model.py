@@ -197,10 +197,10 @@ class FiniteRelation:
         return all(self.holds(x, x) for x in self.elements)
 
     def is_transitive(self) -> bool:
-        return all(
+        return not any(
             self.holds(x, y) and self.holds(y, z) and not self.holds(x, z)
             for x in self.elements for y in self.elements for z in self.elements
-        ) is False
+        )
 
     def is_antisymmetric(self) -> bool:
         return all(
