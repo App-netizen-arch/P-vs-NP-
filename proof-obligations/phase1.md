@@ -24,6 +24,6 @@
 
 P1-01–P1-08 are implemented and verified. P1-05 is closed conditionally: the direct interpretation is formalized and tested, and an alternative obtained relation remains explicit. P1-09 is closed as a source-boundary finding because the target does not define the relation between the two collections. Neither is “resolved” by adding an unstated axiom.
 
-P1-10–P1-12 are explicit carry-over topics for Phases 4, 2, and 3 respectively; they are not prerequisites for this phase's semantic-model objective. P1-13 is green on the review commit in both push and pull-request workflows.
+P1-10–P1-12 are explicit carry-over topics for Phases 4, 2, and 3 respectively; they are not prerequisites for this phase's semantic-model objective. P1-09 does not mean the source is wholly silent: although Definitions 1.1 and 1.3 give no general relation, Theorem 1.6 uses a one-way instance of the bridge, now formalized conditionally. Validating that use in the full iterative proof remains Phase 2 work. P1-13 is green on the review commit in both workflows.
 
 **Phase 1 is complete as a formal semantic model and source-boundary audit.** It neither proves nor refutes P=NP, and it does not certify Proposition 1.1 or Theorem 1.6 under every possible intended interpretation.
