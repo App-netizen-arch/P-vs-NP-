@@ -38,11 +38,11 @@ Current scope:
 - the entropy sequence and finite-index domain;
 - abstract-space countermodels for Propositions 1.2 and 1.3;
 - reducibility and irreducibility, Proposition 1.4 under explicit transitivity and antisymmetry;
-- a total-order countermodel to Theorem 1.11 under the source-shaped exhaustive-sequence definition;
+- a total-order countermodel to Theorem 1.11 under both all-subproblems enumeration and the proof's proper-subproblem-chain reading (with V as upper bound);
 - mutual-providing equivalence and quotient/overlap results under explicit equivalence axioms;
 - Python finite models, exact rational entropy checks, and exhaustive enumeration of 16 tiny abstract problem-space assignments.
 
-The source-fidelity refactor preserves the Phase 1 abstract operators. The verified branch passed Python compilation, source-manifest validation, all 62 repository tests, and the Isabelle2026 full-session build. The formal theories and countermodels were independently reviewed against the stated definitions. PR #6 remains open and unmerged.
+The source-fidelity refactor preserves the Phase 1 abstract operators. The verified branch passed Python compilation, source-manifest validation, all 62 repository tests, and the Isabelle2026 full-session build. The formal theories and countermodels were independently reviewed against the stated definitions. The review found no failed proof or broken countermodel; it required a sharper distinction between non-entailment under the abstract interface and refutation of stronger operational readings. This is now stated claim by claim, including the conditional solvability reading of Proposition 1.3. PR #6 remains open and unmerged.
 
 Detailed source analyses:
 - docs/phase-2/theorem-1-6-audit.md

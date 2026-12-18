@@ -24,7 +24,8 @@ Phase 1 leaves \(P_Y(X)\) and \(S_Y(X)\) as abstract set-valued operators. Phase
 | P2-09 | Audit Propositions 1.2 and 1.3. | Abstract-space countermodel to Prop. 1.2 with coherent total order and failed composition; unsolvable member for Prop. 1.3. | Countermodels formalized |
 | P2-10 | Audit Definition 1.7 and quotient/overlap consequences. | Mutual providing is symmetric; reflexivity/transitivity are extra assumptions. Quotient lemmas are conditional. | Conditional results formalized |
 | P2-11 | Audit Definitions 1.8–1.10 and Proposition 1.4. | Reducible/irreducible duality; Prop. 1.4 under transitivity and antisymmetry; separate countermodels for each law. | Conditional theorem and countermodels |
-| P2-12 | Audit Theorem 1.11. | Total-order model where every subproblem has a maximal proper subproblem but no exhaustive descending enumeration exists. | Countermodel formalized |
+| P2-12 | Audit Theorem 1.11 under all-subproblems enumeration. | Total-order model where every subproblem has a maximal proper subproblem but no exhaustive descending enumeration exists. | Countermodel formalized |
+| P2-13 | Check the proof's proper-subproblem chain reading separately from all-subproblems enumeration. | Isabelle definition enumerates every proper subproblem with V as upper bound; the same total-order model has no such chain enumeration. | Countermodel formalized |
 
 ## Implemented artifacts
 
@@ -44,6 +45,12 @@ The full GitHub Actions workflow passed on the verified Phase 2 implementation r
 5. Final PR diff review — 16 changed files, with no open review threads at the time of review.
 
 The Phase 2 implementation is complete and verified on its branch. PR #6 is still open and unmerged for review.
+
+## Independent-review correction
+
+No failed Isabelle proof or broken Python countermodel was identified in the independent Phase 2 review. The substantive correction was semantic scope: countermodels establish non-entailment under the formalized abstract interface, not refutation of every stronger operational reading of the paper. The report and theorem audit now state this claim by claim. Proposition 1.3 is explicitly conditional on whether membership itself carries solvability.
+
+Theorem 1.11 now has a separate formal predicate for the source proof's proper-subproblem chain, with V as an upper bound, in addition to the all-subproblems enumeration predicate.
 
 ## Mathematical boundary
 

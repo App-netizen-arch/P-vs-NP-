@@ -43,6 +43,27 @@ The proof dependencies are now explicit separate predicates:
 
 The full CI workflow passed on the verified Phase 2 branch revision: Python source compilation, Phase 0 source-manifest validation (7 sources and 10 crosswalk entries), all 62 repository tests, and the Isabelle2026 session `P_vs_NP_Scaffold`. The final review covered 16 changed files and found no open review threads. PR #6 remains open and unmerged for review.
 
+## Independent-review correction and interpretation boundary
+
+The independent review found no failed Isabelle proof or broken Python
+countermodel in the inspected Phase 2 implementation. Its substantive
+qualification is that a countermodel proves non-entailment only for the
+formalized interface and premises; it does not automatically refute every
+stronger operational interpretation of the source prose.
+
+The documentation now makes that limitation claim-specific. In particular,
+the Proposition 1.3 countermodel is explicitly limited to the minimal
+abstract-space contract; if induced-space membership itself includes actual
+solvability, the proposition follows conditionally. Proposition 1.2 is
+likewise separated from any stronger composition-closed interpretation.
+
+For Theorem 1.11, the Isabelle audit now checks both (i) enumeration of all
+subproblems and (ii) the proof's more literal proper-subproblem chain, with V
+as the upper bound. The same total-order countermodel defeats both
+enumeration readings.
+
 ## Limitations
 
-Finite countermodels demonstrate failure of specified implications in the exact interpretations defined. They do not exclude every stronger reading of informal source language. No P=NP theorem is claimed or refuted.
+Finite countermodels demonstrate failure of specified implications in the
+exact interpretations defined. They do not exclude every stronger reading
+of informal source language. No P=NP theorem is claimed or refuted.

@@ -24,6 +24,20 @@ definition every_subproblem_has_maximal_proper_subproblem ::
     (\<forall>x. subproblem x v \<longrightarrow>
       (\<exists>y. maximal_proper_subproblem y x))"
 
+
+text \<open>
+A second, source-shaped reading enumerates the proper subproblems only, with
+V serving as the upper bound in the displayed chain. The sequence is
+non-increasing, as in Definition 1.9; distinctness is not silently assumed.
+\<close>
+
+definition regular_by_proper_subproblem_enumeration :: "'problem \<Rightarrow> bool" where
+  "regular_by_proper_subproblem_enumeration v \<longleftrightarrow>
+    (\<exists>f :: nat \<Rightarrow> 'problem.
+      (\<forall>i. subproblem (f (Suc i)) (f i)) \<and>
+      (\<forall>i. proper_subproblem (f i) v) \<and>
+      (\<forall>x. proper_subproblem x v \<longrightarrow> (\<exists>i. f i = x)))"
+
 end
 
 section \<open>Countermodel to Theorem 1.11, even for a total order\<close>
@@ -275,5 +289,66 @@ lemma theorem_1_11_countermodel:
     regular_example_RTop_is_not_regular
     regular_example_RTop_is_not_irregular
   by blast
+
+
+lemma regular_example_no_proper_subproblem_enumeration:
+  fixes f :: "nat \<Rightarrow> regular_example_problem"
+  assumes step:
+      "\<And>i. regular_example_subproblem (f (Suc i)) (f i)"
+    and members:
+      "\<And>i. regular_example_order.proper_subproblem (f i) RTop"
+    and covers:
+      "\<And>x. regular_example_order.proper_subproblem x RTop
+        \<Longrightarrow> \<exists>i. f i = x"
+  shows False
+proof -
+  let ?g = "\<lambda>i. if i = 0 then RTop else f (i - 1)"
+  have g_step:
+      "\<And>i. regular_example_subproblem (?g (Suc i)) (?g i)"
+  proof -
+    fix i
+    show "regular_example_subproblem (?g (Suc i)) (?g i)"
+    proof (cases i)
+      case 0
+      have "regular_example_subproblem (f 0) RTop"
+        using members[of 0]
+        by (simp add: regular_example_order.proper_subproblem_def)
+      then show ?thesis by (simp add: 0)
+    next
+      case (Suc j)
+      then show ?thesis using step[of j] by simp
+    qed
+  qed
+  have g_covers_all:
+      "\<And>x. regular_example_subproblem x RTop \<Longrightarrow>
+        \<exists>i. ?g i = x"
+  proof -
+    fix x
+    assume x_top: "regular_example_subproblem x RTop"
+    show "\<exists>i. ?g i = x"
+    proof (cases "x = RTop")
+      case True
+      then show ?thesis by (rule exI[of _ 0]; simp)
+    next
+      case False
+      have proper: "regular_example_order.proper_subproblem x RTop"
+        using x_top False
+        by (simp add: regular_example_order.proper_subproblem_def)
+      obtain i where fi: "f i = x"
+        using covers[OF proper] by blast
+      show ?thesis
+        by (rule exI[of _ "Suc i"]; simp add: fi)
+    qed
+  qed
+  show False
+    using regular_example_no_descending_enumeration[where f="?g"]
+      g_step g_covers_all by blast
+qed
+
+lemma regular_example_RTop_not_regular_by_proper_subproblem_enumeration:
+  "\<not> regular_example_order.regular_by_proper_subproblem_enumeration RTop"
+  unfolding regular_example_order.regular_by_proper_subproblem_enumeration_def
+  using regular_example_no_proper_subproblem_enumeration by blast
+
 
 end

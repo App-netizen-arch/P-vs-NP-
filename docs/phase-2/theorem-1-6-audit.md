@@ -121,7 +121,19 @@ A parallel solution-space example shows that common membership of one solution d
 
 ### Proposition 1.3, printed p. 3
 
-A finite interpretation has a solved outer problem with an induced problem-space member that has no solution. Solvability therefore requires an additional hypothesis.
+A finite interpretation has a solved outer problem with an induced problem-space
+member that has no solution. This shows that the conclusion is not forced by
+the **minimal abstract Phase 1 contract alone** (typed operators plus the
+subproblem-membership invariant).
+
+It is not a refutation of an operational reading in which membership in
+\(P_V(U)\) itself means that the member is actually solved during the
+construction of U. That stronger reading is captured by the explicit
+solvability condition in
+\(\texttt{every\_problem\_space\_member\_is\_solvable}\);
+under that condition Proposition 1.3 follows. The manuscript's prose may be
+intended to carry such an operational commitment, but the bare abstract
+set-valued interface does not encode it.
 
 ## 5. Formal and executable artifacts
 
@@ -131,6 +143,26 @@ A finite interpretation has a solved outer problem with an induced problem-space
 - python/phase2/countermodels.py: reproducible summary.
 - python/tests/test_phase2_audit.py: regression tests.
 
-## 6. Scope
+## 6. Scope and interpretation discipline
 
-Finite interpretations demonstrate non-entailment under their stated assumptions; they do not exclude every stronger interpretation of informal prose. This phase audits foundational dependencies. It neither proves nor disproves P=NP.
+Every finite countermodel in this phase is a model-theoretic witness against
+entailment from the explicitly stated abstract interface and premises. It is
+not automatically a refutation of every stronger operational interpretation
+that the manuscript's informal descriptions might intend.
+
+In particular:
+- the coverage, problem-to-solution-space bridge, and composition conditions
+  are kept as distinct dependencies rather than silently assumed;
+- Proposition 1.3 follows if solvability of every induced problem-space member
+  is made part of the membership semantics;
+- Proposition 1.2 follows under the corresponding problem-space composition
+  condition, which is not a consequence of common membership alone;
+- Proposition 1.4 is conditional on transitivity and antisymmetry;
+- quotient conclusions are conditional on reflexivity and transitivity of
+  the underlying providing relation;
+- the Theorem 1.11 countermodel is stated against two explicit enumeration
+  readings, not against an unspecified alternative definition of regularity.
+
+No finite experiment is used as a proof of an unrestricted or asymptotic
+claim. This phase audits foundational dependencies. It neither proves nor
+disproves P=NP.

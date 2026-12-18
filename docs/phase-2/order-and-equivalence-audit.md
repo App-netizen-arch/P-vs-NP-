@@ -69,22 +69,45 @@ The Isabelle theorem proves Proposition 1.4 under explicit transitivity and anti
 
 **Classification:** Conditionally proved under two extra order laws; not derived from the unaxiomatized relation.
 
-## 5. Theorem 1.11 — Maximal proper subproblems do not force regularity
+## 5. Theorem 1.11 — Maximal proper subproblems versus exhaustive chains
 
-The source defines regularity using a descending sequence that enumerates every subproblem of V, and then claims that if every subproblem of V has a maximal proper subproblem, V is regular.
+The source's Definition 1.9 describes a sequence of all subproblems with
+\[
+\cdots \leq Y_3 \leq Y_2 \leq Y_1 \leq V,
+\]
+while the proof of Theorem 1.11 constructs the sequence by repeatedly choosing
+a maximal **proper** subproblem. To avoid hiding this distinction, the formal
+audit now checks two explicit readings:
 
-The formal countermodel is a total order with a root and two infinite descending tails:
+1. **All-subproblems enumeration:** the sequence is non-increasing, stays below
+   V, and enumerates every subproblem (including V when the relation is
+   reflexive).
+2. **Proper-subproblem enumeration:** the sequence is non-increasing, each
+   term is a proper subproblem of V, and it enumerates every proper subproblem;
+   V is the upper bound, not a sequence member.
+
+The countermodel is a total order with a root and two infinite descending tails:
 
 - RTop lies above every RA_n and RB_n;
 - RA_(n+1) is below RA_n;
 - RB_(n+1) is below RB_n;
 - every RB_n is below every RA_m.
 
-This relation is reflexive, transitive, antisymmetric, and total. Every subproblem has a maximal proper subproblem: RA_0 is maximal below the root, and each tail element has its next element as a maximal proper subproblem.
+This order is reflexive, transitive, antisymmetric, and total. Every element has
+a maximal proper subproblem: RA_0 is maximal below the root, and each tail
+element has its next element as a maximal proper subproblem.
 
-However, no descending sequence can enumerate all subproblems. Once it reaches RB_0, all later terms must lie below RB_0, so no later term can be any RA_n. Consequently, all infinitely many RA_n would have to occur in the finite prefix before RB_0, which is impossible. The root is not regular. Since the order is total, it is not irregular under the source's incomparability definition either.
+No non-increasing sequence can enumerate all proper subproblems. Once it
+reaches RB_0, all later terms must lie below RB_0, so no later term can be any
+RA_n. All infinitely many RA_n would therefore have to occur in the finite
+prefix before RB_0, which is impossible. The Isabelle theory proves the
+non-enumeration result for the proper-subproblem reading by adjoining RTop as
+a finite initial term; it also proves failure of the all-subproblems reading.
 
-**Classification:** Theorem 1.11 is refuted under the explicit sequence-enumeration interpretation of regularity, even for a total order. Local existence of maximal proper subproblems does not guarantee an exhaustive countable descending chain.
+**Classification:** Theorem 1.11 does not follow from local existence of
+maximal proper subproblems under either explicit exhaustive-sequence
+formalization. This is a countermodel to those formalized readings; it does
+not rule out a materially stronger, separately defined notion of regularity.
 
 ## 6. Isabelle artifacts
 
