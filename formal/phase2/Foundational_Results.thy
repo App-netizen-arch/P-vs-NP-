@@ -68,16 +68,27 @@ lemma phase2_other_pair_satisfies_self_membership:
 
 lemma phase2_theorem_1_6_property_is_false:
   "\<not> phase2_model.theorem_1_6_property"
-  by (auto simp: phase2_model.theorem_1_6_property_def)
+proof -
+  have bad: "phase2_solves X_A P_A \<and>
+      \<not> phase2_required_for P_A X_A P_A"
+    by simp
+  show ?thesis
+    unfolding phase2_model.theorem_1_6_property_def
+    using bad by blast
+qed
 
 lemma phase2_global_nonmembership_assumption_is_false:
   "\<not> phase2_model.global_nonmembership_assumption"
-  using phase2_other_pair_satisfies_self_membership
-  by (auto simp: phase2_model.global_nonmembership_assumption_def)
+  unfolding phase2_model.global_nonmembership_assumption_def
+  using phase2_other_pair_satisfies_self_membership by blast
 
 lemma phase2_coverage_holds:
   "phase2_model.solved_problem_coverage"
-  by (auto simp: phase2_model.solved_problem_coverage_def)
+proof -
+  show ?thesis
+    unfolding phase2_model.solved_problem_coverage_def
+    by (intro allI impI; case_tac Y; auto)
+qed
 
 (* The model has a counterexample to the universal theorem but does not
    satisfy the stronger assumption that every solved pair fails. Thus the
@@ -98,7 +109,13 @@ interpretation uncovered_model: abstract_problem_model
 lemma solved_problem_need_not_be_covered:
   "phase2_solves X_A P_A \<and>
    \<not> uncovered_model.solved_problem_coverage"
-  by (auto simp: uncovered_model.solved_problem_coverage_def)
+proof -
+  have solved: "phase2_solves X_A P_A" by simp
+  have not_covered: "\<not> uncovered_model.solved_problem_coverage"
+    unfolding uncovered_model.solved_problem_coverage_def
+    by (auto simp: phase2_solves.simps no_required_problem.simps)
+  show ?thesis using solved not_covered by blast
+qed
 
 lemma coverage_is_not_implied_by_base_locale:
   "\<not> uncovered_model.solved_problem_coverage"
@@ -108,8 +125,12 @@ section \<open>The required-to-obtained bridge is not automatic\<close>
 
 lemma required_to_obtained_is_not_a_base_axiom:
   "\<not> phase2_model.required_to_obtained_bridge (\<lambda>_ _ _. False)"
-  unfolding phase2_model.required_to_obtained_bridge_def
-  by (auto)
+proof -
+  have required: "phase2_required_for P_A X_A P_B" by simp
+  show ?thesis
+    unfolding phase2_model.required_to_obtained_bridge_def
+    using required by blast
+qed
 
 section \<open>A common element does not establish solution-space inclusion\<close>
 
@@ -142,7 +163,8 @@ interpretation embedding_model: abstract_problem_model
 lemma embedding_left_space:
   "embedding_model.solution_space E_A S_A = {S_A, S_C}"
   by (auto simp: embedding_model.solution_space_def
-      embedding_model.problem_space_def)
+      embedding_model.problem_space_def
+      embedding_solves.simps embedding_required_for.simps)
 
 lemma embedding_right_space:
   "embedding_model.solution_space E_B S_B = {S_A}"
@@ -212,7 +234,7 @@ lemma growing_entropy_closed_form:
 
 lemma growing_entropy_is_positive:
   "0 < growing_entropy n"
-  by (simp add: growing_entropy_closed_form)
+  by (simp add: growing_entropy_closed_form; positivity)
 
 lemma growing_entropy_strictly_decreases:
   "growing_entropy (Suc n) < growing_entropy n"
