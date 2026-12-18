@@ -349,11 +349,12 @@ lemma embedding_solution_space_composition_fails:
   "\<not> embedding_model.solution_space_composition"
 proof -
   have outer: "S_A \<in> embedding_solution_space E_B S_B" by simp
+  have middle: "embedding_solves S_A E_A" by simp
   have inner: "S_C \<in> embedding_solution_space E_A S_A" by simp
   have missing: "S_C \<notin> embedding_solution_space E_B S_B" by simp
   show ?thesis
     unfolding embedding_model.solution_space_composition_def
-    using outer inner missing by blast
+    using outer middle inner missing by blast
 qed
 
 lemma inclusion_does_not_imply_proper_inclusion:
