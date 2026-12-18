@@ -236,7 +236,8 @@ proof -
       case False
       have km: "k \<le> m" using False by simp
       have down: "regular_example_subproblem (f m) (f k)"
-        using regular_example_chain_down[OF step km] .
+        using regular_example_chain_down[where f=f and k=k and m=m]
+          step km by blast
       have contradiction: False using down fm fk by simp
       then show ?thesis by contradiction
     qed
