@@ -191,7 +191,9 @@ proof -
     using h unfolding phase2_model.required_to_obtained_bridge_def by blast
   have required_B: "phase2_required_for P_B X_B P_A" by simp
   have not_obtained_B: "\<not> phase2_obtained P_B X_B P_A" by simp
-  show False using hB required_B not_obtained_B by blast
+  show False
+    using hB required_B not_obtained_B
+    by (simp add: phase2_required_for.simps phase2_obtained.simps)
 qed
 
 section \<open>Proposition 1.2: shared membership is not set inclusion\<close>
