@@ -3,7 +3,7 @@
 **Date:** 18 December 2026  
 **Repository:** App-netizen-arch/P-vs-NP-  
 **Branch:** phase-2/independent-foundational-audit  
-**Status:** Implementation and independent mathematical review in progress; final Isabelle2026 gate pending.
+**Status:** Phase 2 implementation and independent audit complete; Python and Isabelle2026 CI passed on the verified branch revision. PR #6 remains open and unmerged for review.
 
 ## Scope
 
@@ -41,7 +41,7 @@ The proof dependencies are now explicit separate predicates:
 
 ## Verification state
 
-The Python job passed on the prior abstract-space refactor commit, including Python compilation, Phase 0 source-manifest validation, and the full repository test suite. Subsequent Isabelle proof changes and the final documentation synchronization still require a fresh same-head run. Isabelle2026 is not yet certified green on the current PR head.
+The full CI workflow passed on the verified Phase 2 branch revision: Python source compilation, Phase 0 source-manifest validation (7 sources and 10 crosswalk entries), all 62 repository tests, and the Isabelle2026 session `P_vs_NP_Scaffold`. The final review covered 16 changed files and found no open review threads. PR #6 remains open and unmerged for review.
 
 ## Limitations
 
