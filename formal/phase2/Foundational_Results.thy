@@ -402,24 +402,13 @@ lemma growing_entropy_positive:
 lemma growing_entropy_strictly_decreasing:
   "growing_entropy (Suc n) < growing_entropy n"
 proof -
-  let ?a = "real (Suc n)"
-  let ?b = "real (Suc (Suc n))"
-  have a_pos: "0 < ?a" by simp
-  have b_pos: "0 < ?b" by simp
-  have ab_less: "?a < ?b" by simp
-  have diff_pos: "0 < ?b - ?a" using ab_less by simp
-  have product_pos: "0 < ?a * ?b"
-    by (rule mult_pos_pos[OF a_pos b_pos])
-  have inverse_difference:
-    "1 / ?a - 1 / ?b = (?b - ?a) / (?a * ?b)"
-    using a_pos b_pos by (field_simp; ring)
-  have difference_positive: "0 < 1 / ?a - 1 / ?b"
-    using inverse_difference
-      divide_pos_pos[OF diff_pos product_pos] by simp
-  have reciprocal_order: "1 / ?b < 1 / ?a"
-    using difference_positive by (simp add: less_iff_diff_less_0)
+  have a_pos: "0 < real (Suc n)" by simp
+  have ab_less: "real (Suc n) < real (Suc (Suc n))" by simp
+  have inverse_order:
+    "inverse (real (Suc (Suc n))) < inverse (real (Suc n))"
+    using less_imp_inverse_less[OF ab_less a_pos] .
   show ?thesis
-    using reciprocal_order
+    using inverse_order
     by (simp add: growing_entropy_closed_form)
 qed
 
