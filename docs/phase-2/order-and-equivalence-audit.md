@@ -2,7 +2,7 @@
 
 **Primary source:** Theophilus Agama, *A Progress on the P vs NP Problem*, viXra:2412.0121 v1, printed pp. 1–4.  
 **Source PDF:** https://vixra.org/pdf/2412.0121v1.pdf  
-**Status:** Isabelle formalizations and countermodels implemented; current branch CI remains pending.
+**Status:** Isabelle2026 and Python CI passed on the Phase 2 branch; PR #6 remains open for review and unmerged.
 
 ## 1. Definition 1.7 — Problem equivalence
 
