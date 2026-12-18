@@ -268,11 +268,17 @@ lemma embedding_left_solution_space:
   "embedding_model.direct_solution_space E_A S_A = {S_A, S_C}"
 proof -
   have SA: "S_A \<in> embedding_model.direct_solution_space E_A S_A"
-    unfolding embedding_model.direct_solution_space_def
-    by (auto intro: exI[of _ E_A])
+  proof -
+    show ?thesis
+      unfolding embedding_model.direct_solution_space_def
+      by (simp only: mem_Collect_eq; rule exI[where x=E_A]; simp)
+  qed
   have SC: "S_C \<in> embedding_model.direct_solution_space E_A S_A"
-    unfolding embedding_model.direct_solution_space_def
-    by (auto intro: exI[of _ E_C])
+  proof -
+    show ?thesis
+      unfolding embedding_model.direct_solution_space_def
+      by (simp only: mem_Collect_eq; rule exI[where x=E_C]; simp)
+  qed
   have sub: "embedding_model.direct_solution_space E_A S_A \<subseteq> {S_A, S_C}"
   proof
     fix t
@@ -295,8 +301,11 @@ proof -
     unfolding embedding_model.direct_solution_space_def
     by (auto intro: exI[of _ E_A])
   have SB: "S_B \<in> embedding_model.direct_solution_space E_B S_B"
-    unfolding embedding_model.direct_solution_space_def
-    by (auto intro: exI[of _ E_B])
+  proof -
+    show ?thesis
+      unfolding embedding_model.direct_solution_space_def
+      by (simp only: mem_Collect_eq; rule exI[where x=E_B]; simp)
+  qed
   have sub: "embedding_model.direct_solution_space E_B S_B \<subseteq> {S_A, S_B}"
   proof
     fix t
