@@ -71,7 +71,7 @@ The source proof uses several distinct transitions:
 
 The formal audit separates these steps rather than assuming the transitions.
 
-## 3. Findings
+## 4. Findings
 
 ### P2-02 — Contradiction scope
 
@@ -147,7 +147,7 @@ The reciprocal real-valued entropy used in the source is only defined under the 
 
 **Classification:** Deferred domain question; no finite-index assumption is silently added to the general model.
 
-## 4. Related foundational claims
+## 5. Related foundational claims
 
 ### Proposition 1.2, printed p. 3
 
@@ -176,7 +176,7 @@ set-valued interface does not encode it.
 - formal/phase2/Foundational_Results.thy: abstract-space locale, exact Theorem 1.6 negation, independent coverage/bridge/composition predicates, conditional whole-space inclusion, baseline and Proposition 1.1-strengthened countermodels for Theorem 1.6 and Propositions 1.2–1.3, and entropy results.
 - python/phase2/audit_model.py: finite set-valued problem/solution spaces and exact rational entropy helpers.
 - python/phase2/model_enumeration.py: exhaustive enumeration of 16 tiny abstract problem-space assignments.
-- python/phase2/countermodels.py: reproducible summary.
+- python/phase2/countermodels.py: reproducible summary, now exercised by a dedicated regression test.
 - python/tests/test_phase2_audit.py: regression tests.
 
 ## 7. Scope and interpretation discipline

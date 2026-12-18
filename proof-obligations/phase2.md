@@ -37,11 +37,11 @@ Phase 1 leaves \(P_Y(X)\) and \(S_Y(X)\) as abstract set-valued operators. Phase
 
 ## Verification completed
 
-The full GitHub Actions workflow passed on the verified Phase 2 implementation revision:
+The latest full GitHub Actions workflow passed on the Phase 2 correction branch:
 
 1. Python source compilation — passed.
 2. Phase 0 source-manifest validation — passed (7 sources and 10 crosswalk entries).
-3. Complete repository unit-test suite — **62 tests passed**.
+3. Complete repository unit-test suite — **66 tests passed**, including the countermodel-inventory entry-point regression.
 4. Isabelle2026 session `P_vs_NP_Scaffold` — passed.
 5. Final PR diff review — 16 changed files, with no open review threads at the time of review.
 

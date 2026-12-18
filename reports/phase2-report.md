@@ -42,7 +42,7 @@ The proof dependencies are now explicit separate predicates:
 
 ## Verification state
 
-The full CI workflow passed on the verified Phase 2 branch revision: Python source compilation, Phase 0 source-manifest validation (7 sources and 10 crosswalk entries), all 62 repository tests, and the Isabelle2026 session `P_vs_NP_Scaffold`. The final review covered 16 changed files and found no open review threads. PR #6 remains open and unmerged for review.
+The latest full verification passed: Python source compilation, Phase 0 source-manifest validation (7 sources and 10 crosswalk entries), all **66 repository tests**, and the Isabelle2026 session `P_vs_NP_Scaffold`. The Python regression suite also invokes the countermodel inventory script, checking the new Proposition 1.1 companions through the reproducibility entry point. PR #6 remains open and unmerged for review.
 
 ## Independent-review correction and interpretation boundary
 

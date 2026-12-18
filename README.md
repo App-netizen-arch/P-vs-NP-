@@ -6,7 +6,7 @@ This repository is a research workspace for a source-faithful reconstruction and
 
 - **Phase 0:** complete and merged into main, including source records, provenance checks, and CI evidence.
 - **Phase 1:** complete as a source-faithful semantic model and boundary audit. Problems and solutions are distinct types; induced problem and solution spaces remain abstract set-valued operators.
-- **Phase 2:** implementation and verification complete on `phase-2/independent-foundational-audit`, tracked by PR #6. The branch has passed Python compilation, Phase 0 manifest validation, all 62 repository tests, and the Isabelle2026 `P_vs_NP_Scaffold` build. The PR is open for review and has not been merged. The Phase 2 branch also includes strengthened companion countermodels satisfying the earlier source Proposition 1.1 self-membership condition.
+- **Phase 2:** implementation and verification complete on `phase-2/independent-foundational-audit`, tracked by PR #6. The branch has passed Python compilation, Phase 0 manifest validation, all 66 repository tests, and the Isabelle2026 `P_vs_NP_Scaffold` build. The PR is open for review and has not been merged. The Phase 2 branch also includes strengthened companion countermodels satisfying the earlier source Proposition 1.1 self-membership condition, plus a regression test that executes the countermodel inventory script.
 - **Mathematical status:** the manuscript's P=NP conclusion is an author claim, not an established result of this repository. No P-vs-NP theorem is claimed proved.
 
 ## Methodological rules
