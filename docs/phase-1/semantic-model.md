@@ -146,9 +146,9 @@ Under that additional assumption, every member of P_Y(X) is a subproblem of Y. T
 
 The tests cover the direct interpretation, independent and larger obtained relations, the one-way required-to-obtained inclusion, the Proposition 1.1 witness condition, transfer witnesses for each source solution, vacuity, coherence, and the separation of decision inputs and certificates.
 
-Final Phase 1 code-review verification passed on implementation review commit `cc8dd983884e28fa19f9008e5a5852c538907395` in runs #181/#182. The latest PR-head synchronization commit `a0e51cd2578a12cf5059313ca26c6dbb293d5d21` passed:
-- Push run [#218](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50276333925): Python compilation, Phase 0 manifest validation, all 40 repository tests, and Isabelle2026.
-- Pull-request run [#219](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50276338542): the same checks.
+Final Phase 1 code-review verification passed on implementation review commit `cc8dd983884e28fa19f9008e5a5852c538907395` in runs #181/#182. Documentation synchronization on `a0e51cd2578a12cf5059313ca26c6dbb293d5d21` passed in runs #218/#219. The final Phase 1 PR head `5456abf871cd4fc4621a8f9cde2f6007cb808f2d` passed:
+- Push run [#221](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50276879829): Python compilation, Phase 0 manifest validation, all 40 repository tests, and Isabelle2026.
+- Pull-request run [#222](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50276885107): the same checks.
 
 The initial report is preserved as a historical, superseded snapshot.
 
@@ -158,7 +158,7 @@ Phase 1 is complete as a formal semantic reconstruction and boundary audit:
 - P1-01–P1-08 are implemented and checked.
 - P1-05 is closed by formalizing the candidate direct reading, its exact witness condition, a finite counterinterpretation, and the conditional alternative using an independent obtained relation.
 - P1-09 is closed as an explicit source-boundary result: Definitions 1.1 and 1.3 do not state a general identity, while Theorem 1.6's proof uses a pointwise required-to-obtained inference. The formalization records that one-way condition explicitly.
-- P1-13 passed in final push run [#181](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50270024861) and final PR run [#182](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50270034164), both on review commit `cc8dd983884e28fa19f9008e5a5852c538907395`.
+- P1-13 passed on final Phase 1 PR-head run [#221](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50276879829) and final PR run [#222](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50276885107), both on `5456abf871cd4fc4621a8f9cde2f6007cb808f2d`.
 - P1-10 (encoding/verifier bridge) is Phase 4; P1-11 (order laws) is Phase 2; P1-12 (cardinality and complexity codomains) is Phase 3.
 
 No conclusion about P versus NP follows from Phase 1. The intended semantics of “obtained” and the proof of Theorem 1.6 remain mathematical questions for subsequent audit, not hidden assumptions.
