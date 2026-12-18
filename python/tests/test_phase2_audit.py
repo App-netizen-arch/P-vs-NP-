@@ -24,6 +24,18 @@ from phase2.audit_model import (  # noqa: E402
 
 
 class Theorem16AuditTests(unittest.TestCase):
+    def test_problem_space_members_must_be_subproblems(self):
+        from phase2.audit_model import FiniteAuditModel
+        with self.assertRaises(ValueError):
+            FiniteAuditModel(
+                problems=frozenset({"A", "B"}),
+                solutions=frozenset({"xA"}),
+                solves=frozenset({("xA", "A")}),
+                subproblems=frozenset({("A", "A")}),
+                problem_spaces=frozenset({("A", "xA", "B")}),
+                solution_spaces=frozenset(),
+            )
+
     def test_negation_of_universal_theorem_is_not_global_failure(self):
         model = theorem_1_6_mixed_countermodel()
         self.assertEqual(
@@ -46,7 +58,7 @@ class Theorem16AuditTests(unittest.TestCase):
         self.assertIn("A", model.problem_space("B", "xB"))
         self.assertIn(("xA", "A"), model.solves)
         self.assertNotIn("xA", model.solution_space("B", "xB"))
-        self.assertFalse(model.required_to_obtained_bridge_holds())
+        self.assertFalse(model.problem_to_solution_space_bridge_holds())
 
     def test_problem_space_composition_is_not_automatic(self):
         model = proposition_1_2_countermodel()
