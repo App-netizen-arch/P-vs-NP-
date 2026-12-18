@@ -69,6 +69,23 @@ class Proposition12And13Tests(unittest.TestCase):
             middle_target="A", middle_solution="xA",
         ))
 
+    def test_proposition_1_2_countermodel_has_coherent_total_subproblem_order(self):
+        model = proposition_1_2_countermodel()
+        order = FiniteRelation(
+            elements=frozenset({"A", "B", "C"}),
+            relation=frozenset({
+                ("A", "A"), ("B", "B"), ("C", "C"),
+                ("C", "A"), ("A", "B"), ("C", "B"),
+            }),
+        )
+        self.assertTrue(order.is_reflexive())
+        self.assertTrue(order.is_transitive())
+        self.assertTrue(order.is_antisymmetric())
+        self.assertTrue(order.is_total())
+        self.assertTrue(all(order.holds(required, target)
+                            for target, _solution, required in model.required_for))
+        self.assertFalse(model.required_relation_composition_holds())
+
     def test_non_strict_inclusion_does_not_establish_proper_inclusion(self):
         left = frozenset({"shared"})
         right = frozenset({"shared"})
