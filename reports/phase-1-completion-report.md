@@ -4,7 +4,7 @@
 **Repository:** `App-netizen-arch/P-vs-NP-`  
 **Branch:** `phase-1/semantic-model`  
 **Core implementation commit:** `f9dcb903a3080b0fddfb04d3028305409961f32c`  
-**Independent-review refinement commit:** `9dfdfdffaee63ff60e80fc2928a0736cb967a044`  
+**Independent-review refinement commit:** `cc8dd983884e28fa19f9008e5a5852c538907395`  
 **Status:** Complete as a typed semantic reconstruction and source-boundary audit.
 
 ## 1. Objective and completion result
@@ -65,10 +65,10 @@ The model rejects construction of induced spaces from an invalid target/solution
 
 ## 5. Verification evidence
 
-Both workflows passed on independent-review refinement commit `9dfdfdffaee63ff60e80fc2928a0736cb967a044`:
+Both final workflows passed on review commit `cc8dd983884e28fa19f9008e5a5852c538907395`:
 
-- Push run [#173](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50269375867): Python compilation, Phase 0 manifest validation, 40 repository tests, Isabelle2026 session.
-- Pull-request run [#174](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50269382435): the same Python and Isabelle2026 checks.
+- Push run [#181](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50270024861): Python compilation, Phase 0 manifest validation, 40 repository tests, Isabelle2026 session.
+- Pull-request run [#182](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50270034164): the same Python and Isabelle2026 checks.
 
 The Isabelle session `P_vs_NP_Scaffold` completed successfully in both workflows.
 
@@ -86,5 +86,7 @@ The Isabelle session `P_vs_NP_Scaffold` completed successfully in both workflows
 ## 7. Phase 1 boundary
 
 Phase 1 supplies a reproducible formal semantic layer and a clear map of missing source data. It does not establish Proposition 1.1 under every interpretation, does not prove Theorem 1.6, and does not establish that the abstract framework is a standard NP verifier model. No P=NP conclusion follows.
+
+The historical initial report is retained at `reports/phase-1-initial-report.md` with an explicit superseded notice. All current Phase 1 status references use runs #181 and #182.
 
 The next mathematical target is Phase 2: independently audit the source's order-like reasoning and the iterative entropy proof of Theorem 1.6 without assuming the conclusion.
