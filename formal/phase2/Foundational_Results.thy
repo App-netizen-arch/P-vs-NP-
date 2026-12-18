@@ -155,9 +155,22 @@ fun embedding_solves :: "embedding_solution \<Rightarrow> embedding_problem \<Ri
 | "embedding_solves _ _ = False"
 
 fun embedding_furnishes ::
-  "embedding_problem \<Rightarrow> embedding_problem \<Rightarrow> bool"
+  "embedding_problem \\<Rightarrow> embedding_problem \\<Rightarrow> bool"
 where
-  "embedding_furnishes _ _ = False"
+  "embedding_furnishes E_A E_A = True"
+| "embedding_furnishes E_A E_C = True"
+| "embedding_furnishes E_B E_A = True"
+| "embedding_furnishes _ _ = False"
+
+interpretation embedding_model: abstract_problem_model
+  embedding_solves embedding_furnishes embedding_required_for
+  by unfold_locales
+
+(* This countermodel also satisfies the optional Phase 1 coherence locale. *)
+interpretation embedding_coherent_model: coherent_problem_model
+  embedding_solves embedding_furnishes embedding_required_for
+  by unfold_locales (auto simp: embedding_furnishes.simps
+      embedding_required_for.simps)
 
 fun embedding_required_for ::
   "embedding_problem \<Rightarrow> embedding_solution \<Rightarrow> embedding_problem \<Rightarrow> bool"
@@ -192,6 +205,36 @@ lemma shared_member_does_not_imply_solution_space_inclusion:
   "\<not> (embedding_model.solution_space E_A S_A
        \<subseteq> embedding_model.solution_space E_B S_B)"
   using embedding_left_space embedding_right_space by auto
+
+lemma theorem_1_6_iteration_hypotheses_hold:
+  "S_A \\<in> embedding_model.solution_space E_A S_A \\<and>
+   S_A \\<in> embedding_model.solution_space E_B S_B \\<and>
+   E_A \\<in> embedding_model.problem_space E_B S_B \\<and>
+   embedding_solves S_A E_A"
+  by (simp add: embedding_left_space embedding_right_space
+      embedding_model.problem_space_def)
+
+lemma theorem_1_6_solution_space_embedding_still_fails:
+  "theorem_1_6_iteration_hypotheses_hold
+   \\<Longrightarrow>
+   \\<not> (embedding_model.solution_space E_A S_A
+        \\<subseteq> embedding_model.solution_space E_B S_B)"
+  using theorem_1_6_iteration_hypotheses_hold
+    shared_member_does_not_imply_solution_space_inclusion by blast
+
+lemma proposition_1_2_hypotheses_hold_under_coherence:
+  "S_A \\<in> embedding_coherent_model.solution_space E_B S_B \\<and>
+   E_A \\<in> embedding_coherent_model.problem_space E_B S_B \\<and>
+   embedding_solves S_A E_A"
+  by (simp add: embedding_right_space
+      embedding_coherent_model.solution_space_def
+      embedding_coherent_model.problem_space_def)
+
+lemma proposition_1_2_problem_space_inclusion_fails:
+  "\\<not> (embedding_coherent_model.problem_space E_A S_A
+       \\<subseteq> embedding_coherent_model.problem_space E_B S_B)"
+  by (auto simp: embedding_coherent_model.problem_space_def
+      embedding_required_for.simps)
 
 lemma inclusion_does_not_imply_proper_inclusion:
   "({0::nat} \<subseteq> {0}) \<and> \<not> ({0} \<noteq> {0})"
