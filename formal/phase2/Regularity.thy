@@ -208,8 +208,11 @@ lemma regular_example_no_descending_enumeration:
       "\<And>x. regular_example_subproblem x RTop \<Longrightarrow> \<exists>i. f i = x"
   shows False
 proof -
-  obtain k where fk: "f k = RB 0"
-    using covers by auto
+  have rb0_subproblem: "regular_example_subproblem (RB 0) RTop"
+    by simp
+  have rb0_covered: "\<exists>i. f i = RB 0"
+    using covers[OF rb0_subproblem] .
+  then obtain k where fk: "f k = RB 0" by blast
   have all_A_in_finite_prefix: "image RA UNIV \<subseteq> image f {..<k}"
   proof
     fix x
@@ -251,7 +254,7 @@ lemma theorem_1_11_countermodel:
   "regular_example_order.every_subproblem_has_maximal_proper_subproblem RTop
    \<and> \<not> regular_example_order.regular_problem RTop
    \<and> \<not> regular_example_order.irregular_problem RTop"
-  using regular_example_every_subproblem_has_maximal
+  using regular_example_every_subproblem_has_maximal_proper
     regular_example_RTop_is_not_regular
     regular_example_RTop_is_not_irregular
   by blast
