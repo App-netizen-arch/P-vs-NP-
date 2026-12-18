@@ -34,7 +34,7 @@ def run() -> None:
     print("  stronger global-failure premise:",
           theorem_model.global_nonmembership_assumption_holds())
     print("  solved-problem coverage:", theorem_model.solved_problem_coverage_holds())
-    print("  required-to-obtained bridge:", theorem_model.required_to_obtained_bridge_holds())
+    print("  required-to-obtained bridge:", theorem_model.problem_to_solution_space_bridge_holds())
     print("Coverage countermodel:", uncovered.solved_problem_coverage_holds())
     print("Proposition 1.2 hypotheses:",
           prop12.proposition_1_2_hypotheses_hold(
