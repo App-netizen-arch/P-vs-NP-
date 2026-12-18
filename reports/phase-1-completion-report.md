@@ -5,6 +5,7 @@
 **Branch:** `phase-1/semantic-model`  
 **Core implementation commit:** `f9dcb903a3080b0fddfb04d3028305409961f32c`  
 **Independent-review refinement commit:** `cc8dd983884e28fa19f9008e5a5852c538907395`  
+**Final PR-head synchronization commit:** `a0e51cd2578a12cf5059313ca26c6dbb293d5d21`  
 **Status:** Complete as a typed semantic reconstruction and source-boundary audit.
 
 ## 1. Objective and completion result
@@ -65,10 +66,10 @@ The model rejects construction of induced spaces from an invalid target/solution
 
 ## 5. Verification evidence
 
-Both final workflows passed on review commit `cc8dd983884e28fa19f9008e5a5852c538907395`:
+Both code-review workflows passed on `cc8dd983884e28fa19f9008e5a5852c538907395` (runs #181/#182). The final PR-head documentation synchronization passed on `a0e51cd2578a12cf5059313ca26c6dbb293d5d21`:
 
-- Push run [#181](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50270024861): Python compilation, Phase 0 manifest validation, 40 repository tests, Isabelle2026 session.
-- Pull-request run [#182](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50270034164): the same Python and Isabelle2026 checks.
+- Push run [#218](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50276333925): Python compilation, Phase 0 manifest validation, 40 repository tests, Isabelle2026 session.
+- Pull-request run [#219](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50276338542): the same checks.
 
 The Isabelle session `P_vs_NP_Scaffold` completed successfully in both workflows.
 
@@ -87,6 +88,6 @@ The Isabelle session `P_vs_NP_Scaffold` completed successfully in both workflows
 
 Phase 1 supplies a reproducible formal semantic layer and a clear map of missing source data. It does not establish Proposition 1.1 under every interpretation, does not prove Theorem 1.6, and does not establish that the abstract framework is a standard NP verifier model. No P=NP conclusion follows.
 
-The historical initial report is retained at `reports/phase-1-initial-report.md` with an explicit superseded notice. All current Phase 1 status references use runs #181 and #182.
+The historical initial report is retained at `reports/phase-1-initial-report.md` with an explicit superseded notice. All current Phase 1 PR-head status references use runs #218 and #219; runs #181 and #182 are retained as the preceding code-review validation.
 
 The next mathematical target is Phase 2: independently audit the source's order-like reasoning and the iterative entropy proof of Theorem 1.6 without assuming the conclusion.
