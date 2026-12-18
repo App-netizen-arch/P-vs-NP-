@@ -182,18 +182,27 @@ interpretation embedding_model: abstract_problem_model
    every required problem is furnished by its target problem. *)
 interpretation embedding_coherent_model: coherent_problem_model
   embedding_solves embedding_furnishes embedding_required_for
-  by unfold_locales (auto simp: embedding_furnishes.simps
+  by unfold_locales (auto split: embedding_problem.splits
+      embedding_solution.splits simp: embedding_furnishes.simps
       embedding_required_for.simps)
 
 lemma embedding_left_problem_space:
   "embedding_model.problem_space E_A S_A = {E_A, E_C}"
-  by (auto simp: embedding_model.problem_space_def
-      embedding_required_for.simps)
+proof (rule set_eqI)
+  fix Z
+  show "Z \<in> embedding_model.problem_space E_A S_A
+        \<longleftrightarrow> Z \<in> {E_A, E_C}"
+    by (cases Z) (simp_all add: embedding_model.problem_space_def)
+qed
 
 lemma embedding_right_problem_space:
   "embedding_model.problem_space E_B S_B = {E_A, E_B}"
-  by (auto simp: embedding_model.problem_space_def
-      embedding_required_for.simps)
+proof (rule set_eqI)
+  fix Z
+  show "Z \<in> embedding_model.problem_space E_B S_B
+        \<longleftrightarrow> Z \<in> {E_A, E_B}"
+    by (cases Z) (simp_all add: embedding_model.problem_space_def)
+qed
 
 lemma embedding_left_space:
   "embedding_model.solution_space E_A S_A = {S_A, S_C}"
@@ -241,18 +250,15 @@ lemma theorem_1_6_iteration_embedding_still_fails:
   using embedding_left_space embedding_right_space by auto
 
 lemma proposition_1_2_hypotheses_hold_under_coherence:
-  "S_A \<in> embedding_coherent_model.solution_space E_B S_B \<and>
-   E_A \<in> embedding_coherent_model.problem_space E_B S_B \<and>
+  "S_A \<in> embedding_model.solution_space E_B S_B \<and>
+   E_A \<in> embedding_model.problem_space E_B S_B \<and>
    embedding_solves S_A E_A"
-  by (auto simp: embedding_coherent_model.solution_space_def
-      embedding_coherent_model.problem_space_def
-      embedding_solves.simps embedding_required_for.simps)
+  by (simp add: embedding_right_space embedding_right_problem_space)
 
 lemma proposition_1_2_problem_space_inclusion_fails:
-  "\<not> (embedding_coherent_model.problem_space E_A S_A
-       \<subseteq> embedding_coherent_model.problem_space E_B S_B)"
-  by (auto simp: embedding_coherent_model.problem_space_def
-      embedding_required_for.simps)
+  "\<not> (embedding_model.problem_space E_A S_A
+       \<subseteq> embedding_model.problem_space E_B S_B)"
+  using embedding_left_problem_space embedding_right_problem_space by auto
 
 lemma inclusion_does_not_imply_proper_inclusion:
   "({0::nat} \<subseteq> {0}) \<and> \<not> ({0} \<noteq> {0})"
