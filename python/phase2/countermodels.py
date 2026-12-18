@@ -1,12 +1,45 @@
-"""Scaffold placeholder: countermodels (2).
+"""Construct and display the first finite Phase 2 countermodels."""
+from __future__ import annotations
 
-Implement after inspecting the exact source definitions and recording
-the corresponding proof obligations. Finite experiments are not general proofs.
-"""
+try:
+    from .audit_model import (
+        embedding_countermodel,
+        entropy,
+        entropy_sequence_is_strictly_decreasing,
+        theorem_1_6_mixed_countermodel,
+        uncovered_solved_problem_countermodel,
+    )
+except ImportError:  # Support direct execution from the python/phase2 directory.
+    from audit_model import (
+        embedding_countermodel,
+        entropy,
+        entropy_sequence_is_strictly_decreasing,
+        theorem_1_6_mixed_countermodel,
+        uncovered_solved_problem_countermodel,
+    )
 
-def run():
-    """Run this model or experiment; implementation pending."""
-    raise NotImplementedError("countermodels is a scaffold placeholder.")
+
+def run() -> dict[str, object]:
+    mixed = theorem_1_6_mixed_countermodel()
+    uncovered = uncovered_solved_problem_countermodel()
+    embedding = embedding_countermodel()
+    left = embedding.solution_space("A", "xA")
+    right = embedding.solution_space("B", "xB")
+    return {
+        "mixed_model_theorem_1_6": mixed.theorem_1_6_holds(),
+        "mixed_model_coverage": mixed.solved_problem_coverage_holds(),
+        "mixed_model_failed_pairs": sorted(mixed.failed_target_pairs()),
+        "mixed_model_successful_pairs": sorted(mixed.successful_target_pairs()),
+        "uncovered_model_coverage": uncovered.solved_problem_coverage_holds(),
+        "embedding_left_solution_space": sorted(left),
+        "embedding_right_solution_space": sorted(right),
+        "shared_membership": bool(left.intersection(right)),
+        "claimed_embedding_holds": left.issubset(right),
+        "entropy_first_values": [str(entropy(n)) for n in range(6)],
+        "entropy_strictly_decreases": entropy_sequence_is_strictly_decreasing(20),
+    }
+
 
 if __name__ == "__main__":
-    run()
+    for key, value in run().items():
+        print(f"{key}: {value}")
