@@ -15,15 +15,19 @@ from phase2.audit_model import (  # noqa: E402
     proposition_1_4_antisymmetry_countermodel,
     proposition_1_4_transitivity_countermodel,
     theorem_1_6_mixed_countermodel,
+    theorem_1_6_mixed_countermodel_with_proposition_1_1,
+    proposition_1_3_countermodel_with_proposition_1_1,
     uncovered_problem_countermodel,
 )
 
 
 def run() -> None:
     theorem_model = theorem_1_6_mixed_countermodel()
+    theorem_p11 = theorem_1_6_mixed_countermodel_with_proposition_1_1()
     uncovered = uncovered_problem_countermodel()
     prop12 = proposition_1_2_countermodel()
     prop13 = proposition_1_3_countermodel()
+    prop13_p11 = proposition_1_3_countermodel_with_proposition_1_1()
     antisym = proposition_1_4_antisymmetry_countermodel()
     trans = proposition_1_4_transitivity_countermodel()
     models = enumerate_two_problem_space_interpretations()
@@ -35,6 +39,10 @@ def run() -> None:
           theorem_model.global_nonmembership_assumption_holds())
     print("  solved-problem coverage:", theorem_model.solved_problem_coverage_holds())
     print("  required-to-obtained bridge:", theorem_model.problem_to_solution_space_bridge_holds())
+    print("Theorem 1.6 companion satisfies Proposition 1.1:",
+          theorem_p11.proposition_1_1_self_membership_holds())
+    print("  Theorem 1.6 still fails:", not theorem_p11.theorem_1_6_holds())
+    print("  Bridge still fails:", not theorem_p11.problem_to_solution_space_bridge_holds())
     print("Coverage countermodel:", uncovered.solved_problem_coverage_holds())
     print("Proposition 1.2 hypotheses:",
           prop12.proposition_1_2_hypotheses_hold(
@@ -49,6 +57,11 @@ def run() -> None:
           order.is_antisymmetric(), order.is_total())
     print("Proposition 1.2 space composition:", prop12.problem_space_composition_holds())
     print("Proposition 1.3 required problem solvable:", prop13.every_required_problem_is_solvable())
+    print("Proposition 1.3 companion satisfies Proposition 1.1:",
+          prop13_p11.proposition_1_1_self_membership_holds())
+    print("  S_V(U):", sorted(prop13_p11.solution_space("V", "u")))
+    print("  Required Y remains unsolvable:",
+          not any(problem == "Y" for _, problem in prop13_p11.solves))
     print("Proposition 1.4 antisymmetry model:",
           "minimal=", antisym.minimal_subproblem("Y", "V"),
           "reducible=", antisym.reducible("V"),

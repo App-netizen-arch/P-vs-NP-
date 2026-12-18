@@ -19,6 +19,8 @@ from phase2.audit_model import (  # noqa: E402
     proposition_1_4_antisymmetry_countermodel,
     proposition_1_4_transitivity_countermodel,
     theorem_1_6_mixed_countermodel,
+    theorem_1_6_mixed_countermodel_with_proposition_1_1,
+    proposition_1_3_countermodel_with_proposition_1_1,
     uncovered_problem_countermodel,
 )
 
@@ -44,6 +46,16 @@ class Theorem16AuditTests(unittest.TestCase):
         )
         self.assertFalse(model.theorem_1_6_holds())
         self.assertFalse(model.global_nonmembership_assumption_holds())
+
+    def test_theorem_1_6_failure_persists_when_proposition_1_1_is_satisfied(self):
+        model = theorem_1_6_mixed_countermodel_with_proposition_1_1()
+        self.assertTrue(model.proposition_1_1_self_membership_holds())
+        self.assertFalse(model.theorem_1_6_holds())
+        self.assertEqual(
+            model.theorem_1_6_failure_witnesses(),
+            frozenset({("A", "xA")}),
+        )
+        self.assertFalse(model.problem_to_solution_space_bridge_holds())
 
     def test_mixed_model_still_satisfies_solved_problem_coverage(self):
         self.assertTrue(theorem_1_6_mixed_countermodel().solved_problem_coverage_holds())
@@ -125,6 +137,19 @@ class Proposition12And13Tests(unittest.TestCase):
         right = frozenset({"shared"})
         self.assertTrue(left.issubset(right))
         self.assertFalse(left < right)
+
+    def test_proposition_1_2_countermodel_already_satisfies_proposition_1_1(self):
+        self.assertTrue(
+            proposition_1_2_countermodel().proposition_1_1_self_membership_holds()
+        )
+
+    def test_proposition_1_3_failure_persists_when_proposition_1_1_is_satisfied(self):
+        model = proposition_1_3_countermodel_with_proposition_1_1()
+        self.assertTrue(model.proposition_1_1_self_membership_holds())
+        self.assertEqual(model.solution_space("V", "u"), frozenset({"u"}))
+        self.assertIn("Y", model.problem_space("V", "u"))
+        self.assertFalse(any(problem == "Y" for _, problem in model.solves))
+        self.assertFalse(model.every_problem_space_member_is_solvable())
 
     def test_proposition_1_3_required_problem_can_be_unsolvable(self):
         model = proposition_1_3_countermodel()

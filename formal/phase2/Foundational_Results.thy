@@ -102,6 +102,21 @@ lemma proposition_1_3_under_explicit_solvability_condition:
 
 end
 
+text \<open>
+Proposition 1.1 on printed p. 1 states the self-membership property
+Solves(X,Y) \<Longrightarrow> X \<in> S_Y(X). The Phase 1 abstract interface does not
+hard-code this property, so it is added here as a separate strengthened locale.
+This tests later countermodels against the earlier source proposition without
+changing the minimal base semantics.
+\<close>
+
+locale induced_space_audit_with_proposition_1_1 =
+  induced_space_audit solves subproblem problem_space solution_space +
+  assumes proposition_1_1:
+    "\<forall>y x. solves x y \<longrightarrow> x \<in> solution_space y x"
+begin
+end
+
 section \<open>Theorem 1.6: abstract finite counterinterpretation\<close>
 
 datatype phase2_problem = P_A | P_B
@@ -138,6 +153,55 @@ proof
     using member
     by (cases y; cases x; cases v;
         simp add: phase2_problem_space.simps phase2_subproblem.simps)
+qed
+
+definition phase2_solution_space_with_proposition_1_1 ::
+  "phase2_problem \<Rightarrow> phase2_solution \<Rightarrow> phase2_solution set" where
+  "phase2_solution_space_with_proposition_1_1 y x =
+    (if phase2_solves x y then {x} else {})"
+
+interpretation phase2_p11_model:
+  induced_space_audit_with_proposition_1_1 phase2_solves phase2_subproblem
+    phase2_problem_space phase2_solution_space_with_proposition_1_1
+proof
+  fix v y x
+  assume member: "v \<in> phase2_problem_space y x"
+  show "phase2_subproblem v y"
+    using member
+    by (cases y; cases x; cases v;
+        simp add: phase2_problem_space.simps phase2_subproblem.simps)
+next
+  show "\<forall>y x. phase2_solves x y \<longrightarrow>
+      x \<in> phase2_solution_space_with_proposition_1_1 y x"
+    by (auto simp: phase2_solution_space_with_proposition_1_1_def)
+qed
+
+lemma phase2_p11_proposition_1_1_holds:
+  "\<forall>y x. phase2_solves x y \<longrightarrow>
+    x \<in> phase2_solution_space_with_proposition_1_1 y x"
+  by (auto simp: phase2_solution_space_with_proposition_1_1_def)
+
+lemma phase2_p11_theorem_1_6_is_still_false:
+  "\<not> phase2_p11_model.theorem_1_6_property"
+proof -
+  have solve_A: "phase2_solves X_A P_A" by simp
+  have absent_A: "P_A \<notin> phase2_problem_space P_A X_A" by simp
+  show ?thesis
+    unfolding phase2_p11_model.theorem_1_6_property_def
+    using solve_A absent_A by blast
+qed
+
+lemma phase2_p11_bridge_still_fails:
+  "\<not> phase2_p11_model.problem_to_solution_space_bridge"
+proof -
+  have member_A: "P_A \<in> phase2_problem_space P_B X_B" by simp
+  have solve_A: "phase2_solves X_A P_A" by simp
+  have absent_XA:
+    "X_A \<notin> phase2_solution_space_with_proposition_1_1 P_B X_B"
+    by (simp add: phase2_solution_space_with_proposition_1_1_def)
+  show ?thesis
+    unfolding phase2_p11_model.problem_to_solution_space_bridge_def
+    using member_A solve_A absent_XA by blast
 qed
 
 lemma phase2_theorem_1_6_is_false:
@@ -311,6 +375,12 @@ lemma proposition_1_2_source_hypotheses_hold:
    embedding_solves S_A E_A"
   by (simp add: embedding_right_solution_space embedding_right_problem_space)
 
+lemma proposition_1_2_countermodel_satisfies_proposition_1_1:
+  "\<forall>y x. embedding_solves x y \<longrightarrow>
+    x \<in> embedding_solution_space y x"
+  by (cases y; cases x; simp add: embedding_solution_space.simps
+      embedding_solves.simps)
+
 lemma proposition_1_2_problem_space_inclusion_fails:
   "\<not> (embedding_problem_space E_A S_A
        \<subseteq> embedding_problem_space E_B S_B)"
@@ -381,6 +451,47 @@ proof
   assume member: "v \<in> p13_problem_space y x"
   show "p13_subproblem v y"
     using member by (cases y; cases x; cases v; simp add: p13_problem_space.simps p13_subproblem.simps)
+qed
+
+definition p13_solution_space_with_proposition_1_1 ::
+  "p13_problem \<Rightarrow> p13_solution \<Rightarrow> p13_solution set" where
+  "p13_solution_space_with_proposition_1_1 y x =
+    (if p13_solves x y then {x} else {})"
+
+interpretation p13_p11_model:
+  induced_space_audit_with_proposition_1_1 p13_solves p13_subproblem
+    p13_problem_space p13_solution_space_with_proposition_1_1
+proof
+  fix v y x
+  assume member: "v \<in> p13_problem_space y x"
+  show "p13_subproblem v y"
+    using member
+    by (cases y; cases x; cases v;
+        simp add: p13_problem_space.simps p13_subproblem.simps)
+next
+  show "\<forall>y x. p13_solves x y \<longrightarrow>
+      x \<in> p13_solution_space_with_proposition_1_1 y x"
+    by (auto simp: p13_solution_space_with_proposition_1_1_def)
+qed
+
+lemma p13_p11_proposition_1_1_holds:
+  "\<forall>y x. p13_solves x y \<longrightarrow>
+    x \<in> p13_solution_space_with_proposition_1_1 y x"
+  by (auto simp: p13_solution_space_with_proposition_1_1_def)
+
+lemma p13_p11_outer_solution_space_is_self:
+  "p13_solution_space_with_proposition_1_1 P13_V P13_U = {P13_U}"
+  by (simp add: p13_solution_space_with_proposition_1_1_def)
+
+lemma proposition_1_3_failure_persists_with_proposition_1_1:
+  "\<not> p13_p11_model.every_problem_space_member_is_solvable"
+proof -
+  have pair_solves: "p13_solves P13_U P13_V" by simp
+  have member: "P13_Y \<in> p13_problem_space P13_V P13_U" by simp
+  have no_solution: "\<not> (\<exists>x. p13_solves x P13_Y)" by simp
+  show ?thesis
+    unfolding p13_p11_model.every_problem_space_member_is_solvable_def
+    using pair_solves member no_solution by blast
 qed
 
 lemma proposition_1_3_hypotheses_hold_but_conclusion_fails:

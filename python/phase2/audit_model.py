@@ -71,6 +71,13 @@ class FiniteAuditModel:
             if problem == target and solution == supplied
         )
 
+    def proposition_1_1_self_membership_holds(self) -> bool:
+        """Check source Proposition 1.1 on every valid solved pair."""
+        return all(
+            solution in self.solution_space(problem, solution)
+            for solution, problem in self.solves
+        )
+
     def theorem_1_6_holds(self) -> bool:
         return all(
             target in self.problem_space(target, supplied)
@@ -328,6 +335,35 @@ def proposition_1_3_countermodel() -> FiniteAuditModel:
     problem_spaces = frozenset({("V", "u", "Y")})
     return FiniteAuditModel(
         problems, solutions, solves, subproblems, problem_spaces, frozenset()
+    )
+
+
+def theorem_1_6_mixed_countermodel_with_proposition_1_1() -> FiniteAuditModel:
+    """Theorem 1.6 countermodel strengthened to satisfy source Proposition 1.1."""
+    base = theorem_1_6_mixed_countermodel()
+    return FiniteAuditModel(
+        problems=base.problems,
+        solutions=base.solutions,
+        solves=base.solves,
+        subproblems=base.subproblems,
+        problem_spaces=base.problem_spaces,
+        solution_spaces=frozenset({
+            ("A", "xA", "xA"),
+            ("B", "xB", "xB"),
+        }),
+    )
+
+
+def proposition_1_3_countermodel_with_proposition_1_1() -> FiniteAuditModel:
+    """Proposition 1.3 countermodel with S_V(U) = {U}, satisfying Proposition 1.1."""
+    base = proposition_1_3_countermodel()
+    return FiniteAuditModel(
+        problems=base.problems,
+        solutions=base.solutions,
+        solves=base.solves,
+        subproblems=base.subproblems,
+        problem_spaces=base.problem_spaces,
+        solution_spaces=frozenset({("V", "u", "u")}),
     )
 
 
