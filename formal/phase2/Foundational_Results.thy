@@ -409,7 +409,7 @@ proof -
     using less_imp_inverse_less[OF ab_less a_pos] .
   show ?thesis
     using inverse_order
-    by (simp add: growing_entropy_closed_form)
+    by (simp add: growing_entropy_closed_form divide_inverse)
 qed
 
 end
