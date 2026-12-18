@@ -93,6 +93,14 @@ class Proposition12And13Tests(unittest.TestCase):
             middle_target="A", middle_solution="xA",
         ))
 
+    def test_solution_space_composition_is_not_automatic(self):
+        model = proposition_1_2_countermodel()
+        self.assertIn("xA", model.solution_space("B", "xB"))
+        self.assertIn(("xA", "A"), model.solves)
+        self.assertIn("xC", model.solution_space("A", "xA"))
+        self.assertNotIn("xC", model.solution_space("B", "xB"))
+        self.assertFalse(model.solution_space_composition_holds())
+
     def test_proposition_1_2_countermodel_has_coherent_total_subproblem_order(self):
         model = proposition_1_2_countermodel()
         order = FiniteRelation(
