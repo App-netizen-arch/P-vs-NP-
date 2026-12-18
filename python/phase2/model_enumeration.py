@@ -17,7 +17,7 @@ def run() -> list[dict[str, object]]:
             "problem_spaces": sorted(model.problem_spaces),
             "theorem_1_6": model.theorem_1_6_holds(),
             "coverage": model.solved_problem_coverage_holds(),
-            "required_to_obtained_bridge": model.required_to_obtained_bridge_holds(),
+            "problem_to_solution_space_bridge": model.problem_to_solution_space_bridge_holds(),
         }
         for model in models
     ]
