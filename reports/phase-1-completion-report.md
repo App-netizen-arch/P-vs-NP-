@@ -81,7 +81,7 @@ The Isabelle session `P_vs_NP_Scaffold` completed successfully in both workflows
 - P1-10: deferred to Phase 4 (abstract-to-encoded decision-language bridge).
 - P1-11: deferred to Phase 2 (order laws and foundational structural claims).
 - P1-12: deferred to Phase 3 (finite/infinite cardinality and complexity semantics).
-- P1-13: passed in push run #173 and PR run #174 on the review refinement commit.
+- P1-13: passed in final push run [#181](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50270024861) and final PR run [#182](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50270034164), both on review commit `cc8dd983884e28fa19f9008e5a5852c538907395`.
 
 ## 7. Phase 1 boundary
 
