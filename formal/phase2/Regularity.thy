@@ -81,7 +81,8 @@ lemma regular_example_RB_has_maximal_proper_subproblem:
   "regular_example_order.maximal_proper_subproblem (RB (Suc n)) (RB n)"
   unfolding regular_example_order.maximal_proper_subproblem_def
     regular_example_order.proper_subproblem_def
-  by (auto simp: regular_example_subproblem.simps intro: le_trans)
+  by (auto simp: regular_example_subproblem.simps
+      split: regular_example_problem.splits; arith)
 
 lemma regular_example_every_subproblem_has_maximal_proper:
   "regular_example_order.every_subproblem_has_maximal_proper_subproblem RTop"
