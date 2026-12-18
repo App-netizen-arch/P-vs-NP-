@@ -20,7 +20,7 @@ Definition 1.2 calls the number of problems in P_Y(X) its size/complexity. Phase
 
 Definition 1.3 (printed p. 1) describes S_Y(X) as the collection of solutions to problems “obtained as a result” of providing X for Y. Proposition 1.1 then asserts X ∈ S_Y(X), with the proof saying only that it follows by virtue of Definition 1.3.
 
-The text does not explicitly identify the problems “obtained” in Definition 1.3 with the problems “to be solved” in Definition 1.1. This is the key Phase 1 source-semantic ambiguity. It is preserved as an explicit alternative rather than concealed by a formalization choice.
+Definitions 1.1 and 1.3, read in isolation, do not state a general set-theoretic identity between the required problems and the “problems obtained” used to generate the solution space. However, the proof of Theorem 1.6 on printed p. 2 later reasons from `Y ∈ P_V(U)` and “X solves Y” to `X ∈ S_V(U)`. That step implicitly uses at least the one-way bridge that a problem required in an induced problem space is among the problems whose solutions enter the corresponding induced solution space. Phase 1 therefore records both the under-specified definitions and the later proof's actual dependency; it does not describe the two collections as wholly unrelated.
 
 Primary source: [viXra:2412.0121 v1 PDF](https://vixra.org/pdf/2412.0121v1.pdf).
 
@@ -72,7 +72,7 @@ X in solution_space Y X
   iff exists V. required_for Y X V and solves X V
 ```
 
-The supplied solution is not inserted into S_Y(X) by fiat.
+The supplied solution is not inserted into S_Y(X) by fiat. The later Theorem 1.6 proof uses the direct-membership inference in a different instance: from `Y ∈ P_V(U)` and `X` solving `Y`, it infers `X ∈ S_V(U)`. The one-way bridge needed for that inference is made explicit below.
 
 ## 5. Proposition 1.1: what is and is not established
 
@@ -102,13 +102,21 @@ X in S_obtained(Y,X)
   iff exists V. obtained(Y,X,V) and solves(X,V)
 ```
 
-The direct candidate reading is recovered only under the explicit assumption:
+The full direct identification is recovered under the stronger explicit assumption:
 
 ```
 for every V: obtained(Y,X,V) iff required_for(Y,X,V)
 ```
 
-If Y is obtained and X solves Y, Proposition 1.1 follows. The paper does not state the equality relation or the needed “Y is obtained” condition in formal terms. Thus P1-05 and P1-09 are closed as conditional constructions plus a documented source limitation—not by inventing a unique intended meaning.
+But equality is stronger than the inference needed in Theorem 1.6. The new lemma `required_solution_space_subset_obtained_solution_space` proves that the one-way condition
+
+```
+required_for(Y,X,V) implies obtained(Y,X,V)
+```
+
+is enough to embed the direct candidate solution space into the independently defined obtained solution space. Together with `solves X Y` and `required_for Y X Y`, that weaker bridge yields `X ∈ S_Y(X)`. A Python finite test checks a strict superset case: the obtained collection may contain additional problems while still supporting the implication.
+
+The manuscript's Theorem 1.6 proof uses this one-way inference at the particular instance `Y ∈ P_V(U)`. It does not state a general quantified bridge as a separate axiom. Phase 1 exposes the exact condition instead of silently assuming equality.
 
 ## 7. “Furnishes a solution” is kept distinct from its candidate operationalization
 
@@ -136,19 +144,19 @@ Under that additional assumption, every member of P_Y(X) is a subproblem of Y. T
 - one finite candidate furnishing-by-transfer checker;
 - explicit valid-pair checks.
 
-The tests cover the direct interpretation, a distinct obtained relation, the Proposition 1.1 witness condition, transfer witnesses for each source solution, vacuity, coherence, and the separation of decision inputs and certificates.
+The tests cover the direct interpretation, independent and larger obtained relations, the one-way required-to-obtained inclusion, the Proposition 1.1 witness condition, transfer witnesses for each source solution, vacuity, coherence, and the separation of decision inputs and certificates.
 
-GitHub Actions passed both jobs on code commit `f9dcb903a3080b0fddfb04d3028305409961f32c`:
-- Push run [#166](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50089895225): Python compilation, Phase 0 manifest validation, all 39 repository tests, and Isabelle2026.
-- Pull-request run [#167](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50089909532): the same Python and Isabelle2026 jobs.
+GitHub Actions passed both jobs on review commit `9dfdfdffaee63ff60e80fc2928a0736cb967a044`:
+- Push run [#173](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50269375867): Python compilation, Phase 0 manifest validation, all 40 repository tests, and Isabelle2026.
+- Pull-request run [#174](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50269382435): the same Python and Isabelle2026 jobs.
 
 ## 10. Phase 1 completion and handoff
 
 Phase 1 is complete as a formal semantic reconstruction and boundary audit:
 - P1-01–P1-08 are implemented and checked.
 - P1-05 is closed by formalizing the candidate direct reading, its exact witness condition, a finite counterinterpretation, and the conditional alternative using an independent obtained relation.
-- P1-09 is closed as an explicit source limitation: the source does not formally connect the “obtained” problems to the required-problem set.
-- P1-13 is passed on the implementation commit and its PR run.
+- P1-09 is closed as an explicit source-boundary result: Definitions 1.1 and 1.3 do not state a general identity, while Theorem 1.6's proof uses a pointwise required-to-obtained inference. The formalization records that one-way condition explicitly.
+- P1-13 passed in both workflows on review commit `9dfdfdffaee63ff60e80fc2928a0736cb967a044`.
 - P1-10 (encoding/verifier bridge) is Phase 4; P1-11 (order laws) is Phase 2; P1-12 (cardinality and complexity codomains) is Phase 3.
 
 No conclusion about P versus NP follows from Phase 1. The intended semantics of “obtained” and the proof of Theorem 1.6 remain mathematical questions for subsequent audit, not hidden assumptions.
