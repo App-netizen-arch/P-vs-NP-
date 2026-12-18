@@ -226,9 +226,12 @@ proof -
     show "x \<in> image f {..<k}"
     proof (cases "m < k")
       case True
+      have m_in_prefix: "m \<in> {..<k}"
+        using True by simp
+      have fm_in_image: "f m \<in> image f {..<k}"
+        by (rule imageI[OF m_in_prefix])
       show ?thesis
-        using True fm x_eq
-        by (rule imageI[where x=m]; simp)
+        using fm_in_image fm x_eq by simp
     next
       case False
       have km: "k \<le> m" using False by simp
