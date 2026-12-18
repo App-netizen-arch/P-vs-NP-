@@ -332,7 +332,7 @@ lemma proposition_1_2_solution_space_inclusion_fails:
        \<subseteq> embedding_solution_space E_B S_B)"
   using embedding_left_solution_space embedding_right_solution_space by auto
 
-lemma embedding_model.problem_space_composition_fails:
+lemma embedding_problem_space_composition_fails:
   "\<not> embedding_model.problem_space_composition"
 proof -
   have outer: "E_A \<in> embedding_problem_space E_B S_B" by simp
@@ -344,7 +344,7 @@ proof -
     using outer middle inner missing by blast
 qed
 
-lemma embedding_model.solution_space_composition_fails:
+lemma embedding_solution_space_composition_fails:
   "\<not> embedding_model.solution_space_composition"
 proof -
   have outer: "S_A \<in> embedding_solution_space E_B S_B" by simp
