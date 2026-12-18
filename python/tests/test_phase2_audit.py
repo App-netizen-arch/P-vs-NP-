@@ -1,0 +1,185 @@
+"""Independent regression tests for Phase 2 mathematical countermodels."""
+from fractions import Fraction
+from pathlib import Path
+import sys
+import unittest
+
+PYTHON_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PYTHON_ROOT))
+
+from phase2.audit_model import (  # noqa: E402
+    FiniteAuditModel,
+    FiniteRelation,
+    entropy_for_index,
+    entropy_index_below,
+    enumerate_two_problem_required_relations,
+    equivalence_class,
+    mutual_providing,
+    proposition_1_2_countermodel,
+    proposition_1_3_countermodel,
+    proposition_1_4_antisymmetry_countermodel,
+    proposition_1_4_transitivity_countermodel,
+    theorem_1_6_mixed_countermodel,
+    uncovered_problem_countermodel,
+)
+
+
+class Theorem16AuditTests(unittest.TestCase):
+    def test_negation_of_universal_theorem_is_not_global_failure(self):
+        model = theorem_1_6_mixed_countermodel()
+        self.assertEqual(model.theorem_1_6_failure_witnesses(), frozenset({("A", "xA")}))
+        self.assertFalse(model.theorem_1_6_holds())
+        self.assertFalse(model.global_nonmembership_assumption_holds())
+
+    def test_mixed_model_still_satisfies_solved_problem_coverage(self):
+        self.assertTrue(theorem_1_6_mixed_countermodel().solved_problem_coverage_holds())
+
+    def test_solved_problem_coverage_is_an_independent_condition(self):
+        model = uncovered_problem_countermodel()
+        self.assertIn(("A", "xA"), model.valid_pairs())
+        self.assertFalse(model.solved_problem_coverage_holds())
+
+    def test_required_to_obtained_bridge_is_not_automatic(self):
+        model = theorem_1_6_mixed_countermodel()
+        self.assertTrue(model.required_for)
+        self.assertFalse(model.obtained)
+        self.assertFalse(model.required_to_obtained_bridge_holds())
+
+    def test_required_relation_composition_is_not_automatic(self):
+        model = theorem_1_6_mixed_countermodel()
+        self.assertFalse(model.required_relation_composition_holds())
+
+    def test_spaces_reject_pairs_that_are_not_solutions(self):
+        model = theorem_1_6_mixed_countermodel()
+        with self.assertRaises(ValueError):
+            model.problem_space("A", "xB")
+
+
+class Proposition12And13Tests(unittest.TestCase):
+    def test_proposition_1_2_hypotheses_do_not_imply_problem_space_inclusion(self):
+        model = proposition_1_2_countermodel()
+        self.assertTrue(model.proposition_1_2_hypotheses_hold(
+            outer_target="B", outer_solution="xB",
+            middle_target="A", middle_solution="xA",
+        ))
+        self.assertEqual(model.problem_space("A", "xA"), frozenset({"A", "C"}))
+        self.assertEqual(model.problem_space("B", "xB"), frozenset({"A", "B"}))
+        self.assertFalse(model.proposition_1_2_problem_space_inclusion_holds(
+            outer_target="B", outer_solution="xB",
+            middle_target="A", middle_solution="xA",
+        ))
+
+    def test_non_strict_inclusion_does_not_establish_proper_inclusion(self):
+        left = frozenset({"shared"})
+        right = frozenset({"shared"})
+        self.assertTrue(left.issubset(right))
+        self.assertFalse(left < right)
+
+    def test_proposition_1_3_required_problem_can_be_unsolvable(self):
+        problems, solutions, solves, required = proposition_1_3_countermodel()
+        target, supplied, required_problem = required
+        self.assertIn((supplied, target), solves)
+        self.assertIn(target, problems)
+        self.assertIn(required_problem, problems)
+        self.assertIn(supplied, solutions)
+        self.assertFalse(any(problem == required_problem for _, problem in solves))
+
+
+class OrderAndEquivalenceTests(unittest.TestCase):
+    def test_reducibility_and_irreducibility_are_complements(self):
+        relation = FiniteRelation(
+            elements=frozenset({"V", "Y", "Z"}),
+            relation=frozenset({
+                ("V", "V"), ("Y", "Y"), ("Z", "Z"),
+                ("Y", "V"), ("Z", "Y"),
+            }),
+        )
+        for problem in relation.elements:
+            self.assertNotEqual(relation.reducible(problem), relation.irreducible(problem))
+
+    def test_proposition_1_4_fails_without_antisymmetry(self):
+        model = proposition_1_4_antisymmetry_countermodel()
+        self.assertTrue(model.is_reflexive())
+        self.assertTrue(model.is_transitive())
+        self.assertFalse(model.is_antisymmetric())
+        self.assertTrue(model.minimal_subproblem("Y", "V"))
+        self.assertTrue(model.proper_subproblem("Z", "Y"))
+        self.assertFalse(model.reducible("V"))
+
+    def test_proposition_1_4_fails_without_transitivity(self):
+        model = proposition_1_4_transitivity_countermodel()
+        self.assertTrue(model.is_reflexive())
+        self.assertFalse(model.is_transitive())
+        self.assertTrue(model.is_antisymmetric())
+        self.assertTrue(model.minimal_subproblem("Y", "V"))
+        self.assertTrue(model.proper_subproblem("Z", "Y"))
+        self.assertFalse(model.reducible("V"))
+
+    def test_mutual_providing_is_symmetric_but_need_not_be_reflexive(self):
+        no_edges = frozenset()
+        self.assertFalse(mutual_providing(no_edges, "A", "A"))
+        relation = frozenset({("A", "B"), ("B", "A")})
+        self.assertTrue(mutual_providing(relation, "A", "B"))
+        self.assertTrue(mutual_providing(relation, "B", "A"))
+
+    def test_mutual_providing_need_not_be_transitive(self):
+        relation = frozenset({
+            ("A", "B"), ("B", "A"),
+            ("B", "C"), ("C", "B"),
+        })
+        self.assertTrue(mutual_providing(relation, "A", "B"))
+        self.assertTrue(mutual_providing(relation, "B", "C"))
+        self.assertFalse(mutual_providing(relation, "A", "C"))
+
+    def test_equivalence_classes_overlap_only_equal_for_equivalence_relation(self):
+        carrier = {"A", "B", "C"}
+        equivalence = frozenset({
+            ("A", "A"), ("B", "B"), ("C", "C"),
+            ("A", "B"), ("B", "A"),
+        })
+        class_a = equivalence_class(equivalence, "A", carrier)
+        class_b = equivalence_class(equivalence, "B", carrier)
+        class_c = equivalence_class(equivalence, "C", carrier)
+        self.assertEqual(class_a, frozenset({"A", "B"}))
+        self.assertEqual(class_a, class_b)
+        self.assertEqual(class_a & class_c, frozenset())
+
+
+class EntropyAndEnumerationTests(unittest.TestCase):
+    def test_reciprocal_entropy_requires_positive_index(self):
+        self.assertEqual(entropy_for_index(4), Fraction(1, 4))
+        with self.assertRaises(ValueError):
+            entropy_for_index(0)
+
+    def test_positive_entropy_can_strictly_decrease(self):
+        values = [entropy_for_index(n + 1) for n in range(20)]
+        self.assertTrue(all(value > 0 for value in values))
+        self.assertTrue(all(a > b for a, b in zip(values, values[1:])))
+
+    def test_entropy_can_be_below_arbitrary_positive_rational_bound(self):
+        bounds = (
+            Fraction(1, 2), Fraction(1, 10),
+            Fraction(1, 1000), Fraction(1, 10**12),
+        )
+        for epsilon in bounds:
+            index, value = entropy_index_below(epsilon)
+            self.assertGreater(index, 0)
+            self.assertGreater(value, 0)
+            self.assertLess(value, epsilon)
+
+    def test_entropy_bound_rejects_nonpositive_epsilon(self):
+        with self.assertRaises(ValueError):
+            entropy_index_below(Fraction(0))
+        with self.assertRaises(ValueError):
+            entropy_index_below(Fraction(-1, 10))
+
+    def test_two_problem_relation_enumeration_is_exhaustive(self):
+        models = enumerate_two_problem_required_relations()
+        self.assertEqual(len(models), 16)
+        self.assertTrue(any(m.solved_problem_coverage_holds() and not m.theorem_1_6_holds()
+                            for m in models))
+        self.assertTrue(any(m.theorem_1_6_holds() for m in models))
+
+
+if __name__ == "__main__":
+    unittest.main()
