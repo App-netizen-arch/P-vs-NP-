@@ -61,19 +61,21 @@ lemma regular_example_antisymmetric:
 
 lemma regular_example_total:
   "regular_example_subproblem x y \<or> regular_example_subproblem y x"
-  by (cases x; cases y; auto intro: le_total)
+  by (cases x; cases y; auto; arith)
 
 lemma regular_example_top_has_maximal_proper_subproblem:
   "regular_example_order.maximal_proper_subproblem (RA 0) RTop"
   unfolding regular_example_order.maximal_proper_subproblem_def
     regular_example_order.proper_subproblem_def
-  by (auto simp: regular_example_subproblem.simps)
+  by (auto simp: regular_example_subproblem.simps
+      split: regular_example_problem.splits; arith)
 
 lemma regular_example_RA_has_maximal_proper_subproblem:
   "regular_example_order.maximal_proper_subproblem (RA (Suc n)) (RA n)"
   unfolding regular_example_order.maximal_proper_subproblem_def
     regular_example_order.proper_subproblem_def
-  by (auto simp: regular_example_subproblem.simps intro: le_trans)
+  by (auto simp: regular_example_subproblem.simps
+      split: regular_example_problem.splits; arith)
 
 lemma regular_example_RB_has_maximal_proper_subproblem:
   "regular_example_order.maximal_proper_subproblem (RB (Suc n)) (RB n)"
