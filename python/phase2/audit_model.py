@@ -100,6 +100,54 @@ class FiniteAuditModel:
             for target, _solution, required in self.required_for
         )
 
+    def is_subproblem(self, child: str, parent: str) -> bool:
+        """V <= Y iff furnishing a solution to Y furnishes one to V."""
+        return (parent, child) in self.furnishes
+
+    def subproblem_relation_is_reflexive(self) -> bool:
+        return all(self.is_subproblem(problem, problem) for problem in self.problems)
+
+    def subproblem_relation_is_transitive(self) -> bool:
+        return all(
+            not (
+                self.is_subproblem(first, middle)
+                and self.is_subproblem(middle, last)
+            ) or self.is_subproblem(first, last)
+            for first in self.problems
+            for middle in self.problems
+            for last in self.problems
+        )
+
+    def subproblem_relation_is_antisymmetric(self) -> bool:
+        return all(
+            not (
+                self.is_subproblem(first, second)
+                and self.is_subproblem(second, first)
+            ) or first == second
+            for first in self.problems
+            for second in self.problems
+        )
+
+    def subproblem_relation_is_total(self) -> bool:
+        return all(
+            self.is_subproblem(first, second)
+            or self.is_subproblem(second, first)
+            for first in self.problems
+            for second in self.problems
+        )
+
+    def required_relation_composition_holds(self) -> bool:
+        """Check the closure needed for induced problem-space nesting."""
+        for outer, outer_solution, middle in self.required_for:
+            for inner, middle_solution, child in self.required_for:
+                if (
+                    inner == middle
+                    and (middle_solution, middle) in self.solves
+                    and (outer, outer_solution, child) not in self.required_for
+                ):
+                    return False
+        return True
+
     def proposition_1_2_hypotheses_hold(
         self, outer_target: str, outer_solution: str,
         inner_target: str, inner_solution: str,
@@ -227,6 +275,7 @@ def embedding_countermodel() -> FiniteAuditModel:
         ("A", "C"),
         ("B", "A"),
         ("B", "B"),
+        ("B", "C"),
         ("C", "C"),
     })
     return FiniteAuditModel(
