@@ -142,13 +142,23 @@ qed
 
 lemma phase2_theorem_1_6_is_false:
   "\<not> phase2_model.theorem_1_6_property"
-  unfolding phase2_model.theorem_1_6_property_def
-  by (auto simp: phase2_solves.simps phase2_problem_space.simps)
+proof -
+  have solve_A: "phase2_solves X_A P_A" by simp
+  have absent_A: "P_A \<notin> phase2_problem_space P_A X_A" by simp
+  show ?thesis
+    unfolding phase2_model.theorem_1_6_property_def
+    using solve_A absent_A by blast
+qed
 
 lemma phase2_global_nonmembership_is_false:
   "\<not> phase2_model.global_nonmembership_assumption"
-  unfolding phase2_model.global_nonmembership_assumption_def
-  by (auto simp: phase2_solves.simps phase2_problem_space.simps)
+proof -
+  have solve_B: "phase2_solves X_B P_B" by simp
+  have member_B: "P_B \<in> phase2_problem_space P_B X_B" by simp
+  show ?thesis
+    unfolding phase2_model.global_nonmembership_assumption_def
+    using solve_B member_B by blast
+qed
 
 lemma phase2_coverage_holds:
   "phase2_model.solved_problem_coverage"
@@ -190,15 +200,28 @@ qed
 
 lemma solved_problem_coverage_is_not_automatic:
   "\<not> uncovered_model.solved_problem_coverage"
-  unfolding uncovered_model.solved_problem_coverage_def
-    empty_problem_space_def
-  by (auto simp: phase2_solves.simps)
+proof -
+  have solved_A: "\<exists>x. phase2_solves x P_A"
+    by (rule exI[where x=X_A]; simp)
+  have no_cover:
+    "\<not> (\<exists>v u. phase2_solves u v \<and> P_A \<in> empty_problem_space v u)"
+    by (simp add: empty_problem_space_def)
+  show ?thesis
+    unfolding uncovered_model.solved_problem_coverage_def
+    using solved_A no_cover by blast
+qed
 
 lemma problem_to_solution_space_bridge_is_not_automatic:
   "\<not> phase2_model.problem_to_solution_space_bridge"
-  unfolding phase2_model.problem_to_solution_space_bridge_def
-  by (auto simp: phase2_solves.simps phase2_problem_space.simps
-      phase2_solution_space_def)
+proof -
+  have member_A: "P_A \<in> phase2_problem_space P_B X_B" by simp
+  have solve_A: "phase2_solves X_A P_A" by simp
+  have absent_XA: "X_A \<notin> phase2_solution_space P_B X_B"
+    by (simp add: phase2_solution_space_def)
+  show ?thesis
+    unfolding phase2_model.problem_to_solution_space_bridge_def
+    using member_A solve_A absent_XA by blast
+qed
 
 section \<open>Proposition 1.2: abstract spaces and non-inclusion\<close>
 
@@ -368,8 +391,14 @@ lemma proposition_1_3_hypotheses_hold_but_conclusion_fails:
 
 lemma proposition_1_3_not_automatic:
   "\<not> p13_model.every_problem_space_member_is_solvable"
-  unfolding p13_model.every_problem_space_member_is_solvable_def
-  by (auto simp: p13_solves.simps p13_problem_space.simps)
+proof -
+  have pair_solves: "p13_solves P13_U P13_V" by simp
+  have member: "P13_Y \<in> p13_problem_space P13_V P13_U" by simp
+  have no_solution: "\<not> (\<exists>x. p13_solves x P13_Y)" by simp
+  show ?thesis
+    unfolding p13_model.every_problem_space_member_is_solvable_def
+    using pair_solves member no_solution by blast
+qed
 
 section \<open>A positive strictly decreasing entropy sequence exists\<close>
 
