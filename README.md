@@ -5,10 +5,11 @@ This repository is a research workspace for a source-faithful reconstruction and
 ## Current state
 
 - **Phase 0:** complete and merged into main. Its source records, corrected printed-page crosswalk, documentary-obligation ledger, 18 Python tests, and Isabelle/HOL provenance theory passed GitHub Actions run #56.
-- **Phase 1:** complete and CI-verified on `phase-1/formal-semantics`. GitHub Actions push run [#123](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50079624274) and PR run [#124](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50079639515) passed Python compilation, manifest validation, all 38 repository tests, and Isabelle2026 on code commit `cca96770954f81c784509c42c8d1cdcb1c2487a9`. New Isabelle theories expose the undefined `required_for` and `obtained` predicates and give a conditional bridge to decision languages; finite Python checks test proposed encodings. The source does not supply unique induced-space membership rules or an encoding/verifier map.
+- **Phase 1:** complete and CI-verified on the Phase 1 implementation branch. Its typed semantics distinguish problems, solutions, solving, subproblem relations, induced spaces, and the conditional decision-language bridge. The manuscript does not supply unique membership rules or an encoding/verifier map.
+- **Phase 2:** implementation in progress on `phase-2/independent-foundational-audit`. It contains an Isabelle audit of Theorem 1.6, Propositions 1.2–1.4, Theorem 1.11, mutual-providing equivalence, and conditional quotient constructions, plus finite Python countermodels and exact rational entropy tests. The current branch has not yet passed its final Isabelle/CI review; do not treat Phase 2 as complete.
 - **Mathematical status:** the manuscript's claim (P=NP) is an author claim, not an established result of this repository. No P-vs-NP theorem is claimed proved.
 
-## Rules
+## Methodological rules
 
 - Reconstruct the actual source argument before proposing repairs.
 - Preserve source terminology, assumptions, quantifiers, and inference order.
@@ -48,3 +49,5 @@ isabelle build -D formal P_vs_NP_Scaffold
 The primary-source identity is **viXra:2412.0121**, not viXra:2412.0103 (a different paper titled *Problem Theory*). See the Phase 0 source register, version comparison, and proof-obligations/phase0.md.
 
 Phase 1 deliberately separates the manuscript's abstract problem/solution vocabulary from conventional decision languages and certificates. Phase 1 is complete as a source-faithful boundary audit, not as a proof of the manuscript's claims and not as a P=NP result.
+
+Phase 2 currently audits foundational implications. Read docs/phase-2/theorem-1-6-audit.md and docs/phase-2/order-and-equivalence-audit.md for the exact source statements, extra assumptions, and countermodels.
