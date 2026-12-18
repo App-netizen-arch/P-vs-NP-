@@ -383,8 +383,14 @@ lemma proposition_1_2_source_hypotheses_hold:
 lemma proposition_1_2_countermodel_satisfies_proposition_1_1:
   "\<forall>y x. embedding_solves x y \<longrightarrow>
     x \<in> embedding_solution_space y x"
-  by (cases y; cases x; simp add: embedding_solution_space.simps
-      embedding_solves.simps)
+proof (intro allI impI)
+  fix y x
+  assume solves: "embedding_solves x y"
+  show "x \<in> embedding_solution_space y x"
+    using solves
+    by (cases y; cases x;
+        simp add: embedding_solution_space.simps embedding_solves.simps)
+qed
 
 lemma proposition_1_2_problem_space_inclusion_fails:
   "\<not> (embedding_problem_space E_A S_A
