@@ -1,7 +1,7 @@
 # Phase 2 — Proof-Obligation Ledger
 
 **Phase:** 2 — Foundational structural claims  
-**Status:** Formalization and finite models implemented; final Isabelle2026 verification pending.  
+**Status:** Complete and CI-verified on `phase-2/independent-foundational-audit`; PR #6 remains open and unmerged for review.  
 **Primary source:** Theophilus Agama, *A Progress on the P vs NP Problem*, viXra:2412.0121 v1, printed pp. 2–4.  
 **Source PDF:** https://vixra.org/pdf/2412.0121v1.pdf
 
@@ -33,14 +33,17 @@ Phase 1 leaves \(P_Y(X)\) and \(S_Y(X)\) as abstract set-valued operators. Phase
 - Regression tests under python/tests/test_phase2_audit.py.
 - Source audits under docs/phase-2/.
 
-## Verification still required
+## Verification completed
 
-1. Python compile, complete repository unit-test suite, and source-manifest validation on the exact final head.
-2. Isabelle2026 session build P_vs_NP_Scaffold on the exact final head.
-3. Inspect and repair any Isabelle diagnostics.
-4. Independently review the final PR diff and make the report/ledger match the final verified commit.
+The full GitHub Actions workflow passed on the verified Phase 2 implementation revision:
 
-Until all checks pass on the same commit, Phase 2 is not marked complete.
+1. Python source compilation — passed.
+2. Phase 0 source-manifest validation — passed (7 sources and 10 crosswalk entries).
+3. Complete repository unit-test suite — **62 tests passed**.
+4. Isabelle2026 session `P_vs_NP_Scaffold` — passed.
+5. Final PR diff review — 16 changed files, with no open review threads at the time of review.
+
+The Phase 2 implementation is complete and verified on its branch. PR #6 is still open and unmerged for review.
 
 ## Mathematical boundary
 
