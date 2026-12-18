@@ -25,12 +25,12 @@ Independently reconstruct and audit Theophilus Agama's *A Progress on the P vs N
 
 The phase introduces separate problem and solution carriers, the solving relation, the source's furnished-subproblem direction, the required-problem predicate, and induced problem/solution spaces. It formalizes the direct reading of Definition 1.3 as solutions to members of P_Y(X), but does not insert X by fiat. The finite Isabelle model shows that solves X Y alone does not provide the required self-membership witness under that reading.
 
-The “problems obtained” phrase in Definition 1.3 is also formalized through an independent relation. The direct reading is recovered only under an explicit equality assumption; the source does not itself state that equality. A candidate universal solution-transfer interpretation of “furnishes” is formalized separately from the primitive relation. These alternatives make the semantic boundary inspectable rather than silently deciding the author's intent.
+The “problems obtained” phrase in Definition 1.3 is formalized through an independent relation. Full equality with the required-problem relation remains a stronger candidate interpretation; the weaker one-way required-to-obtained bridge needed by the later proof is also stated and checked conditionally. The proof of Theorem 1.6 uses that pointwise inference but does not derive a general bridge from the two definitions. “Furnishes” also remains a primitive relation with a separate candidate transfer semantics.
 
-GitHub Actions passed both jobs on code commit `f9dcb903a3080b0fddfb04d3028305409961f32c`: push run [#166](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50089895225) and PR run [#167](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50089909532). Both ran Python compilation, Phase 0 manifest validation, all 39 repository tests, and the Isabelle2026 session.
+Final GitHub Actions checks on review commit `cc8dd983884e28fa19f9008e5a5852c538907395`: push run [#181](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50270024861) and PR run [#182](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50270034164). Both passed Python compilation, Phase 0 manifest validation, all 40 repository tests, and the Isabelle2026 session.
 
 Carry-over boundaries:
-- Phase 2: derive or refute order laws and audit the proof of Theorem 1.6.
+- Phase 2: audit the logical scope of the contradiction assumption, derive or refute the coverage and required-to-obtained premises, test the claimed solution-space embeddings and entropy argument in Theorem 1.6, and then examine order-like structural claims.
 - Phase 3: define finite/infinite cardinalities and complexity semantics.
 - Phase 4: justify any encoding from abstract problems/solutions to a decision language and resource-bounded verifier.
 
