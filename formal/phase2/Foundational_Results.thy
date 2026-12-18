@@ -403,20 +403,9 @@ lemma proposition_1_3_hypotheses_hold_but_conclusion_fails:
 
 lemma proposition_1_3_not_automatic:
   "\<not> p13_model.every_problem_space_member_is_solvable"
-proof -
-  assume h: "p13_model.every_problem_space_member_is_solvable"
-  have hV:
-    "p13_solves P13_U P13_V \<and>
-     P13_Y \<in> p13_problem_space P13_V P13_U
-     \<longrightarrow> (\<exists>x. p13_solves x P13_Y)"
-    using h unfolding p13_model.every_problem_space_member_is_solvable_def by blast
-  have pair_solves: "p13_solves P13_U P13_V" by simp
-  have required: "P13_Y \<in> p13_problem_space P13_V P13_U" by simp
-  have no_solution: "\<not> (\<exists>x. p13_solves x P13_Y)" by simp
-  have solution_exists: "\<exists>x. p13_solves x P13_Y"
-    by (rule mp[OF hV]; simp add: pair_solves required)
-  show False using no_solution solution_exists by blast
-qed
+  unfolding p13_model.every_problem_space_member_is_solvable_def
+  using proposition_1_3_hypotheses_hold_but_conclusion_fails
+  by blast
 
 section \<open>A positive strictly decreasing entropy sequence exists\<close>
 
