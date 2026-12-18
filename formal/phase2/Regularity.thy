@@ -67,7 +67,7 @@ lemma regular_example_top_has_maximal_proper_subproblem:
   "regular_example_order.maximal_proper_subproblem (RA 0) RTop"
   unfolding regular_example_order.maximal_proper_subproblem_def
     regular_example_order.proper_subproblem_def
-proof -
+proof
   show "regular_example_subproblem (RA 0) RTop \<and> RA 0 \<noteq> RTop"
     by simp
 next
@@ -86,7 +86,7 @@ lemma regular_example_RA_has_maximal_proper_subproblem:
   "regular_example_order.maximal_proper_subproblem (RA (Suc n)) (RA n)"
   unfolding regular_example_order.maximal_proper_subproblem_def
     regular_example_order.proper_subproblem_def
-proof -
+proof
   show "regular_example_subproblem (RA (Suc n)) (RA n) \<and>
         RA (Suc n) \<noteq> RA n"
     by simp
@@ -120,7 +120,7 @@ lemma regular_example_RB_has_maximal_proper_subproblem:
   "regular_example_order.maximal_proper_subproblem (RB (Suc n)) (RB n)"
   unfolding regular_example_order.maximal_proper_subproblem_def
     regular_example_order.proper_subproblem_def
-proof -
+proof
   show "regular_example_subproblem (RB (Suc n)) (RB n) \<and>
         RB (Suc n) \<noteq> RB n"
     by simp
