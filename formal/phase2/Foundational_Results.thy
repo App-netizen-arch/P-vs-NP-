@@ -169,7 +169,8 @@ lemma embedding_left_space:
 lemma embedding_right_space:
   "embedding_model.solution_space E_B S_B = {S_A}"
   by (auto simp: embedding_model.solution_space_def
-      embedding_model.problem_space_def)
+      embedding_model.problem_space_def
+      embedding_solves.simps embedding_required_for.simps)
 
 lemma both_spaces_contain_common_solution:
   "S_A \<in> embedding_model.solution_space E_A S_A \<and>
