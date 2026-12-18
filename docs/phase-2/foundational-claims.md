@@ -1,6 +1,6 @@
 # Foundational Structural Claims — Phase 2
 
-**Status:** Abstract-space source refactor implemented; Python CI has passed on the current semantic refactor before the latest Isabelle repair. Latest Isabelle2026 verification remains pending.
+**Status:** Complete and CI-verified on `phase-2/independent-foundational-audit`; PR #6 remains open and unmerged for review.
 
 ## Purpose
 
