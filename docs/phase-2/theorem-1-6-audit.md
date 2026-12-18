@@ -74,7 +74,7 @@ A finite abstract interpretation violates this bridge while respecting the Phase
 Even after obtaining \(X\in S_V(U)\), the source needs a further closure/composition condition to infer that every member of \(S_Y(X)\) also belongs to \(S_V(U)\):
 
 \[
-X\in S_V(U)\land Z\in S_Y(X)\Longrightarrow Z\in S_V(U).
+X\in S_V(U)\land solves(X,Y)\land Z\in S_Y(X)\Longrightarrow Z\in S_V(U).
 \]
 
 The Isabelle locale records this independently as solution-space composition. Under both the bridge and this composition condition, the inclusion \(S_Y(X)\subseteq S_V(U)\) is proved conditionally.
