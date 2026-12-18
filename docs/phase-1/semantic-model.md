@@ -146,11 +146,11 @@ Under that additional assumption, every member of P_Y(X) is a subproblem of Y. T
 
 The tests cover the direct interpretation, independent and larger obtained relations, the one-way required-to-obtained inclusion, the Proposition 1.1 witness condition, transfer witnesses for each source solution, vacuity, coherence, and the separation of decision inputs and certificates.
 
-Final Phase 1 code-review verification passed on commit `cc8dd983884e28fa19f9008e5a5852c538907395`:
-- Push run [#181](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50270024861): Python compilation, Phase 0 manifest validation, all 40 repository tests, and Isabelle2026.
-- Pull-request run [#182](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50270034164): the same Python and Isabelle2026 jobs.
+Final Phase 1 code-review verification passed on implementation review commit `cc8dd983884e28fa19f9008e5a5852c538907395` in runs #181/#182. The latest PR-head synchronization commit `a0e51cd2578a12cf5059313ca26c6dbb293d5d21` passed:
+- Push run [#218](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50276333925): Python compilation, Phase 0 manifest validation, all 40 repository tests, and Isabelle2026.
+- Pull-request run [#219](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50276338542): the same checks.
 
-The later documentation-only synchronization retains these code-review results. The initial report is preserved as a historical, superseded snapshot.
+The initial report is preserved as a historical, superseded snapshot.
 
 ## 10. Phase 1 completion and handoff
 
