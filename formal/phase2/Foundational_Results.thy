@@ -161,6 +161,7 @@ where
 | "embedding_required_for E_A S_A E_C = True"
 | "embedding_required_for E_B S_B E_A = True"
 | "embedding_required_for E_B S_B E_B = True"
+| "embedding_required_for E_C S_C E_C = True"
 | "embedding_required_for _ _ _ = False"
 
 fun embedding_furnishes ::
@@ -170,6 +171,7 @@ where
 | "embedding_furnishes E_A E_C = True"
 | "embedding_furnishes E_B E_A = True"
 | "embedding_furnishes E_B E_B = True"
+| "embedding_furnishes E_C E_C = True"
 | "embedding_furnishes _ _ = False"
 
 interpretation embedding_model: abstract_problem_model
