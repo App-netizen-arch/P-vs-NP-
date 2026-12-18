@@ -2,7 +2,7 @@
 
 **Primary source:** Theophilus Agama, *A Progress on the P vs NP Problem*, viXra:2412.0121 v1, printed p. 2.  
 **Source PDF:** https://vixra.org/pdf/2412.0121v1.pdf  
-**Status:** Source-faithful abstract-space formalization implemented; latest Isabelle2026 build still requires a clean pass.
+**Status:** Source-faithful abstract-space formalization passed the full Python and Isabelle2026 CI workflow; PR #6 remains open for review and unmerged.
 
 ## 1. Statement and Phase 1 vocabulary
 
