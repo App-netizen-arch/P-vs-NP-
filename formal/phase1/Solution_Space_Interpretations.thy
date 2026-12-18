@@ -88,8 +88,9 @@ proof -
     by (auto simp: solution_space_def problem_space_def)
   have inclusion:
     "solution_space Y X \<subseteq> obtained_solution_space obtained Y X"
-    using required_solution_space_subset_obtained_solution_space[
-      OF required_to_obtained] .
+    using required_to_obtained
+    by (auto simp: solution_space_def problem_space_def
+        obtained_solution_space_def)
   show ?thesis using direct_membership inclusion by blast
 qed
 
