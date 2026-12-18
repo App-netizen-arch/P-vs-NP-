@@ -1,5 +1,5 @@
 theory Foundational_Results
-  imports Solution_Space_Interpretations
+  imports Solution_Space_Interpretations Complex_Main
 begin
 
 section \<open>Source-shaped predicates for Theorem 1.6\<close>
@@ -85,9 +85,16 @@ lemma phase2_global_nonmembership_assumption_is_false:
 lemma phase2_coverage_holds:
   "phase2_model.solved_problem_coverage"
 proof -
+  have covers_A:
+    "\<exists>V U. phase2_solves U V \<and> phase2_required_for V U P_A"
+    by (intro exI[of _ P_B] exI[of _ X_B]; simp)
+  have covers_B:
+    "\<exists>V U. phase2_solves U V \<and> phase2_required_for V U P_B"
+    by (intro exI[of _ P_B] exI[of _ X_B]; simp)
   show ?thesis
     unfolding phase2_model.solved_problem_coverage_def
-    by (intro allI impI; case_tac Y; auto)
+    using covers_A covers_B
+    by (intro allI impI; case_tac Y; blast)
 qed
 
 (* The model has a counterexample to the universal theorem but does not
@@ -110,11 +117,15 @@ lemma solved_problem_need_not_be_covered:
   "phase2_solves X_A P_A \<and>
    \<not> uncovered_model.solved_problem_coverage"
 proof -
-  have solved: "phase2_solves X_A P_A" by simp
-  have not_covered: "\<not> uncovered_model.solved_problem_coverage"
+  have solved_A: "\<exists>X. phase2_solves X P_A" by (intro exI[of _ X_A]; simp)
+  have no_cover_A:
+    "\<not> (\<exists>V U. phase2_solves U V \<and> no_required_problem V U P_A)"
+    by (simp add: phase2_solves.simps no_required_problem.simps)
+  have not_covered:
+    "\<not> uncovered_model.solved_problem_coverage"
     unfolding uncovered_model.solved_problem_coverage_def
-    by (auto simp: phase2_solves.simps no_required_problem.simps)
-  show ?thesis using solved not_covered by blast
+    using solved_A no_cover_A by blast
+  show ?thesis using phase2_solves.simps not_covered by blast
 qed
 
 lemma coverage_is_not_implied_by_base_locale:
