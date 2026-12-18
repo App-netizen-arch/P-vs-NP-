@@ -142,29 +142,13 @@ qed
 
 lemma phase2_theorem_1_6_is_false:
   "\<not> phase2_model.theorem_1_6_property"
-proof -
-  assume h: "phase2_model.theorem_1_6_property"
-  have hA:
-    "phase2_solves X_A P_A \<longrightarrow>
-      P_A \<in> phase2_problem_space P_A X_A"
-    using h unfolding phase2_model.theorem_1_6_property_def by blast
-  have solve_A: "phase2_solves X_A P_A" by simp
-  have not_member_A: "P_A \<notin> phase2_problem_space P_A X_A" by simp
-  show False using hA solve_A not_member_A by blast
-qed
+  unfolding phase2_model.theorem_1_6_property_def
+  by (auto simp: phase2_solves.simps phase2_problem_space.simps)
 
 lemma phase2_global_nonmembership_is_false:
   "\<not> phase2_model.global_nonmembership_assumption"
-proof -
-  assume h: "phase2_model.global_nonmembership_assumption"
-  have hB:
-    "phase2_solves X_B P_B \<longrightarrow>
-      P_B \<notin> phase2_problem_space P_B X_B"
-    using h unfolding phase2_model.global_nonmembership_assumption_def by blast
-  have solve_B: "phase2_solves X_B P_B" by simp
-  have member_B: "P_B \<in> phase2_problem_space P_B X_B" by simp
-  show False using hB solve_B member_B by blast
-qed
+  unfolding phase2_model.global_nonmembership_assumption_def
+  by (auto simp: phase2_solves.simps phase2_problem_space.simps)
 
 lemma phase2_coverage_holds:
   "phase2_model.solved_problem_coverage"
@@ -206,34 +190,15 @@ qed
 
 lemma solved_problem_coverage_is_not_automatic:
   "\<not> uncovered_model.solved_problem_coverage"
-proof -
-  assume h: "uncovered_model.solved_problem_coverage"
-  have hA:
-    "(\<exists>x. phase2_solves x P_A) \<longrightarrow>
-     (\<exists>v u. phase2_solves u v \<and> P_A \<in> empty_problem_space v u)"
-    using h unfolding uncovered_model.solved_problem_coverage_def by blast
-  have solved_A: "\<exists>x. phase2_solves x P_A"
-    by (intro exI[of _ X_A]; simp)
-  have no_cover:
-    "\<not> (\<exists>v u. phase2_solves u v \<and> P_A \<in> empty_problem_space v u)"
-    by (simp add: empty_problem_space_def)
-  show False using hA solved_A no_cover by blast
-qed
+  unfolding uncovered_model.solved_problem_coverage_def
+    empty_problem_space_def
+  by (auto simp: phase2_solves.simps)
 
 lemma problem_to_solution_space_bridge_is_not_automatic:
   "\<not> phase2_model.problem_to_solution_space_bridge"
-proof -
-  assume h: "phase2_model.problem_to_solution_space_bridge"
-  have hB:
-    "P_A \<in> phase2_problem_space P_B X_B \<and> phase2_solves X_A P_A
-      \<longrightarrow> X_A \<in> phase2_solution_space P_B X_B"
-    using h unfolding phase2_model.problem_to_solution_space_bridge_def by blast
-  have member_A: "P_A \<in> phase2_problem_space P_B X_B" by simp
-  have solve_A: "phase2_solves X_A P_A" by simp
-  have solution_member: "X_A \<in> phase2_solution_space P_B X_B"
-    using hB member_A solve_A by blast
-  then show False by (simp add: phase2_solution_space_def)
-qed
+  unfolding phase2_model.problem_to_solution_space_bridge_def
+  by (auto simp: phase2_solves.simps phase2_problem_space.simps
+      phase2_solution_space_def)
 
 section \<open>Proposition 1.2: abstract spaces and non-inclusion\<close>
 
@@ -404,8 +369,7 @@ lemma proposition_1_3_hypotheses_hold_but_conclusion_fails:
 lemma proposition_1_3_not_automatic:
   "\<not> p13_model.every_problem_space_member_is_solvable"
   unfolding p13_model.every_problem_space_member_is_solvable_def
-  using proposition_1_3_hypotheses_hold_but_conclusion_fails
-  by blast
+  by (auto simp: p13_solves.simps p13_problem_space.simps)
 
 section \<open>A positive strictly decreasing entropy sequence exists\<close>
 
