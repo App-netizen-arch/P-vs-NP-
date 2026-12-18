@@ -1,44 +1,47 @@
 # Phase 2 — Proof-Obligation Ledger
 
 **Phase:** 2 — Foundational structural claims  
-**Status:** Formalization and finite tests implemented; final Isabelle/CI verification pending.  
+**Status:** Formalization and finite models implemented; final Isabelle2026 verification pending.  
 **Primary source:** Theophilus Agama, *A Progress on the P vs NP Problem*, viXra:2412.0121 v1, printed pp. 2–4.  
 **Source PDF:** https://vixra.org/pdf/2412.0121v1.pdf
+
+## Semantic boundary
+
+Phase 1 leaves \(P_Y(X)\) and \(S_Y(X)\) as abstract set-valued operators. Phase 2 must not define them by a new required-for or obtained relation. The only existing structural condition retained for \(P_Y(X)\) is that each of its members is a subproblem of Y.
 
 ## Obligation ledger
 
 | ID | Obligation | Evidence / acceptance condition | Current classification |
 |---|---|---|---|
-| P2-01 | Type Theorem 1.6 with exact universal quantifiers. | Isabelle predicate: every solved pair places its target in its own induced problem space. | Formalized |
-| P2-02 | Distinguish the negation of the universal theorem from global nonmembership. | Exact existential negation lemma and finite mixed model with one failing and one successful pair. | Countermodel formalized |
-| P2-03 | Justify coverage of every solved problem by some induced problem space. | Finite solved-but-uncovered interpretation; coverage is separate from the base relations. | Not derivable from base semantics |
-| P2-04 | Justify the required-to-obtained bridge used by the proof. | Explicit conditional bridge predicate and interpretation where required items are not obtained. | Not derived from source definitions |
-| P2-05 | Justify the claimed inclusion of entire induced spaces. | Finite model with common solution membership but no solution-space inclusion; conditional lemma under explicit composition and bridge assumptions. | Common-member inference invalid |
-| P2-06 | Justify strict inclusion rather than non-strict inclusion. | Equal-set example shows inclusion need not be proper; properness requires a witness. | Missing strictness premise |
-| P2-07 | Justify the asserted entropy contradiction. | Isabelle proves a positive strictly decreasing reciprocal-cardinality sequence; Python checks exact arbitrarily small positive bounds. | Claimed impossibility false in this generality |
-| P2-08 | Specify finite/infinite index and entropy domains. | Reciprocal real entropy requires a finite positive index; cardinality treatment beyond this belongs to Phase 3. | Deferred dependency |
-| P2-09 | Audit Proposition 1.2 and Proposition 1.3. | Prop. 1.2 countermodel has all displayed membership premises and a coherent total subproblem order but lacks required-relation composition; Prop. 1.3 countermodel has an unsolvable required problem. | Countermodels formalized |
-| P2-10 | Audit Definition 1.7 and quotient/overlap consequences. | Mutual providing is symmetric; reflexivity/transitivity require assumptions. Quotient class and overlap lemmas are conditional. | Conditional results formalized |
-| P2-11 | Audit Definitions 1.8–1.10 and Proposition 1.4. | Reducible/irreducible duality; Prop. 1.4 under transitivity and antisymmetry; separate countermodels for each missing order law. | Conditional theorem and countermodels formalized |
-| P2-12 | Audit Theorem 1.11. | Total-order model in which every subproblem has a maximal proper subproblem but no exhaustive descending enumeration exists. | Countermodel formalized |
+| P2-01 | Type Theorem 1.6 with exact universal quantifiers over abstract spaces. | Isabelle predicate: \(solves(X,Y)\Rightarrow Y\in P_Y(X)\). | Formalized |
+| P2-02 | Distinguish the negation of the universal theorem from global nonmembership. | Existential negation lemma and finite mixed model with one failing and one successful pair. | Countermodel formalized |
+| P2-03 | Justify coverage of every solved problem by some induced problem space. | Finite solved-but-uncovered abstract-space interpretation. | Not derivable from base semantics |
+| P2-04 | Justify the problem-to-solution-space bridge. | Separate conditional \(Y\in P_V(U)\land solves(X,Y)\Rightarrow X\in S_V(U)\), plus a finite counterinterpretation. | Not a source axiom |
+| P2-05 | Justify inclusion \(S_Y(X)\subseteq S_V(U)\). | Separate solution-space composition condition and conditional inclusion lemma; finite common-member countermodel. | Not derivable from common membership |
+| P2-06 | Justify strict rather than non-strict inclusion. | Equal-set example; proper inclusion requires an additional witness. | Missing strictness premise |
+| P2-07 | Justify the entropy contradiction. | Isabelle positive strictly decreasing reciprocal sequence and exact rational Python checks. | Claimed impossibility false in this generality |
+| P2-08 | Specify finite/infinite entropy index domain. | Real reciprocal entropy requires a finite positive index under the ordinary interpretation. | Deferred to Phase 3 |
+| P2-09 | Audit Propositions 1.2 and 1.3. | Abstract-space countermodel to Prop. 1.2 with coherent total order and failed composition; unsolvable member for Prop. 1.3. | Countermodels formalized |
+| P2-10 | Audit Definition 1.7 and quotient/overlap consequences. | Mutual providing is symmetric; reflexivity/transitivity are extra assumptions. Quotient lemmas are conditional. | Conditional results formalized |
+| P2-11 | Audit Definitions 1.8–1.10 and Proposition 1.4. | Reducible/irreducible duality; Prop. 1.4 under transitivity and antisymmetry; separate countermodels for each law. | Conditional theorem and countermodels |
+| P2-12 | Audit Theorem 1.11. | Total-order model where every subproblem has a maximal proper subproblem but no exhaustive descending enumeration exists. | Countermodel formalized |
 
 ## Implemented artifacts
 
 - Isabelle theories under formal/phase2/.
-- Finite models and exact-rational entropy arithmetic under python/phase2/.
-- Unit tests under python/tests/test_phase2_audit.py.
-- Source-level audit notes under docs/phase-2/.
+- Finite abstract-space models and rational entropy arithmetic under python/phase2/.
+- Regression tests under python/tests/test_phase2_audit.py.
+- Source audits under docs/phase-2/.
 
 ## Verification still required
 
-1. Python source compilation and the complete repository unit-test suite.
-2. Phase 0 manifest validation.
-3. Isabelle2026 session build of P_vs_NP_Scaffold.
-4. Independent review of the exact final branch head and the CI run results.
-5. Synchronization of the final commit, this ledger, and the report.
+1. Python compile, complete repository unit-test suite, and source-manifest validation on the exact final head.
+2. Isabelle2026 session build P_vs_NP_Scaffold on the exact final head.
+3. Inspect and repair any Isabelle diagnostics.
+4. Independently review the final PR diff and make the report/ledger match the final verified commit.
 
-Until those checks pass on the same commit, Phase 2 is not marked complete.
+Until all checks pass on the same commit, Phase 2 is not marked complete.
 
 ## Mathematical boundary
 
-These results audit specific implications and assumptions in the manuscript. Finite interpretations do not settle all possible strengthened readings of the prose. No P=NP theorem is claimed or refuted by Phase 2.
+Finite interpretations refute only the specified implications under their stated semantics. They are not a proof or disproof of P=NP.
