@@ -249,6 +249,18 @@ lemma proposition_1_2_solution_space_inclusion_fails:
        \<subseteq> embedding_model.direct_solution_space E_B S_B)"
   using embedding_left_solution_space embedding_right_solution_space by auto
 
+lemma embedding_required_relation_composition_fails:
+  "\<not> embedding_model.required_relation_composition"
+proof -
+  have outer: "embedding_required_for E_B S_B E_A" by simp
+  have middle: "embedding_solves S_A E_A" by simp
+  have inner: "embedding_required_for E_A S_A E_C" by simp
+  have missing: "\<not> embedding_required_for E_B S_B E_C" by simp
+  show ?thesis
+    unfolding embedding_model.required_relation_composition_def
+    using outer middle inner missing by blast
+qed
+
 lemma inclusion_does_not_imply_proper_inclusion:
   "{0::nat} \<subseteq> {0} \<and> \<not> ({0::nat} \<noteq> {0})"
   by simp
