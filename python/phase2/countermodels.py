@@ -56,7 +56,7 @@ def run() -> None:
           order.is_reflexive(), order.is_transitive(),
           order.is_antisymmetric(), order.is_total())
     print("Proposition 1.2 space composition:", prop12.problem_space_composition_holds())
-    print("Proposition 1.3 required problem solvable:", prop13.every_required_problem_is_solvable())
+    print("Proposition 1.3 required problem solvable:", prop13.every_problem_space_member_is_solvable())
     print("Proposition 1.3 companion satisfies Proposition 1.1:",
           prop13_p11.proposition_1_1_self_membership_holds())
     print("  S_V(U):", sorted(prop13_p11.solution_space("V", "u")))

@@ -1,5 +1,7 @@
 """Independent regression tests for Phase 2 abstract-space countermodels."""
+from contextlib import redirect_stdout
 from fractions import Fraction
+from io import StringIO
 from pathlib import Path
 import sys
 import unittest
@@ -22,7 +24,8 @@ from phase2.audit_model import (  # noqa: E402
     theorem_1_6_mixed_countermodel_with_proposition_1_1,
     proposition_1_3_countermodel_with_proposition_1_1,
     uncovered_problem_countermodel,
-)
+) 
+from phase2.countermodels import run as run_countermodel_inventory  # noqa: E402
 
 
 class Theorem16AuditTests(unittest.TestCase):
@@ -217,6 +220,16 @@ class OrderAndEquivalenceTests(unittest.TestCase):
         self.assertEqual(class_a, frozenset({"A", "B"}))
         self.assertEqual(class_a, class_b)
         self.assertEqual(class_a & class_c, frozenset())
+
+
+class CountermodelInventoryTests(unittest.TestCase):
+    def test_countermodel_inventory_script_executes(self):
+        output = StringIO()
+        with redirect_stdout(output):
+            run_countermodel_inventory()
+        rendered = output.getvalue()
+        self.assertIn("Theorem 1.6 companion satisfies Proposition 1.1:", rendered)
+        self.assertIn("Proposition 1.3 companion satisfies Proposition 1.1:", rendered)
 
 
 class EntropyAndEnumerationTests(unittest.TestCase):
