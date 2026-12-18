@@ -30,6 +30,37 @@ where
 
 end
 
+context abstract_problem_model
+begin
+
+(* This composition property is precisely what would make induced problem
+   spaces nest when Y is required in P_V(U) and X solves Y. It is not a
+   consequence of the Phase 1 base locale. *)
+definition required_relation_composition :: bool where
+  "required_relation_composition \<longleftrightarrow>
+    (\<forall>V U Y X Z.
+      required_for V U Y \<and> solves X Y \<and> required_for Y X Z
+      \<longrightarrow> required_for V U Z)"
+
+lemma problem_space_inclusion_from_required_composition:
+  assumes composition: "required_relation_composition"
+      and outer_requires_middle: "required_for V U Y"
+      and supplied_solves_middle: "solves X Y"
+  shows "problem_space Y X \<subseteq> problem_space V U"
+  using composition outer_requires_middle supplied_solves_middle
+  by (auto simp: required_relation_composition_def problem_space_def)
+
+lemma solution_space_inclusion_from_required_composition:
+  assumes composition: "required_relation_composition"
+      and outer_requires_middle: "required_for V U Y"
+      and supplied_solves_middle: "solves X Y"
+  shows "solution_space Y X \<subseteq> solution_space V U"
+  using problem_space_inclusion_from_required_composition[
+      OF composition outer_requires_middle supplied_solves_middle]
+  by (auto simp: solution_space_def)
+
+end
+
 section \<open>Finite model: pointwise failure is not global failure\<close>
 
 datatype phase2_problem = P_A | P_B
@@ -171,6 +202,7 @@ where
 | "embedding_furnishes E_A E_C = True"
 | "embedding_furnishes E_B E_A = True"
 | "embedding_furnishes E_B E_B = True"
+| "embedding_furnishes E_B E_C = True"
 | "embedding_furnishes E_C E_C = True"
 | "embedding_furnishes _ _ = False"
 
@@ -225,6 +257,45 @@ lemma embedding_coverage_holds:
   "embedding_model.solved_problem_coverage"
   unfolding embedding_model.solved_problem_coverage_def
   by (auto simp: embedding_solves.simps embedding_required_for.simps)
+
+lemma embedding_subproblem_relation_is_reflexive:
+  "\<forall>Y. embedding_model.subproblem_of Y Y"
+  by (auto simp: embedding_model.subproblem_of_def
+      embedding_furnishes.simps)
+
+lemma embedding_subproblem_relation_is_transitive:
+  "\<forall>X Y Z.
+    embedding_model.subproblem_of X Y \<and>
+    embedding_model.subproblem_of Y Z
+    \<longrightarrow> embedding_model.subproblem_of X Z"
+  by (auto simp: embedding_model.subproblem_of_def
+      embedding_furnishes.simps)
+
+lemma embedding_subproblem_relation_is_antisymmetric:
+  "\<forall>X Y.
+    embedding_model.subproblem_of X Y \<and>
+    embedding_model.subproblem_of Y X \<longrightarrow> X = Y"
+  by (auto simp: embedding_model.subproblem_of_def
+      embedding_furnishes.simps)
+
+lemma embedding_subproblem_relation_is_total:
+  "\<forall>X Y. embedding_model.subproblem_of X Y
+    \<or> embedding_model.subproblem_of Y X"
+  by (auto simp: embedding_model.subproblem_of_def
+      embedding_furnishes.simps)
+
+lemma embedding_required_relation_composition_fails:
+  "\<not> embedding_model.required_relation_composition"
+proof -
+  have outer: "embedding_required_for E_B S_B E_A" by simp
+  have middle: "embedding_solves S_A E_A" by simp
+  have inner: "embedding_required_for E_A S_A E_C" by simp
+  have missing: "\<not> embedding_required_for E_B S_B E_C" by simp
+  show ?thesis
+    unfolding embedding_model.required_relation_composition_def
+    using outer middle inner missing by blast
+qed
+
 
 lemma both_spaces_contain_common_solution:
   "S_A \<in> embedding_model.solution_space E_A S_A \<and>
