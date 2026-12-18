@@ -58,10 +58,37 @@ class Phase2Theorem16AuditTests(unittest.TestCase):
         self.assertIn("xA", left)
         self.assertIn("xA", right)
         self.assertEqual(left, frozenset({"xA", "xC"}))
-        self.assertEqual(right, frozenset({"xA"}))
+        self.assertEqual(right, frozenset({"xA", "xB"}))
         self.assertFalse(left.issubset(right))
         self.assertTrue(
             shared_membership_does_not_imply_subset(left, right, "xA")
+        )
+
+    def test_embedding_model_satisfies_theorem_1_6_and_coverage(self):
+        model = embedding_countermodel()
+        self.assertTrue(model.theorem_1_6_holds())
+        self.assertTrue(model.solved_problem_coverage_holds())
+        self.assertTrue(model.required_problem_subproblem_coherence_holds())
+
+    def test_proposition_1_2_hypotheses_do_not_entail_problem_space_inclusion(self):
+        model = embedding_countermodel()
+        self.assertTrue(
+            model.proposition_1_2_hypotheses_hold(
+                outer_target="A",
+                outer_solution="xA",
+                inner_target="B",
+                inner_solution="xB",
+            )
+        )
+        left = model.problem_space("A", "xA")
+        right = model.problem_space("B", "xB")
+        self.assertEqual(left, frozenset({"A", "C"}))
+        self.assertEqual(right, frozenset({"A", "B"}))
+        self.assertFalse(left.issubset(right))
+        self.assertFalse(
+            model.solution_space("A", "xA").issubset(
+                model.solution_space("B", "xB")
+            )
         )
 
     def test_inclusion_does_not_imply_proper_inclusion(self):
