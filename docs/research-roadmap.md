@@ -27,7 +27,7 @@ The phase introduces separate problem and solution carriers, the solving relatio
 
 The “problems obtained” phrase in Definition 1.3 is formalized through an independent relation. Full equality with the required-problem relation remains a stronger candidate interpretation; the weaker one-way required-to-obtained bridge needed by the later proof is also stated and checked conditionally. The proof of Theorem 1.6 uses that pointwise inference but does not derive a general bridge from the two definitions. “Furnishes” also remains a primitive relation with a separate candidate transfer semantics.
 
-Final GitHub Actions checks on review commit `cc8dd983884e28fa19f9008e5a5852c538907395`: push run [#181](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50270024861) and PR run [#182](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50270034164). Both passed Python compilation, Phase 0 manifest validation, all 40 repository tests, and the Isabelle2026 session.
+Final PR-head checks on Phase 1 head `5456abf871cd4fc4621a8f9cde2f6007cb808f2d`: push run [#221](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50276879829) and PR run [#222](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50276885107). Both passed Python compilation, Phase 0 manifest validation, all 40 repository tests, and the Isabelle2026 session. PR #3 was merged into `phase-0/source-recovery` at merge commit `640d39decb39d84b25eca5b4f31d89c5780152c6`; the default `main` ref was unchanged at the time checked.
 
 Carry-over boundaries:
 - Phase 2: audit the logical scope of the contradiction assumption, derive or refute the coverage and required-to-obtained premises, test the claimed solution-space embeddings and entropy argument in Theorem 1.6, and then examine order-like structural claims.
@@ -36,7 +36,11 @@ Carry-over boundaries:
 
 ## Phase 2 — Foundational structural claims
 
-Audit reducibility, regularity, separability, equivalence, quotient spaces, overlap, symmetry, and related source claims. Search for finite models and countermodels.
+**Status:** In progress on `phase-2/foundational-claims`; Phase 1 assumptions remain unchanged.
+
+The first audit targets Theorem 1.6 and Proposition 1.2. The proof obligations separate the contradiction scope, coverage of solved problems, required-to-obtained bridge, solution-space and problem-space inclusions, strictness, and entropy/cardinality claims. The three-problem finite model is constructed to satisfy Theorem 1.6, coverage, the optional coherence condition, and the four elementary subproblem order laws, while the inclusion claimed by Proposition 1.2 still fails. This isolates an additional required-relation composition condition needed for nesting.
+
+See `docs/phase-2/theorem-1-6-audit.md` and `proof-obligations/phase2.md`. The 55-test Python suite has passed; Isabelle2026 is still being checked on the current branch.
 
 ## Phase 3 — Complexity definitions
 
