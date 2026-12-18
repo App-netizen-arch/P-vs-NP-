@@ -23,27 +23,29 @@ The target is viXra:2412.0121 v1. The previously confused viXra:2412.0103 record
 
 ## Phase 1 — Formal semantic model
 
-**Status:** complete and CI-verified on `phase-1/formal-semantics`. Push run [#123](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50079624274) and PR run [#124](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50079639515) passed Python compilation, Phase 0 manifest validation, all 38 tests, and Isabelle2026 on code commit `cca96770954f81c784509c42c8d1cdcb1c2487a9`. The branch contains explicit `required_for` and `obtained` predicates, conditional self-membership results, and a conditional schema for bridging to decision languages. The source does not provide unique membership rules or an encoding/verifier bridge; these are documented source limitations, not filled with assumptions.
+**Status:** complete as a source-faithful semantic model and boundary audit. The formalization separates abstract problems and solutions, solving, subproblem relations, induced spaces, and conventional decision-language objects. The source does not give unique operational membership predicates for the induced spaces or the encoding/verifier data needed for an unconditional NP bridge.
 
-Deliverables:
-- formal/phase1/Problem_Model.thy
-- formal/phase1/Solution_Model.thy
-- formal/phase1/Subproblem_Relation.thy
-- formal/phase1/Induced_Spaces.thy
-- formal/phase1/Decision_Language_Model.thy
-- formal/phase1/Phase1_Countermodels.thy
-- python/phase1/ finite models and python/tests/test_phase1_semantics.py
-- docs/phase-1/semantic-reconstruction.md
-- proof-obligations/phase1.md
-- reports/phase-1-progress-report.md
-
-The source's abstract problems and solutions are separate typed objects. The induced spaces are kept as set-valued operators because the opening definitions do not yet provide a complete membership construction. Conditional all-subproblems and obtained-problem interpretations are also formalized without assuming reflexivity or Proposition 1.1. The 2022 predecessor v1/v2 difference is recorded: v1 states X in P_Y(X), while v2 and the 2024 target state Y in P_Y(X). The source's "complexity" and "index" are represented as cardinalities, not running-time functions. The standard decision-language/certificate model is separate and does not yet claim polynomial verifier bounds.
-
-**Phase 1 closure:** exact induced-space membership predicates are parameterized because the manuscript and inspected predecessor texts do not operationalize them; the decision-language bridge is conditional and its missing source data are enumerated. Phase 2 audits the iterative entropy proof of Theorem 1.6. Phase 4 handles any justified concrete encoding and resource-bounded verifier. No P-vs-NP conclusion is assumed.
+Deliverables include the Phase 1 Isabelle theories, finite Python models and tests, source-semantic notes, the proof-obligation ledger, and a completion report. Phase 1 does not prove P=NP.
 
 ## Phase 2 — Foundational structural claims
 
-Audit reducibility, regularity, separability, equivalence, quotient spaces, overlap, symmetry, and related source claims. Search for finite models and countermodels.
+**Status:** implementation in progress on `phase-2/independent-foundational-audit`. The current branch contains:
+
+- a source-shaped formalization of Theorem 1.6 and its logical negation;
+- separate obligations for solved-problem coverage, the required-to-obtained bridge, induced-space composition, and the entropy argument;
+- countermodels for Propositions 1.2 and 1.3;
+- reducibility and irreducibility definitions, with Proposition 1.4 derived only under explicit transitivity and antisymmetry assumptions;
+- a total-order countermodel to Theorem 1.11 under the explicit sequence-enumeration definition of regularity;
+- mutual-providing equivalence and quotient/overlap results conditional on the missing equivalence axioms;
+- finite Python models, exact rational entropy checks, and exhaustive enumeration of 16 tiny required-relation interpretations.
+
+The audit currently finds that common membership does not entail set inclusion, and positive strictly decreasing entropy can approach zero. These are counterexamples to specific inferences in the reconstructed proof, not a proof or refutation of P=NP. The Phase 2 branch is not complete until the Python suite, Isabelle2026 session, source review, ledger, report, and CI evidence have all been independently checked.
+
+Detailed source analyses:
+- docs/phase-2/theorem-1-6-audit.md
+- docs/phase-2/order-and-equivalence-audit.md
+
+Primary source: https://vixra.org/pdf/2412.0121v1.pdf, printed pp. 1–4.
 
 ## Phase 3 — Complexity definitions
 
@@ -71,4 +73,4 @@ A phase requires inspected source material, Isabelle build evidence where formal
 
 ## Current status
 
-Phase 0 is complete and merged. Phase 1 is complete as a source-boundary audit and passes CI (push run #123 and PR run #124). Phases 2–7 are not certified complete. No result for P versus NP is claimed.
+Phase 0 is complete and merged. Phase 1 is complete as a source-boundary audit. Phase 2 is under implementation and independent verification on its separate branch. Phases 3–7 have not started. No result for P versus NP is claimed.
