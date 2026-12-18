@@ -70,6 +70,18 @@ class Phase2Theorem16AuditTests(unittest.TestCase):
         self.assertTrue(model.solved_problem_coverage_holds())
         self.assertTrue(model.required_problem_subproblem_coherence_holds())
 
+    def test_embedding_subproblem_relation_is_a_total_partial_order(self):
+        model = embedding_countermodel()
+        self.assertTrue(model.subproblem_relation_is_reflexive())
+        self.assertTrue(model.subproblem_relation_is_transitive())
+        self.assertTrue(model.subproblem_relation_is_antisymmetric())
+        self.assertTrue(model.subproblem_relation_is_total())
+
+    def test_order_laws_do_not_force_required_relation_composition(self):
+        model = embedding_countermodel()
+        self.assertTrue(model.required_problem_subproblem_coherence_holds())
+        self.assertFalse(model.required_relation_composition_holds())
+
     def test_proposition_1_2_hypotheses_do_not_entail_problem_space_inclusion(self):
         model = embedding_countermodel()
         self.assertTrue(
