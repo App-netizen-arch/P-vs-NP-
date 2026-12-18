@@ -219,104 +219,87 @@ interpretation embedding_coherent_model: coherent_problem_model
 
 lemma embedding_left_problem_space:
   "embedding_model.problem_space E_A S_A = {E_A, E_C}"
-  by (rule set_eqI; case_tac x; simp_all add: embedding_model.problem_space_def)
+  by eval
 
 lemma embedding_right_problem_space:
   "embedding_model.problem_space E_B S_B = {E_A, E_B}"
-  by (rule set_eqI; case_tac x; simp_all add: embedding_model.problem_space_def)
+  by eval
 
 lemma embedding_left_space:
   "embedding_model.solution_space E_A S_A = {S_A, S_C}"
-  by (rule set_eqI; case_tac x; simp_all add: embedding_model.solution_space_def
-      embedding_model.problem_space_def)
+  by eval
 
 lemma embedding_right_space:
   "embedding_model.solution_space E_B S_B = {S_A, S_B}"
-  by (rule set_eqI; case_tac x; simp_all add: embedding_model.solution_space_def
-      embedding_model.problem_space_def)
+  by eval
 
 lemma embedding_theorem_1_6_holds:
   "embedding_model.theorem_1_6_property"
-  unfolding embedding_model.theorem_1_6_property_def
-  by (auto simp: embedding_solves.simps embedding_required_for.simps)
+  by eval
 
 lemma embedding_coverage_holds:
   "embedding_model.solved_problem_coverage"
-  unfolding embedding_model.solved_problem_coverage_def
-  by (auto simp: embedding_solves.simps embedding_required_for.simps)
+  by eval
 
 lemma embedding_subproblem_relation_is_reflexive:
   "\<forall>Y. embedding_model.subproblem_of Y Y"
-  by (auto simp: embedding_model.subproblem_of_def
-      embedding_furnishes.simps)
+  by eval
 
 lemma embedding_subproblem_relation_is_transitive:
   "\<forall>X Y Z.
     embedding_model.subproblem_of X Y \<and>
     embedding_model.subproblem_of Y Z
     \<longrightarrow> embedding_model.subproblem_of X Z"
-  by (auto simp: embedding_model.subproblem_of_def
-      embedding_furnishes.simps)
+  by eval
 
 lemma embedding_subproblem_relation_is_antisymmetric:
   "\<forall>X Y.
     embedding_model.subproblem_of X Y \<and>
     embedding_model.subproblem_of Y X \<longrightarrow> X = Y"
-  by (auto simp: embedding_model.subproblem_of_def
-      embedding_furnishes.simps)
+  by eval
 
 lemma embedding_subproblem_relation_is_total:
   "\<forall>X Y. embedding_model.subproblem_of X Y
     \<or> embedding_model.subproblem_of Y X"
-  by (auto simp: embedding_model.subproblem_of_def
-      embedding_furnishes.simps)
+  by eval
 
 lemma embedding_required_relation_composition_fails:
   "\<not> embedding_model.required_relation_composition"
-proof -
-  have outer: "embedding_required_for E_B S_B E_A" by simp
-  have middle: "embedding_solves S_A E_A" by simp
-  have inner: "embedding_required_for E_A S_A E_C" by simp
-  have missing: "\<not> embedding_required_for E_B S_B E_C" by simp
-  show ?thesis
-    unfolding embedding_model.required_relation_composition_def
-    using outer middle inner missing by blast
-qed
+  by eval
 
 
 lemma both_spaces_contain_common_solution:
   "S_A \<in> embedding_model.solution_space E_A S_A \<and>
    S_A \<in> embedding_model.solution_space E_B S_B"
-  by (simp add: embedding_left_space embedding_right_space)
+  by eval
 
 lemma shared_member_does_not_imply_solution_space_inclusion:
   "\<not> (embedding_model.solution_space E_A S_A
        \<subseteq> embedding_model.solution_space E_B S_B)"
-  using embedding_left_space embedding_right_space by auto
+  by eval
 
 lemma theorem_1_6_iteration_hypotheses_hold:
   "S_A \<in> embedding_model.solution_space E_A S_A \<and>
    S_A \<in> embedding_model.solution_space E_B S_B \<and>
    E_A \<in> embedding_model.problem_space E_B S_B \<and>
    embedding_solves S_A E_A"
-  by (simp add: embedding_left_space embedding_right_space
-      embedding_right_problem_space)
+  by eval
 
 lemma theorem_1_6_iteration_embedding_still_fails:
   "\<not> (embedding_model.solution_space E_A S_A
        \<subseteq> embedding_model.solution_space E_B S_B)"
-  using embedding_left_space embedding_right_space by auto
+  by eval
 
 lemma proposition_1_2_hypotheses_hold_under_coherence:
   "S_A \<in> embedding_model.solution_space E_B S_B \<and>
    E_A \<in> embedding_model.problem_space E_B S_B \<and>
    embedding_solves S_A E_A"
-  by (simp add: embedding_right_space embedding_right_problem_space)
+  by eval
 
 lemma proposition_1_2_problem_space_inclusion_fails:
   "\<not> (embedding_model.problem_space E_A S_A
        \<subseteq> embedding_model.problem_space E_B S_B)"
-  using embedding_left_problem_space embedding_right_problem_space by auto
+  by eval
 
 lemma inclusion_does_not_imply_proper_inclusion:
   "({0::nat} \<subseteq> {0}) \<and> \<not> ({0} \<noteq> {0})"
