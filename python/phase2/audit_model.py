@@ -18,6 +18,8 @@ class FiniteAuditModel:
     solves: FrozenSet[tuple[str, str]]
     required_for: FrozenSet[tuple[str, str, str]]
     obtained: FrozenSet[tuple[str, str, str]] = frozenset()
+    # Relation orientation: (target_problem, furnished_subproblem).
+    furnishes: FrozenSet[tuple[str, str]] = frozenset()
 
     def __post_init__(self) -> None:
         for solution, problem in self.solves:
@@ -30,6 +32,9 @@ class FiniteAuditModel:
                 or required not in self.problems
             ):
                 raise ValueError("induced relation contains an element outside its carrier")
+        for parent, child in self.furnishes:
+            if parent not in self.problems or child not in self.problems:
+                raise ValueError("furnishes contains an element outside the problem carrier")
 
     def valid_pairs(self) -> FrozenSet[tuple[str, str]]:
         """Return (target problem, supplied solution) pairs."""
@@ -87,6 +92,28 @@ class FiniteAuditModel:
     def required_to_obtained_bridge_holds(self) -> bool:
         """Check the global one-way relation used by the Phase 1 conditional lemma."""
         return self.required_for.issubset(self.obtained)
+
+    def required_problem_subproblem_coherence_holds(self) -> bool:
+        """Check that every required problem is furnished by its target."""
+        return all(
+            (target, required) in self.furnishes
+            for target, _solution, required in self.required_for
+        )
+
+    def proposition_1_2_hypotheses_hold(
+        self, outer_target: str, outer_solution: str,
+        inner_target: str, inner_solution: str,
+    ) -> bool:
+        """Check X∈S_V(U), Y∈P_V(U), and X solves Y.
+
+        This is the hypothesis set of the source's Proposition 1.2, with
+        (Y,X)=(outer_target,outer_solution) and (V,U)=(inner_target,inner_solution).
+        """
+        return (
+            outer_solution in self.solution_space(inner_target, inner_solution)
+            and outer_target in self.problem_space(inner_target, inner_solution)
+            and (outer_solution, outer_target) in self.solves
+        )
 
     def failed_target_pairs(self) -> FrozenSet[tuple[str, str]]:
         return frozenset(
@@ -180,15 +207,25 @@ def uncovered_solved_problem_countermodel() -> FiniteAuditModel:
 
 
 def embedding_countermodel() -> FiniteAuditModel:
-    """Two induced solution spaces share xA, but the first is not a subset.
+    """Theorem 1.6 and coherence hold, but Proposition 1.2's inclusion fails.
 
-    P_A(xA)={A,C}, hence S_A(xA)={xA,xC}.
-    P_B(xB)={A}, hence S_B(xB)={xA}.
+    P_A(xA)={A,C}, P_B(xB)={A,B};
+    S_A(xA)={xA,xC}, S_B(xB)={xA,xB}.
+    Thus xA belongs to both spaces, while neither the problem-space nor
+    solution-space inclusion from the first context to the second holds.
+    The furnished relation makes every required problem a subproblem.
     """
     relation = frozenset({
         ("A", "xA", "A"),
         ("A", "xA", "C"),
         ("B", "xB", "A"),
+        ("B", "xB", "B"),
+    })
+    furnishes = frozenset({
+        ("A", "A"),
+        ("A", "C"),
+        ("B", "A"),
+        ("B", "B"),
     })
     return FiniteAuditModel(
         problems=frozenset({"A", "B", "C"}),
@@ -200,6 +237,7 @@ def embedding_countermodel() -> FiniteAuditModel:
         }),
         required_for=relation,
         obtained=relation,
+        furnishes=furnishes,
     )
 
 
