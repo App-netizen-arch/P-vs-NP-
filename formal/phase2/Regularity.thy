@@ -226,7 +226,9 @@ proof -
     show "x \<in> image f {..<k}"
     proof (cases "m < k")
       case True
-      then show ?thesis using x_eq fm by auto
+      show ?thesis
+        using True fm x_eq
+        by (rule imageI[where x=m]; simp)
     next
       case False
       have km: "k \<le> m" using False by simp
