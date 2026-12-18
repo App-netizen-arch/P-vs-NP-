@@ -40,6 +40,8 @@ class FiniteAuditModel:
                 raise ValueError("problem space contains an unknown solution")
             if (target, supplied) not in valid:
                 raise ValueError("problem space is defined for a non-solution pair")
+            if (member, target) not in self.subproblems:
+                raise ValueError("problem-space member is not a subproblem of its target")
         for target, supplied, member in self.solution_spaces:
             if target not in self.problems or member not in self.solutions:
                 raise ValueError("solution space contains an unknown element")
@@ -100,7 +102,7 @@ class FiniteAuditModel:
                 return False
         return True
 
-    def required_to_obtained_bridge_holds(self) -> bool:
+    def problem_to_solution_space_bridge_holds(self) -> bool:
         for target, supplied, member_problem in self.problem_spaces:
             for candidate, solved_problem in self.solves:
                 if solved_problem == member_problem:
@@ -121,7 +123,7 @@ class FiniteAuditModel:
                             return False
         return True
 
-    def every_required_problem_is_solvable(self) -> bool:
+    def every_problem_space_member_is_solvable(self) -> bool:
         for target, supplied, member_problem in self.problem_spaces:
             if (target, supplied) not in self.valid_pairs():
                 continue
