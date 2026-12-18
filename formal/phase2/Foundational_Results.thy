@@ -111,7 +111,12 @@ changing the minimal base semantics.
 \<close>
 
 locale induced_space_audit_with_proposition_1_1 =
-  induced_space_audit solves subproblem problem_space solution_space +
+  induced_space_audit solves subproblem problem_space solution_space
+  for solves :: "'solution \<Rightarrow> 'problem \<Rightarrow> bool"
+    and subproblem :: "'problem \<Rightarrow> 'problem \<Rightarrow> bool"
+    and problem_space :: "'problem \<Rightarrow> 'solution \<Rightarrow> 'problem set"
+    and solution_space :: "'problem \<Rightarrow> 'solution \<Rightarrow> 'solution set"
+  +
   assumes proposition_1_1:
     "\<forall>y x. solves x y \<longrightarrow> x \<in> solution_space y x"
 begin
