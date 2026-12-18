@@ -9,6 +9,7 @@ Independently reconstruct and audit Theophilus Agama's *A Progress on the P vs N
 - Reconstruct the source argument faithfully before attempting repairs.
 - Preserve source terminology, definitions, quantifiers, and inference order.
 - Keep alternative interpretations and stronger assumptions separate.
+- Preserve the Phase 1 abstraction of induced problem and solution spaces as set-valued operators.
 - Formalize mathematical statements in Isabelle/HOL.
 - Use Python for finite models, executable checks, and counterexample searches.
 - Do not treat finite experiments as proofs of unrestricted or asymptotic claims.
@@ -17,33 +18,38 @@ Independently reconstruct and audit Theophilus Agama's *A Progress on the P vs N
 
 ## Phase 0 — Source recovery and provenance
 
-**Status:** complete and merged into main. Final Phase 0 CI run [#56](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50066734474) passed Python compilation, manifest validation, all 18 unit tests, and the Isabelle2026 session.
+**Status:** complete and merged into main. Source provenance, page crosswalk, documentary ledger, Python checks, and Isabelle session are recorded in the repository.
 
-The target is viXra:2412.0121 v1. The previously confused viXra:2412.0103 record is the distinct paper *Problem Theory*, not the P-vs-NP target. The repository snapshot SHA fields, rendered-page crosswalk locators, and Phase 0 documentary-obligation ledger are recorded separately.
+The target is viXra:2412.0121 v1. The previously confused viXra:2412.0103 record is a distinct paper, *Problem Theory*.
 
 ## Phase 1 — Formal semantic model
 
-**Status:** complete and CI-verified on `phase-1/formal-semantics`. Push run [#123](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50079624274) and PR run [#124](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50079639515) passed Python compilation, Phase 0 manifest validation, all 38 tests, and Isabelle2026 on code commit `cca96770954f81c784509c42c8d1cdcb1c2487a9`. The branch contains explicit `required_for` and `obtained` predicates, conditional self-membership results, and a conditional schema for bridging to decision languages. The source does not provide unique membership rules or an encoding/verifier bridge; these are documented source limitations, not filled with assumptions.
+**Status:** complete as a source-faithful semantic model and boundary audit. It separates abstract problems and solutions, solving, subproblem relations, induced spaces, and conventional decision-language objects. The source does not give unique operational membership predicates for the induced spaces or the encoding/verifier data needed for an unconditional NP bridge.
 
-Deliverables:
-- formal/phase1/Problem_Model.thy
-- formal/phase1/Solution_Model.thy
-- formal/phase1/Subproblem_Relation.thy
-- formal/phase1/Induced_Spaces.thy
-- formal/phase1/Decision_Language_Model.thy
-- formal/phase1/Phase1_Countermodels.thy
-- python/phase1/ finite models and python/tests/test_phase1_semantics.py
-- docs/phase-1/semantic-reconstruction.md
-- proof-obligations/phase1.md
-- reports/phase-1-progress-report.md
-
-The source's abstract problems and solutions are separate typed objects. The induced spaces are kept as set-valued operators because the opening definitions do not yet provide a complete membership construction. Conditional all-subproblems and obtained-problem interpretations are also formalized without assuming reflexivity or Proposition 1.1. The 2022 predecessor v1/v2 difference is recorded: v1 states X in P_Y(X), while v2 and the 2024 target state Y in P_Y(X). The source's "complexity" and "index" are represented as cardinalities, not running-time functions. The standard decision-language/certificate model is separate and does not yet claim polynomial verifier bounds.
-
-**Phase 1 closure:** exact induced-space membership predicates are parameterized because the manuscript and inspected predecessor texts do not operationalize them; the decision-language bridge is conditional and its missing source data are enumerated. Phase 2 audits the iterative entropy proof of Theorem 1.6. Phase 4 handles any justified concrete encoding and resource-bounded verifier. No P-vs-NP conclusion is assumed.
+Phase 1 deliberately leaves \(P_Y(X)\) and \(S_Y(X)\) as abstract set-valued operators.
 
 ## Phase 2 — Foundational structural claims
 
-Audit reducibility, regularity, separability, equivalence, quotient spaces, overlap, symmetry, and related source claims. Search for finite models and countermodels.
+**Status:** implementation and verification complete on `phase-2/independent-foundational-audit`, tracked by PR #6; branch CI passed and the PR remains unmerged for review.
+
+Current scope:
+- Theorem 1.6 and its existential logical negation;
+- coverage, problem-to-solution-space bridge, and solution-space composition as distinct obligations;
+- companion countermodels strengthened by earlier Proposition 1.1, \(Solves(X,Y)\Rightarrow X\in S_Y(X)\);
+- the entropy sequence and finite-index domain;
+- abstract-space countermodels for Propositions 1.2 and 1.3;
+- reducibility and irreducibility, Proposition 1.4 under explicit transitivity and antisymmetry;
+- a total-order countermodel to Theorem 1.11 under both all-subproblems enumeration and the proof's proper-subproblem-chain reading (with V as upper bound);
+- mutual-providing equivalence and quotient/overlap results under explicit equivalence axioms;
+- Python finite models, exact rational entropy checks, and exhaustive enumeration of 16 tiny abstract problem-space assignments.
+
+The source-fidelity refactor preserves the Phase 1 abstract operators. The verified branch passed Python compilation, source-manifest validation, all 66 repository tests, and the Isabelle2026 full-session build. The formal theories and countermodels were independently reviewed against the stated definitions. The review found no failed proof or broken countermodel; it required a sharper distinction between non-entailment under the abstract interface and refutation of stronger operational readings. This is now stated claim by claim, including the conditional solvability reading of Proposition 1.3. A second review also identified an earlier-source dependency (Proposition 1.1); strengthened Theorem 1.6 and Proposition 1.3 countermodels now satisfy that self-membership proposition, and Proposition 1.2 is tested against it. The regression suite also executes the finite-countermodel inventory script. PR #6 remains open and unmerged.
+
+Detailed source analyses:
+- docs/phase-2/theorem-1-6-audit.md
+- docs/phase-2/order-and-equivalence-audit.md
+
+Primary source: https://vixra.org/pdf/2412.0121v1.pdf, printed pp. 1–4.
 
 ## Phase 3 — Complexity definitions
 
@@ -67,8 +73,8 @@ Rebuild from a clean checkout, rerun Python tests and Isabelle sessions, review 
 
 ## Completion requirements
 
-A phase requires inspected source material, Isabelle build evidence where formalization is relevant, executable Python tests/experiments, a phase-specific proof-obligation ledger, a report, and passing CI. For Phase 0, the ledger is documentary/provenance-focused rather than mathematical; mathematical proof obligations begin in Phase 1. The existence of placeholder files is not completion.
+A phase requires inspected source material, Isabelle build evidence where formalization is relevant, executable Python tests/experiments, a phase-specific proof-obligation ledger, a report, and passing CI on the same final commit. For Phase 0, the ledger is documentary/provenance-focused rather than mathematical; mathematical proof obligations begin in Phase 1. The existence of placeholder files is not completion.
 
 ## Current status
 
-Phase 0 is complete and merged. Phase 1 is complete as a source-boundary audit and passes CI (push run #123 and PR run #124). Phases 2–7 are not certified complete. No result for P versus NP is claimed.
+Phase 0 is complete and merged. Phase 1 is complete as a source-boundary audit. Phase 2 implementation and verification are complete on its branch; PR #6 awaits review and merge. Phases 3–7 have not started. No result for P versus NP is claimed.
