@@ -67,30 +67,110 @@ lemma regular_example_top_has_maximal_proper_subproblem:
   "regular_example_order.maximal_proper_subproblem (RA 0) RTop"
   unfolding regular_example_order.maximal_proper_subproblem_def
     regular_example_order.proper_subproblem_def
-  by (auto simp: regular_example_subproblem.simps
-      split: regular_example_problem.splits; arith)
+proof -
+  show "regular_example_subproblem (RA 0) RTop \<and> RA 0 \<noteq> RTop"
+    by simp
+next
+  show "\<forall>z. (regular_example_subproblem z RTop \<and> z \<noteq> RTop) \<and>
+    z \<noteq> RA 0 \<longrightarrow> regular_example_subproblem z (RA 0)"
+  proof (intro allI impI)
+    fix z
+    assume assm:
+      "(regular_example_subproblem z RTop \<and> z \<noteq> RTop) \<and> z \<noteq> RA 0"
+    show "regular_example_subproblem z (RA 0)"
+      using assm by (cases z; simp)
+  qed
+qed
 
 lemma regular_example_RA_has_maximal_proper_subproblem:
   "regular_example_order.maximal_proper_subproblem (RA (Suc n)) (RA n)"
   unfolding regular_example_order.maximal_proper_subproblem_def
     regular_example_order.proper_subproblem_def
-  by (auto simp: regular_example_subproblem.simps
-      split: regular_example_problem.splits; arith)
+proof -
+  show "regular_example_subproblem (RA (Suc n)) (RA n) \<and>
+        RA (Suc n) \<noteq> RA n"
+    by simp
+next
+  show "\<forall>z. (regular_example_subproblem z (RA n) \<and> z \<noteq> RA n) \<and>
+    z \<noteq> RA (Suc n) \<longrightarrow>
+    regular_example_subproblem z (RA (Suc n))"
+  proof (intro allI impI)
+    fix z
+    assume assm:
+      "(regular_example_subproblem z (RA n) \<and> z \<noteq> RA n) \<and>
+       z \<noteq> RA (Suc n)"
+    show "regular_example_subproblem z (RA (Suc n))"
+    proof (cases z)
+      case RTop
+      then show ?thesis using assm by simp
+    next
+      case (RA m)
+      have nm: "n \<le> m" using assm RA by simp
+      have m_ne_n: "m \<noteq> n" using assm RA by simp
+      have "Suc n \<le> m" using nm m_ne_n by arith
+      then show ?thesis using RA by simp
+    next
+      case (RB m)
+      then show ?thesis by simp
+    qed
+  qed
+qed
 
 lemma regular_example_RB_has_maximal_proper_subproblem:
   "regular_example_order.maximal_proper_subproblem (RB (Suc n)) (RB n)"
   unfolding regular_example_order.maximal_proper_subproblem_def
     regular_example_order.proper_subproblem_def
-  by (auto simp: regular_example_subproblem.simps
-      split: regular_example_problem.splits; arith)
+proof -
+  show "regular_example_subproblem (RB (Suc n)) (RB n) \<and>
+        RB (Suc n) \<noteq> RB n"
+    by simp
+next
+  show "\<forall>z. (regular_example_subproblem z (RB n) \<and> z \<noteq> RB n) \<and>
+    z \<noteq> RB (Suc n) \<longrightarrow>
+    regular_example_subproblem z (RB (Suc n))"
+  proof (intro allI impI)
+    fix z
+    assume assm:
+      "(regular_example_subproblem z (RB n) \<and> z \<noteq> RB n) \<and>
+       z \<noteq> RB (Suc n)"
+    show "regular_example_subproblem z (RB (Suc n))"
+    proof (cases z)
+      case RTop
+      then show ?thesis using assm by simp
+    next
+      case (RA m)
+      then show ?thesis using assm by simp
+    next
+      case (RB m)
+      have nm: "n \<le> m" using assm RB by simp
+      have m_ne_n: "m \<noteq> n" using assm RB by simp
+      have "Suc n \<le> m" using nm m_ne_n by arith
+      then show ?thesis using RB by simp
+    qed
+  qed
+qed
 
 lemma regular_example_every_subproblem_has_maximal_proper:
   "regular_example_order.every_subproblem_has_maximal_proper_subproblem RTop"
   unfolding regular_example_order.every_subproblem_has_maximal_proper_subproblem_def
-  by (auto split: regular_example_problem.splits
-      intro: regular_example_top_has_maximal_proper_subproblem
-        regular_example_RA_has_maximal_proper_subproblem
-        regular_example_RB_has_maximal_proper_subproblem)
+proof (intro allI impI)
+  fix x
+  assume x_sub: "regular_example_subproblem x RTop"
+  show "\<exists>y. regular_example_order.maximal_proper_subproblem y x"
+  proof (cases x)
+    case RTop
+    then show ?thesis
+      using regular_example_top_has_maximal_proper_subproblem by blast
+  next
+    case (RA n)
+    then show ?thesis
+      using regular_example_RA_has_maximal_proper_subproblem[of n] by blast
+  next
+    case (RB n)
+    then show ?thesis
+      using regular_example_RB_has_maximal_proper_subproblem[of n] by blast
+  qed
+qed
 
 lemma regular_example_chain_down:
   fixes f :: "nat \<Rightarrow> regular_example_problem"
