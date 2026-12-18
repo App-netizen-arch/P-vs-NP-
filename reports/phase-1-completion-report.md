@@ -1,9 +1,10 @@
 # Phase 1 Completion Report — Formal Semantic Model
 
-**Date:** 2026-12-17  
+**Date:** 2026-12-18  
 **Repository:** `App-netizen-arch/P-vs-NP-`  
 **Branch:** `phase-1/semantic-model`  
-**Code commit:** `f9dcb903a3080b0fddfb04d3028305409961f32c`  
+**Core implementation commit:** `f9dcb903a3080b0fddfb04d3028305409961f32c`  
+**Independent-review refinement commit:** `9dfdfdffaee63ff60e80fc2928a0736cb967a044`  
 **Status:** Complete as a typed semantic reconstruction and source-boundary audit.
 
 ## 1. Objective and completion result
@@ -18,7 +19,7 @@ No theorem about P versus NP is claimed.
 
 Definition 1.1 (printed p. 1) introduces the required-problem space P_Y(X) and defines V ≤ Y by saying that providing a solution to Y furnishes a solution to V. Definition 1.3 (same page) describes S_Y(X) using solutions to problems “obtained as a result” of providing X to Y. Proposition 1.1 asserts X ∈ S_Y(X) and gives no proof beyond “This follows by virtue of Definition 1.3.”
 
-The text does not state a formal predicate equating the set of problems “obtained” in Definition 1.3 with the required-problem set P_Y(X). This is the key ambiguity recorded in the ledger.
+Definitions 1.1 and 1.3 do not state a general set identity between required problems and the problems “obtained” in Definition 1.3. However, Theorem 1.6's proof on printed p. 2 uses the pointwise inference that if Y is in P_V(U) and X solves Y, then X is in S_V(U). This requires at least a one-way required-to-obtained bridge for the instance used in that proof. The formalization now makes that weaker condition explicit without adding it as a base axiom or requiring global equality.
 
 ## 3. Implemented formal model
 
@@ -37,7 +38,7 @@ X ∈ S_Y(X) iff exists V. required_for Y X V and solves X V
 
 The finite Isabelle example has Whole_Answer solve Whole_Problem, while the induced problem space contains Component_Problem and Whole_Answer does not solve that component. This shows that solves X Y alone does not imply Proposition 1.1 under the candidate direct reading.
 
-The direct interpretation is not claimed to be the author's only possible intended meaning. `Solution_Space_Interpretations.thy` separately defines an `obtained` relation. It proves that the direct reading is recovered under the additional assumption that `obtained Y X V` iff `required_for Y X V`. It also proves that if Y itself is obtained and X solves Y, then X belongs to the obtained solution space. Neither condition is inserted as an unconditional axiom.
+The direct interpretation is not claimed to be the author's only possible intended meaning. `Solution_Space_Interpretations.thy` separately defines an `obtained` relation. Full equality with `required_for` recovers the direct reading, but the new lemma `required_solution_space_subset_obtained_solution_space` proves that the one-way condition `required_for Y X V ⟹ obtained Y X V` suffices to include every direct-reading solution in the obtained solution space. A conditional corollary then derives Proposition 1.1 when Y is required and X solves Y. No such bridge is inserted as an unconditional base axiom.
 
 Under the direct reading, if Y ∈ P_Y(X) (the claim made later as Theorem 1.6), then X ∈ S_Y(X) follows because X solves Y. Phase 1 does not assume Theorem 1.6; its iterative entropy proof is a Phase 2 obligation.
 
@@ -60,27 +61,27 @@ The coherence implication `required_for Y X V ⟹ furnishes Y V` remains an opti
 - a candidate universal transfer-witness condition;
 - decision languages, encoded inputs, certificates, and verifier acceptance.
 
-The model rejects construction of induced spaces from an invalid target/solution pair. The 39-test suite checks the source-model relations, direct and independent obtained interpretations, Proposition 1.1 witness conditions, transfer completeness, transfer vacuity, coherence, and the separation of computational objects.
+The model rejects construction of induced spaces from an invalid target/solution pair. The 40-test suite checks the source-model relations, direct and independent obtained interpretations, the one-way required-to-obtained inclusion, Proposition 1.1 witness conditions, transfer completeness, transfer vacuity, coherence, and the separation of computational objects.
 
 ## 5. Verification evidence
 
-Both workflows passed on code commit `f9dcb903a3080b0fddfb04d3028305409961f32c`:
+Both workflows passed on independent-review refinement commit `9dfdfdffaee63ff60e80fc2928a0736cb967a044`:
 
-- Push run [#166](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50089895225): Python compilation, Phase 0 manifest validation, 39 repository tests, Isabelle2026 session.
-- Pull-request run [#167](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50089909532): the same Python and Isabelle2026 checks.
+- Push run [#173](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50269375867): Python compilation, Phase 0 manifest validation, 40 repository tests, Isabelle2026 session.
+- Pull-request run [#174](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50269382435): the same Python and Isabelle2026 checks.
 
 The Isabelle session `P_vs_NP_Scaffold` completed successfully in both workflows.
 
 ## 6. Proof-obligation disposition
 
 - P1-01–P1-04: implemented.
-- P1-05: closed conditionally. The direct reading, its necessary-and-sufficient witness condition, its finite counterinterpretation, and the independent obtained-relation alternative are formalized.
+- P1-05: closed conditionally. The direct reading, its necessary-and-sufficient witness condition, its finite counterinterpretation, the independent obtained relation, and the weaker one-way bridge used by the later proof are formalized.
 - P1-06–P1-08: implemented and tested.
-- P1-09: closed as a source limitation. The source does not define the relationship between “obtained problems” and P_Y(X); both alternatives remain explicit.
+- P1-09: closed as a source-boundary result. The definitions do not state a general identity, while the proof of Theorem 1.6 uses a pointwise required-to-obtained inference; that conditional dependency is now explicit.
 - P1-10: deferred to Phase 4 (abstract-to-encoded decision-language bridge).
 - P1-11: deferred to Phase 2 (order laws and foundational structural claims).
 - P1-12: deferred to Phase 3 (finite/infinite cardinality and complexity semantics).
-- P1-13: passed in push run #166 and PR run #167.
+- P1-13: passed in push run #173 and PR run #174 on the review refinement commit.
 
 ## 7. Phase 1 boundary
 
