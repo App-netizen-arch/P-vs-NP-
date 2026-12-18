@@ -174,7 +174,7 @@ fun embedding_required_for ::
 | "embedding_required_for _ _ _ = False"
 
 fun embedding_subproblem ::
-  "embedding_problem <Rightarrow> embedding_problem <Rightarrow> bool" where
+  "embedding_problem \<Rightarrow> embedding_problem \<Rightarrow> bool" where
   "embedding_subproblem E_A E_A = True"
 | "embedding_subproblem E_C E_A = True"
 | "embedding_subproblem E_A E_B = True"
@@ -184,7 +184,7 @@ fun embedding_subproblem ::
 | "embedding_subproblem _ _ = False"
 
 
-fun embedding_obtained ::
+definition embedding_obtained ::
   "embedding_problem \<Rightarrow> embedding_solution \<Rightarrow> embedding_problem \<Rightarrow> bool" where
   "embedding_obtained = embedding_required_for"
 
@@ -192,7 +192,7 @@ interpretation embedding_model:
   induced_space_audit embedding_solves embedding_required_for embedding_obtained .
 
 lemma embedding_required_members_are_subproblems:
-  "embedding_required_for y x v <Longrightarrow> embedding_subproblem v y"
+  "embedding_required_for y x v \<Longrightarrow> embedding_subproblem v y"
   by (cases y; cases x; cases v; simp_all)
 
 lemma embedding_subproblem_reflexive:
@@ -210,7 +210,7 @@ lemma embedding_subproblem_antisymmetric:
   using assms by (cases x; cases y; simp_all)
 
 lemma embedding_subproblem_total:
-  "embedding_subproblem x y <or> embedding_subproblem y x"
+  "embedding_subproblem x y \<or> embedding_subproblem y x"
   by (cases x; cases y; simp_all)
 
 
