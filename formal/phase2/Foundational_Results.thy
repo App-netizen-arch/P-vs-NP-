@@ -413,7 +413,9 @@ proof -
   have pair_solves: "p13_solves P13_U P13_V" by simp
   have required: "P13_Y \<in> p13_problem_space P13_V P13_U" by simp
   have no_solution: "\<not> (\<exists>x. p13_solves x P13_Y)" by simp
-  show False using hV pair_solves required no_solution by blast
+  have solution_exists: "\<exists>x. p13_solves x P13_Y"
+    by (rule mp[OF hV]; simp add: pair_solves required)
+  show False using no_solution solution_exists by blast
 qed
 
 section \<open>A positive strictly decreasing entropy sequence exists\<close>
