@@ -5,7 +5,7 @@
 **Branch:** `phase-1/semantic-model`  
 **Core implementation commit:** `f9dcb903a3080b0fddfb04d3028305409961f32c`  
 **Independent-review refinement commit:** `cc8dd983884e28fa19f9008e5a5852c538907395`  
-**Final PR-head synchronization commit:** `a0e51cd2578a12cf5059313ca26c6dbb293d5d21`  
+**Final PR-head synchronization commit:** `5456abf871cd4fc4621a8f9cde2f6007cb808f2d`  
 **Status:** Complete as a typed semantic reconstruction and source-boundary audit.
 
 ## 1. Objective and completion result
@@ -66,10 +66,10 @@ The model rejects construction of induced spaces from an invalid target/solution
 
 ## 5. Verification evidence
 
-Both code-review workflows passed on `cc8dd983884e28fa19f9008e5a5852c538907395` (runs #181/#182). The final PR-head documentation synchronization passed on `a0e51cd2578a12cf5059313ca26c6dbb293d5d21`:
+Code-review workflows passed on `cc8dd983884e28fa19f9008e5a5852c538907395` (runs #181/#182), and the preceding docs synchronization passed on `a0e51cd2578a12cf5059313ca26c6dbb293d5d21` (runs #218/#219). The final PR-head passed on `5456abf871cd4fc4621a8f9cde2f6007cb808f2d`:
 
-- Push run [#218](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50276333925): Python compilation, Phase 0 manifest validation, 40 repository tests, Isabelle2026 session.
-- Pull-request run [#219](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50276338542): the same checks.
+- Push run [#221](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50276879829): Python compilation, Phase 0 manifest validation, 40 repository tests, Isabelle2026 session.
+- Pull-request run [#222](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50276885107): the same checks.
 
 The Isabelle session `P_vs_NP_Scaffold` completed successfully in both workflows.
 
@@ -82,7 +82,7 @@ The Isabelle session `P_vs_NP_Scaffold` completed successfully in both workflows
 - P1-10: deferred to Phase 4 (abstract-to-encoded decision-language bridge).
 - P1-11: deferred to Phase 2 (order laws and foundational structural claims).
 - P1-12: deferred to Phase 3 (finite/infinite cardinality and complexity semantics).
-- P1-13: passed in final push run [#181](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50270024861) and final PR run [#182](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50270034164), both on review commit `cc8dd983884e28fa19f9008e5a5852c538907395`.
+- P1-13: passed in final push run [#221](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50276879829) and final PR run [#222](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50276885107), both on `5456abf871cd4fc4621a8f9cde2f6007cb808f2d`.
 
 ## 7. Phase 1 boundary
 
