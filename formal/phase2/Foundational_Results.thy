@@ -48,7 +48,8 @@ definition problem_space_composition :: bool where
 definition solution_space_composition :: bool where
   "solution_space_composition \<longleftrightarrow>
     (\<forall>v u y x z.
-      x \<in> solution_space v u \<and> z \<in> solution_space y x
+      x \<in> solution_space v u \<and> solves x y \<and>
+      z \<in> solution_space y x
       \<longrightarrow> z \<in> solution_space v u)"
 
 definition every_problem_space_member_is_solvable :: bool where
@@ -87,7 +88,7 @@ proof
     using bridge outer_member supplied_solves_middle
     unfolding problem_to_solution_space_bridge_def by blast
   show "z \<in> solution_space v u"
-    using composition x_member z_member
+    using composition x_member supplied_solves_middle z_member
     unfolding solution_space_composition_def by blast
 qed
 
