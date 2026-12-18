@@ -238,8 +238,8 @@ proof -
       have down: "regular_example_subproblem (f m) (f k)"
         using regular_example_chain_down[where f=f and k=k and m=m]
           step km by blast
-      have contradiction: False using down fm fk by simp
-      then show ?thesis by contradiction
+      have impossible: False using down fm fk by simp
+      from impossible show ?thesis by blast
     qed
   qed
   have infinite_A: "infinite (image RA UNIV)" by simp
