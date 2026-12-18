@@ -6,7 +6,7 @@ This repository is a research workspace for a source-faithful reconstruction and
 
 - **Phase 0:** complete and merged into main, including source records, provenance checks, and CI evidence.
 - **Phase 1:** complete as a source-faithful semantic model and boundary audit. Problems and solutions are distinct types; induced problem and solution spaces remain abstract set-valued operators.
-- **Phase 2:** under implementation on phase-2/independent-foundational-audit, tracked by draft PR #6. It audits Theorem 1.6, Propositions 1.2–1.4, Theorem 1.11, equivalence, quotient/overlap, and extremal subproblem claims. Python checks are passing on the recent refactor; the current Isabelle2026 session still needs a clean same-head pass.
+- **Phase 2:** implementation and verification complete on `phase-2/independent-foundational-audit`, tracked by PR #6. The branch has passed Python compilation, Phase 0 manifest validation, all 62 repository tests, and the Isabelle2026 `P_vs_NP_Scaffold` build. The PR is open for review and has not been merged.
 - **Mathematical status:** the manuscript's P=NP conclusion is an author claim, not an established result of this repository. No P-vs-NP theorem is claimed proved.
 
 ## Methodological rules
@@ -49,4 +49,4 @@ isabelle build -D formal P_vs_NP_Scaffold
 
 The primary-source identity is **viXra:2412.0121**, not viXra:2412.0103 (a different paper titled *Problem Theory*). See the Phase 0 source register and proof-obligations/phase0.md.
 
-Phase 1 is complete as a source-boundary audit, not as a proof of the manuscript's claims and not as a P=NP result. Phase 2 remains open until final formal verification and independent review pass.
+Phase 1 is complete as a source-boundary audit, not as a proof of the manuscript's claims and not as a P=NP result. Phase 2 is verified on its implementation branch; PR #6 remains unmerged pending review.
