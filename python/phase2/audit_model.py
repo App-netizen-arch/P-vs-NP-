@@ -220,12 +220,14 @@ def embedding_countermodel() -> FiniteAuditModel:
         ("A", "xA", "C"),
         ("B", "xB", "A"),
         ("B", "xB", "B"),
+        ("C", "xC", "C"),
     })
     furnishes = frozenset({
         ("A", "A"),
         ("A", "C"),
         ("B", "A"),
         ("B", "B"),
+        ("C", "C"),
     })
     return FiniteAuditModel(
         problems=frozenset({"A", "B", "C"}),
