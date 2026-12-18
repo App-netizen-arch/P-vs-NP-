@@ -329,9 +329,7 @@ lemma proposition_1_2_source_hypotheses_hold:
    E_A \<in> embedding_model.problem_space E_B S_B \<and>
    embedding_solves S_A E_A"
   by (simp add: embedding_right_solution_space
-      embedding_right_problem_space embedding_model.direct_solution_space_def
-      embedding_model.problem_space_def embedding_solves.simps
-      embedding_required_for.simps)
+      embedding_right_problem_space embedding_solves.simps)
 
 lemma proposition_1_2_problem_space_inclusion_fails:
   "\<not> (embedding_model.problem_space E_A S_A
