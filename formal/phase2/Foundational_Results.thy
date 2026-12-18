@@ -214,39 +214,26 @@ interpretation embedding_model: abstract_problem_model
    every required problem is furnished by its target problem. *)
 interpretation embedding_coherent_model: coherent_problem_model
   embedding_solves embedding_furnishes embedding_required_for
-  by unfold_locales (auto split: embedding_problem.splits
-      embedding_solution.splits simp: embedding_furnishes.simps
-      embedding_required_for.simps)
+  by unfold_locales
+     (intro allI impI; case_tac Y; case_tac X; case_tac V; simp_all)
 
 lemma embedding_left_problem_space:
   "embedding_model.problem_space E_A S_A = {E_A, E_C}"
-proof (rule set_eqI)
-  fix Z
-  show "Z \<in> embedding_model.problem_space E_A S_A
-        \<longleftrightarrow> Z \<in> {E_A, E_C}"
-    by (cases Z) (simp_all add: embedding_model.problem_space_def)
-qed
+  by (rule set_eqI; case_tac x; simp_all add: embedding_model.problem_space_def)
 
 lemma embedding_right_problem_space:
   "embedding_model.problem_space E_B S_B = {E_A, E_B}"
-proof (rule set_eqI)
-  fix Z
-  show "Z \<in> embedding_model.problem_space E_B S_B
-        \<longleftrightarrow> Z \<in> {E_A, E_B}"
-    by (cases Z) (simp_all add: embedding_model.problem_space_def)
-qed
+  by (rule set_eqI; case_tac x; simp_all add: embedding_model.problem_space_def)
 
 lemma embedding_left_space:
   "embedding_model.solution_space E_A S_A = {S_A, S_C}"
-  by (auto simp: embedding_model.solution_space_def
-      embedding_model.problem_space_def
-      embedding_solves.simps embedding_required_for.simps)
+  by (rule set_eqI; case_tac x; simp_all add: embedding_model.solution_space_def
+      embedding_model.problem_space_def)
 
 lemma embedding_right_space:
   "embedding_model.solution_space E_B S_B = {S_A, S_B}"
-  by (auto simp: embedding_model.solution_space_def
-      embedding_model.problem_space_def
-      embedding_solves.simps embedding_required_for.simps)
+  by (rule set_eqI; case_tac x; simp_all add: embedding_model.solution_space_def
+      embedding_model.problem_space_def)
 
 lemma embedding_theorem_1_6_holds:
   "embedding_model.theorem_1_6_property"
