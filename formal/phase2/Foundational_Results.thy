@@ -409,7 +409,7 @@ proof -
   have ab_less: "?a < ?b" by simp
   have diff_pos: "0 < ?b - ?a" using ab_less by simp
   have product_pos: "0 < ?a * ?b"
-    by (rule mult_pos; simp add: a_pos b_pos)
+    by (rule mult_pos_pos[OF a_pos b_pos])
   have inverse_difference:
     "1 / ?a - 1 / ?b = (?b - ?a) / (?a * ?b)"
     using a_pos b_pos by (field_simp; ring)
