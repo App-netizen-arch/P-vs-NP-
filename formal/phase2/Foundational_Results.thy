@@ -322,8 +322,6 @@ lemma inclusion_does_not_imply_proper_inclusion:
   "({0::nat} \<subseteq> {0}) \<and> \<not> ({0} \<noteq> {0})"
   by simp
 
- \<not> ({0} \<noteq> {0})"
-  by simp
 
 section \<open>A strictly decreasing positive entropy sequence exists\<close>
 
