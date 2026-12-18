@@ -298,8 +298,11 @@ lemma embedding_right_solution_space:
   "embedding_model.direct_solution_space E_B S_B = {S_A, S_B}"
 proof -
   have SA: "S_A \<in> embedding_model.direct_solution_space E_B S_B"
-    unfolding embedding_model.direct_solution_space_def
-    by (auto intro: exI[of _ E_A])
+  proof -
+    show ?thesis
+      unfolding embedding_model.direct_solution_space_def
+      by (simp only: mem_Collect_eq; rule exI[where x=E_A]; simp)
+  qed
   have SB: "S_B \<in> embedding_model.direct_solution_space E_B S_B"
   proof -
     show ?thesis
