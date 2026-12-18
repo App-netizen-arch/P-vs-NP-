@@ -1,12 +1,221 @@
 theory Foundational_Results
-  imports Main
+  imports Solution_Space_Interpretations
 begin
 
-(*
-  Placeholder theory in the initial scaffold.
-  No source theorem has yet been formalized or proved here.
-  Replace this comment only after inspecting the corresponding source
-  statement and recording its definitions, assumptions, and exact locator.
-*)
+section \<open>Source-shaped predicates for Theorem 1.6\<close>
+
+context abstract_problem_model
+begin
+
+definition theorem_1_6_property :: bool where
+  "theorem_1_6_property \<longleftrightarrow>
+    (\<forall>Y X. solves X Y \<longrightarrow> required_for Y X Y)"
+
+(* This is the coverage premise asserted in the proof when it says that a
+   solved problem must occur in some induced problem space. *)
+definition solved_problem_coverage :: bool where
+  "solved_problem_coverage \<longleftrightarrow>
+    (\<forall>Y. (\<exists>X. solves X Y) \<longrightarrow>
+      (\<exists>V U. solves U V \<and> required_for V U Y))"
+
+definition global_nonmembership_assumption :: bool where
+  "global_nonmembership_assumption \<longleftrightarrow>
+    (\<forall>Y X. solves X Y \<longrightarrow> \<not> required_for Y X Y)"
+
+definition required_to_obtained_bridge ::
+  "('problem \<Rightarrow> 'solution \<Rightarrow> 'problem \<Rightarrow> bool) \<Rightarrow> bool"
+where
+  "required_to_obtained_bridge obtained \<longleftrightarrow>
+    (\<forall>V U Z. required_for V U Z \<longrightarrow> obtained V U Z)"
+
+end
+
+section \<open>Finite model: pointwise failure is not global failure\<close>
+
+datatype phase2_problem = P_A | P_B
+datatype phase2_solution = X_A | X_B
+
+fun phase2_solves :: "phase2_solution \<Rightarrow> phase2_problem \<Rightarrow> bool" where
+  "phase2_solves X_A P_A = True"
+| "phase2_solves X_B P_B = True"
+| "phase2_solves _ _ = False"
+
+fun phase2_furnishes :: "phase2_problem \<Rightarrow> phase2_problem \<Rightarrow> bool" where
+  "phase2_furnishes _ _ = False"
+
+(* A is required in the B-context; B is required in both contexts.
+   Therefore A fails self-membership, B satisfies it, and both solved
+   problems occur in at least one induced problem space. *)
+fun phase2_required_for ::
+  "phase2_problem \<Rightarrow> phase2_solution \<Rightarrow> phase2_problem \<Rightarrow> bool"
+where
+  "phase2_required_for P_A X_A P_B = True"
+| "phase2_required_for P_B X_B P_A = True"
+| "phase2_required_for P_B X_B P_B = True"
+| "phase2_required_for _ _ _ = False"
+
+interpretation phase2_model: abstract_problem_model
+  phase2_solves phase2_furnishes phase2_required_for
+  by unfold_locales
+
+lemma phase2_counterexample_to_theorem_1_6:
+  "phase2_solves X_A P_A \<and> \<not> phase2_required_for P_A X_A P_A"
+  by simp
+
+lemma phase2_other_pair_satisfies_self_membership:
+  "phase2_solves X_B P_B \<and> phase2_required_for P_B X_B P_B"
+  by simp
+
+lemma phase2_theorem_1_6_property_is_false:
+  "\<not> phase2_model.theorem_1_6_property"
+  by (auto simp: phase2_model.theorem_1_6_property_def)
+
+lemma phase2_global_nonmembership_assumption_is_false:
+  "\<not> phase2_model.global_nonmembership_assumption"
+  using phase2_other_pair_satisfies_self_membership
+  by (auto simp: phase2_model.global_nonmembership_assumption_def)
+
+lemma phase2_coverage_holds:
+  "phase2_model.solved_problem_coverage"
+  by (auto simp: phase2_model.solved_problem_coverage_def)
+
+(* The model has a counterexample to the universal theorem but does not
+   satisfy the stronger assumption that every solved pair fails. Thus the
+   negation of a universally quantified theorem cannot be replaced with
+   universal failure at every later iteration. *)
+
+section \<open>Coverage is an independent premise\<close>
+
+fun no_required_problem ::
+  "phase2_problem \<Rightarrow> phase2_solution \<Rightarrow> phase2_problem \<Rightarrow> bool"
+where
+  "no_required_problem _ _ _ = False"
+
+interpretation uncovered_model: abstract_problem_model
+  phase2_solves phase2_furnishes no_required_problem
+  by unfold_locales
+
+lemma solved_problem_need_not_be_covered:
+  "phase2_solves X_A P_A \<and>
+   \<not> uncovered_model.solved_problem_coverage"
+  by (auto simp: uncovered_model.solved_problem_coverage_def)
+
+lemma coverage_is_not_implied_by_base_locale:
+  "\<not> uncovered_model.solved_problem_coverage"
+  using solved_problem_need_not_be_covered by blast
+
+section \<open>The required-to-obtained bridge is not automatic\<close>
+
+lemma required_to_obtained_is_not_a_base_axiom:
+  "\<not> phase2_model.required_to_obtained_bridge (\<lambda>_ _ _. False)"
+  unfolding phase2_model.required_to_obtained_bridge_def
+  by (auto)
+
+section \<open>A common element does not establish solution-space inclusion\<close>
+
+datatype embedding_problem = E_A | E_B | E_C
+datatype embedding_solution = S_A | S_B | S_C
+
+fun embedding_solves :: "embedding_solution \<Rightarrow> embedding_problem \<Rightarrow> bool" where
+  "embedding_solves S_A E_A = True"
+| "embedding_solves S_B E_B = True"
+| "embedding_solves S_C E_C = True"
+| "embedding_solves _ _ = False"
+
+fun embedding_furnishes ::
+  "embedding_problem \<Rightarrow> embedding_problem \<Rightarrow> bool"
+where
+  "embedding_furnishes _ _ = False"
+
+fun embedding_required_for ::
+  "embedding_problem \<Rightarrow> embedding_solution \<Rightarrow> embedding_problem \<Rightarrow> bool"
+where
+  "embedding_required_for E_A S_A E_A = True"
+| "embedding_required_for E_A S_A E_C = True"
+| "embedding_required_for E_B S_B E_A = True"
+| "embedding_required_for _ _ _ = False"
+
+interpretation embedding_model: abstract_problem_model
+  embedding_solves embedding_furnishes embedding_required_for
+  by unfold_locales
+
+lemma embedding_left_space:
+  "embedding_model.solution_space E_A S_A = {S_A, S_C}"
+  by (auto simp: embedding_model.solution_space_def
+      embedding_model.problem_space_def)
+
+lemma embedding_right_space:
+  "embedding_model.solution_space E_B S_B = {S_A}"
+  by (auto simp: embedding_model.solution_space_def
+      embedding_model.problem_space_def)
+
+lemma both_spaces_contain_common_solution:
+  "S_A \<in> embedding_model.solution_space E_A S_A \<and>
+   S_A \<in> embedding_model.solution_space E_B S_B"
+  by (simp add: embedding_left_space embedding_right_space)
+
+lemma shared_member_does_not_imply_solution_space_inclusion:
+  "\<not> (embedding_model.solution_space E_A S_A
+       \<subseteq> embedding_model.solution_space E_B S_B)"
+  using embedding_left_space embedding_right_space by auto
+
+lemma inclusion_does_not_imply_proper_inclusion:
+  "({0::nat} \<subseteq> {0}) \<and> \<not> ({0} \<noteq> {0})"
+  by simp
+
+section \<open>A strictly decreasing positive entropy sequence exists\<close>
+
+(* These finite solution spaces form a strictly ascending chain. Their
+   reciprocals of cardinalities form a strictly decreasing positive sequence. *)
+definition growing_solution_space :: "nat \<Rightarrow> nat set" where
+  "growing_solution_space n = {k. k \<le> n}"
+
+lemma growing_solution_space_card:
+  "card (growing_solution_space n) = Suc n"
+proof (induction n)
+  case 0
+  then show ?case by (simp add: growing_solution_space_def)
+next
+  case (Suc n)
+  have insert_eq:
+    "growing_solution_space (Suc n) =
+      insert (Suc n) (growing_solution_space n)"
+    by (auto simp: growing_solution_space_def)
+  have fresh: "Suc n \<notin> growing_solution_space n"
+    by (auto simp: growing_solution_space_def)
+  show ?case using insert_eq fresh Suc.IH by simp
+qed
+
+lemma growing_solution_spaces_are_nested:
+  "growing_solution_space n \<subseteq> growing_solution_space (Suc n)"
+  by (auto simp: growing_solution_space_def)
+
+lemma growing_solution_spaces_are_distinct:
+  "growing_solution_space n \<noteq> growing_solution_space (Suc n)"
+proof
+  assume equal:
+    "growing_solution_space n = growing_solution_space (Suc n)"
+  have "Suc n \<in> growing_solution_space (Suc n)"
+    by (simp add: growing_solution_space_def)
+  then have "Suc n \<in> growing_solution_space n"
+    using equal by simp
+  then show False by (simp add: growing_solution_space_def)
+qed
+
+definition growing_entropy :: "nat \<Rightarrow> real" where
+  "growing_entropy n =
+    1 / real (card (growing_solution_space n))"
+
+lemma growing_entropy_closed_form:
+  "growing_entropy n = 1 / real (Suc n)"
+  by (simp add: growing_entropy_def growing_solution_space_card)
+
+lemma growing_entropy_is_positive:
+  "0 < growing_entropy n"
+  by (simp add: growing_entropy_closed_form)
+
+lemma growing_entropy_strictly_decreases:
+  "growing_entropy (Suc n) < growing_entropy n"
+  by (simp add: growing_entropy_closed_form; nlinarith)
 
 end
