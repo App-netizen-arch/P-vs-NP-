@@ -1,4 +1,4 @@
-"""Exhaustive enumeration of tiny required-relation structures."""
+"""Exhaustive enumeration of tiny abstract problem-space assignments."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -7,17 +7,17 @@ import sys
 PYTHON_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PYTHON_ROOT))
 
-from phase2.audit_model import enumerate_two_problem_required_relations
+from phase2.audit_model import enumerate_two_problem_space_interpretations  # noqa: E402
 
 
 def run() -> list[dict[str, object]]:
-    models = enumerate_two_problem_required_relations()
+    models = enumerate_two_problem_space_interpretations()
     return [
         {
-            "required_for": sorted(model.required_for),
+            "problem_spaces": sorted(model.problem_spaces),
             "theorem_1_6": model.theorem_1_6_holds(),
             "coverage": model.solved_problem_coverage_holds(),
-            "bridge": model.required_to_obtained_bridge_holds(),
+            "required_to_obtained_bridge": model.required_to_obtained_bridge_holds(),
         }
         for model in models
     ]
