@@ -242,7 +242,15 @@ proof -
       from impossible show ?thesis by blast
     qed
   qed
-  have infinite_A: "infinite (image RA UNIV)" by simp
+  have inj_RA: "inj_on RA (UNIV :: nat set)"
+    by (auto simp: inj_on_def)
+  have infinite_A: "infinite (image RA (UNIV :: nat set))"
+  proof
+    assume finite_A: "finite (image RA (UNIV :: nat set))"
+    have finite_nat: "finite (UNIV :: nat set)"
+      by (rule finite_imageD[OF finite_A inj_RA])
+    then show False by simp
+  qed
   have finite_prefix: "finite (image f {..<k})" by simp
   have "finite (image RA UNIV)"
     using finite_subset[OF all_A_in_finite_prefix finite_prefix] .
