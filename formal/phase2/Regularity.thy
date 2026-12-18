@@ -328,7 +328,8 @@ proof -
     show "\<exists>i. ?g i = x"
     proof (cases "x = RTop")
       case True
-      then show ?thesis by (rule exI[of _ 0]; simp)
+      have "?g 0 = x" using True by simp
+      then show ?thesis by blast
     next
       case False
       have proper: "regular_example_order.proper_subproblem x RTop"
