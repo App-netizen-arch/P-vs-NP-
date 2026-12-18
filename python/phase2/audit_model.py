@@ -123,6 +123,18 @@ class FiniteAuditModel:
                             return False
         return True
 
+    def solution_space_composition_holds(self) -> bool:
+        """If x is in an outer S-space and solves y, then S_y(x) is included."""
+        for outer_target, outer_solution, middle_solution in self.solution_spaces:
+            outer_space = self.solution_space(outer_target, outer_solution)
+            for solved_solution, middle_problem in self.solves:
+                if solved_solution != middle_solution:
+                    continue
+                nested_space = self.solution_space(middle_problem, middle_solution)
+                if not nested_space.issubset(outer_space):
+                    return False
+        return True
+
     def every_problem_space_member_is_solvable(self) -> bool:
         for target, supplied, member_problem in self.problem_spaces:
             if (target, supplied) not in self.valid_pairs():
