@@ -266,13 +266,51 @@ lemma embedding_right_problem_space:
 
 lemma embedding_left_solution_space:
   "embedding_model.direct_solution_space E_A S_A = {S_A, S_C}"
-  by (auto simp: embedding_model.direct_solution_space_def
-      split: embedding_problem.splits)
+proof -
+  have SA: "S_A \<in> embedding_model.direct_solution_space E_A S_A"
+    unfolding embedding_model.direct_solution_space_def
+    by (auto intro: exI[of _ E_A])
+  have SC: "S_C \<in> embedding_model.direct_solution_space E_A S_A"
+    unfolding embedding_model.direct_solution_space_def
+    by (auto intro: exI[of _ E_C])
+  have sub: "embedding_model.direct_solution_space E_A S_A \<subseteq> {S_A, S_C}"
+  proof
+    fix t
+    assume t_mem: "t \<in> embedding_model.direct_solution_space E_A S_A"
+    then obtain v where req: "embedding_required_for E_A S_A v"
+      and sol: "embedding_solves t v"
+      unfolding embedding_model.direct_solution_space_def by blast
+    show "t \<in> {S_A, S_C}"
+      using req sol by (cases t; cases v; simp add: embedding_required_for.simps embedding_solves.simps)
+  qed
+  have sup: "{S_A, S_C} \<subseteq> embedding_model.direct_solution_space E_A S_A"
+    using SA SC by auto
+  show ?thesis using sub sup by blast
+qed
 
 lemma embedding_right_solution_space:
   "embedding_model.direct_solution_space E_B S_B = {S_A, S_B}"
-  by (auto simp: embedding_model.direct_solution_space_def
-      split: embedding_problem.splits)
+proof -
+  have SA: "S_A \<in> embedding_model.direct_solution_space E_B S_B"
+    unfolding embedding_model.direct_solution_space_def
+    by (auto intro: exI[of _ E_A])
+  have SB: "S_B \<in> embedding_model.direct_solution_space E_B S_B"
+    unfolding embedding_model.direct_solution_space_def
+    by (auto intro: exI[of _ E_B])
+  have sub: "embedding_model.direct_solution_space E_B S_B \<subseteq> {S_A, S_B}"
+  proof
+    fix t
+    assume t_mem: "t \<in> embedding_model.direct_solution_space E_B S_B"
+    then obtain v where req: "embedding_required_for E_B S_B v"
+      and sol: "embedding_solves t v"
+      unfolding embedding_model.direct_solution_space_def by blast
+    show "t \<in> {S_A, S_B}"
+      using req sol by (cases t; cases v; simp add: embedding_required_for.simps embedding_solves.simps)
+  qed
+  have sup: "{S_A, S_B} \<subseteq> embedding_model.direct_solution_space E_B S_B"
+    using SA SB by auto
+  show ?thesis using sub sup by blast
+qed
 
 lemma proposition_1_2_source_hypotheses_hold:
   "S_A \<in> embedding_model.direct_solution_space E_B S_B \<and>
@@ -348,10 +386,31 @@ lemma growing_entropy_closed_form:
 
 lemma growing_entropy_positive:
   "0 < growing_entropy n"
-  by (simp add: growing_entropy_closed_form; positivity)
+  unfolding growing_entropy_closed_form
+  by (rule divide_pos_pos; simp)
 
 lemma growing_entropy_strictly_decreasing:
   "growing_entropy (Suc n) < growing_entropy n"
-  by (simp add: growing_entropy_closed_form; nlinarith)
+proof -
+  let ?a = "real (Suc n)"
+  let ?b = "real (Suc (Suc n))"
+  have a_pos: "0 < ?a" by simp
+  have b_pos: "0 < ?b" by simp
+  have ab_less: "?a < ?b" by simp
+  have diff_pos: "0 < ?b - ?a" using ab_less by simp
+  have product_pos: "0 < ?a * ?b"
+    by (rule mult_pos; simp add: a_pos b_pos)
+  have inverse_difference:
+    "1 / ?a - 1 / ?b = (?b - ?a) / (?a * ?b)"
+    using a_pos b_pos by (field_simp; ring)
+  have difference_positive: "0 < 1 / ?a - 1 / ?b"
+    using inverse_difference
+      divide_pos_pos[OF diff_pos product_pos] by simp
+  have reciprocal_order: "1 / ?b < 1 / ?a"
+    using difference_positive by (simp add: less_iff_diff_less_0)
+  show ?thesis
+    using reciprocal_order
+    by (simp add: growing_entropy_closed_form)
+qed
 
 end
