@@ -158,7 +158,7 @@ Phase 1 is complete as a formal semantic reconstruction and boundary audit:
 - P1-01–P1-08 are implemented and checked.
 - P1-05 is closed by formalizing the candidate direct reading, its exact witness condition, a finite counterinterpretation, and the conditional alternative using an independent obtained relation.
 - P1-09 is closed as an explicit source-boundary result: Definitions 1.1 and 1.3 do not state a general identity, while Theorem 1.6's proof uses a pointwise required-to-obtained inference. The formalization records that one-way condition explicitly.
-- P1-13 passed in both workflows on review commit `9dfdfdffaee63ff60e80fc2928a0736cb967a044`.
+- P1-13 passed in final push run [#181](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50270024861) and final PR run [#182](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50270034164), both on review commit `cc8dd983884e28fa19f9008e5a5852c538907395`.
 - P1-10 (encoding/verifier bridge) is Phase 4; P1-11 (order laws) is Phase 2; P1-12 (cardinality and complexity codomains) is Phase 3.
 
 No conclusion about P versus NP follows from Phase 1. The intended semantics of “obtained” and the proof of Theorem 1.6 remain mathematical questions for subsequent audit, not hidden assumptions.
