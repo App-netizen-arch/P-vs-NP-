@@ -38,6 +38,13 @@ def run() -> dict[str, object]:
         "embedding_theorem_1_6_holds": embedding.theorem_1_6_holds(),
         "embedding_coverage_holds": embedding.solved_problem_coverage_holds(),
         "embedding_coherence_holds": embedding.required_problem_subproblem_coherence_holds(),
+        "embedding_subproblem_order_laws": {
+            "reflexive": embedding.subproblem_relation_is_reflexive(),
+            "transitive": embedding.subproblem_relation_is_transitive(),
+            "antisymmetric": embedding.subproblem_relation_is_antisymmetric(),
+            "total": embedding.subproblem_relation_is_total(),
+        },
+        "required_relation_composition_holds": embedding.required_relation_composition_holds(),
         "proposition_1_2_hypotheses_hold": embedding.proposition_1_2_hypotheses_hold(
             "A", "xA", "B", "xB"
         ),
