@@ -123,7 +123,7 @@ class Proposition12And13Tests(unittest.TestCase):
         self.assertIn(("u", "V"), model.solves)
         self.assertIn("Y", model.problem_space("V", "u"))
         self.assertFalse(any(problem == "Y" for _, problem in model.solves))
-        self.assertFalse(model.every_required_problem_is_solvable())
+        self.assertFalse(model.every_problem_space_member_is_solvable())
 
 
 class OrderAndEquivalenceTests(unittest.TestCase):
