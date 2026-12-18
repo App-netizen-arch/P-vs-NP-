@@ -51,17 +51,17 @@ lemma regular_example_transitive:
   assumes "regular_example_subproblem x y"
     and "regular_example_subproblem y z"
   shows "regular_example_subproblem x z"
-  using assms by (cases x; cases y; cases z; auto; omega)
+  using assms by (cases x; cases y; cases z; auto intro: le_trans)
 
 lemma regular_example_antisymmetric:
   assumes "regular_example_subproblem x y"
     and "regular_example_subproblem y x"
   shows "x = y"
-  using assms by (cases x; cases y; auto; omega)
+  using assms by (cases x; cases y; auto intro: le_antisym)
 
 lemma regular_example_total:
   "regular_example_subproblem x y \<or> regular_example_subproblem y x"
-  by (cases x; cases y; auto; omega)
+  by (cases x; cases y; auto intro: le_total)
 
 lemma regular_example_top_has_maximal_proper_subproblem:
   "regular_example_order.maximal_proper_subproblem (RA 0) RTop"
@@ -73,13 +73,13 @@ lemma regular_example_RA_has_maximal_proper_subproblem:
   "regular_example_order.maximal_proper_subproblem (RA (Suc n)) (RA n)"
   unfolding regular_example_order.maximal_proper_subproblem_def
     regular_example_order.proper_subproblem_def
-  by (auto simp: regular_example_subproblem.simps; omega)
+  by (auto simp: regular_example_subproblem.simps intro: le_trans)
 
 lemma regular_example_RB_has_maximal_proper_subproblem:
   "regular_example_order.maximal_proper_subproblem (RB (Suc n)) (RB n)"
   unfolding regular_example_order.maximal_proper_subproblem_def
     regular_example_order.proper_subproblem_def
-  by (auto simp: regular_example_subproblem.simps; omega)
+  by (auto simp: regular_example_subproblem.simps intro: le_trans)
 
 lemma regular_example_every_subproblem_has_maximal_proper:
   "regular_example_order.every_subproblem_has_maximal_proper_subproblem RTop"
