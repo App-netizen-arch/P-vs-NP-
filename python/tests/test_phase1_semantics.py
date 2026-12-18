@@ -189,6 +189,28 @@ class Phase1SemanticsTests(unittest.TestCase):
             )
         )
 
+    def test_required_problems_may_be_a_proper_subset_of_obtained_problems(self):
+        unrelated_answer = Solution("unrelated-answer")
+        solves = self.model.solves | frozenset({
+            (unrelated_answer, self.unrelated),
+        })
+        obtained = frozenset({
+            (self.whole, self.whole_answer, self.component),
+            (self.whole, self.whole_answer, self.unrelated),
+        })
+        direct_space = self.model.solution_space(
+            self.whole, self.whole_answer
+        )
+        obtained_space = solution_space_from_obtained(
+            self.whole, self.whole_answer, obtained, solves
+        )
+        self.assertEqual(direct_space, frozenset({self.component_answer}))
+        self.assertEqual(
+            obtained_space,
+            frozenset({self.component_answer, unrelated_answer}),
+        )
+        self.assertTrue(direct_space.issubset(obtained_space))
+
     def test_transfer_candidate_supplies_a_solution_to_child(self):
         transfers = frozenset({
             (
