@@ -115,18 +115,43 @@ interpretation phase2_model:
 
 lemma phase2_theorem_1_6_is_false:
   "\<not> phase2_model.theorem_1_6_property"
-  unfolding phase2_model.theorem_1_6_property_def
-  by (simp add: phase2_solves.simps phase2_required_for.simps)
+proof -
+  assume h: "phase2_model.theorem_1_6_property"
+  have hA: "phase2_solves X_A P_A \<longrightarrow> phase2_required_for P_A X_A P_A"
+    using h unfolding phase2_model.theorem_1_6_property_def by blast
+  have solve_A: "phase2_solves X_A P_A" by simp
+  have not_required_A: "\<not> phase2_required_for P_A X_A P_A" by simp
+  show False using hA solve_A not_required_A by blast
+qed
 
 lemma phase2_global_nonmembership_is_false:
   "\<not> phase2_model.global_nonmembership_assumption"
-  unfolding phase2_model.global_nonmembership_assumption_def
-  by (simp add: phase2_solves.simps phase2_required_for.simps)
+proof -
+  assume h: "phase2_model.global_nonmembership_assumption"
+  have hB: "phase2_solves X_B P_B \<longrightarrow> \<not> phase2_required_for P_B X_B P_B"
+    using h unfolding phase2_model.global_nonmembership_assumption_def by blast
+  have solve_B: "phase2_solves X_B P_B" by simp
+  have required_B: "phase2_required_for P_B X_B P_B" by simp
+  show False using hB solve_B required_B by blast
+qed
 
 lemma phase2_coverage_holds:
   "phase2_model.solved_problem_coverage"
   unfolding phase2_model.solved_problem_coverage_def
-  by (auto simp: phase2_solves.simps phase2_required_for.simps)
+proof (intro allI impI)
+  fix y
+  assume solved: "\<exists>x. phase2_solves x y"
+  show "\<exists>v u. phase2_solves u v \<and> phase2_required_for v u y"
+  proof (cases y)
+    case P_A
+    then show ?thesis
+      by (intro exI[of _ P_B] exI[of _ X_B]; simp)
+  next
+    case P_B
+    then show ?thesis
+      by (intro exI[of _ P_B] exI[of _ X_B]; simp)
+  qed
+qed
 
 lemma negated_universal_theorem_is_not_global_nonmembership:
   "\<not> phase2_model.theorem_1_6_property \<and>
@@ -143,14 +168,31 @@ interpretation uncovered_model:
 
 lemma solved_problem_coverage_is_not_automatic:
   "\<not> uncovered_model.solved_problem_coverage"
-  unfolding uncovered_model.solved_problem_coverage_def
-    no_required_problem_def
-  by (auto simp: phase2_solves.simps)
+proof -
+  assume h: "uncovered_model.solved_problem_coverage"
+  have hA:
+    "(\<exists>x. phase2_solves x P_A) \<longrightarrow>
+     (\<exists>v u. phase2_solves u v \<and> no_required_problem v u P_A)"
+    using h unfolding uncovered_model.solved_problem_coverage_def by blast
+  have solved_A: "\<exists>x. phase2_solves x P_A"
+    by (intro exI[of _ X_A]; simp)
+  have no_cover:
+    "\<not> (\<exists>v u. phase2_solves u v \<and> no_required_problem v u P_A)"
+    by (simp add: no_required_problem_def)
+  show False using hA solved_A no_cover by blast
+qed
 
 lemma required_to_obtained_bridge_is_not_automatic:
   "\<not> phase2_model.required_to_obtained_bridge"
-  unfolding phase2_model.required_to_obtained_bridge_def
-  by (simp add: phase2_required_for.simps phase2_obtained.simps)
+proof -
+  assume h: "phase2_model.required_to_obtained_bridge"
+  have hB:
+    "phase2_required_for P_B X_B P_A \<longrightarrow> phase2_obtained P_B X_B P_A"
+    using h unfolding phase2_model.required_to_obtained_bridge_def by blast
+  have required_B: "phase2_required_for P_B X_B P_A" by simp
+  have not_obtained_B: "\<not> phase2_obtained P_B X_B P_A" by simp
+  show False using hB required_B not_obtained_B by blast
+qed
 
 section \<open>Proposition 1.2: shared membership is not set inclusion\<close>
 
@@ -224,11 +266,13 @@ lemma embedding_right_problem_space:
 
 lemma embedding_left_solution_space:
   "embedding_model.direct_solution_space E_A S_A = {S_A, S_C}"
-  by (rule set_eqI; case_tac x; simp_all add: embedding_model.direct_solution_space_def)
+  by (auto simp: embedding_model.direct_solution_space_def
+      split: embedding_problem.splits)
 
 lemma embedding_right_solution_space:
   "embedding_model.direct_solution_space E_B S_B = {S_A, S_B}"
-  by (rule set_eqI; case_tac x; simp_all add: embedding_model.direct_solution_space_def)
+  by (auto simp: embedding_model.direct_solution_space_def
+      split: embedding_problem.splits)
 
 lemma proposition_1_2_source_hypotheses_hold:
   "S_A \<in> embedding_model.direct_solution_space E_B S_B \<and>
@@ -283,7 +327,7 @@ lemma proposition_1_3_hypotheses_hold_but_conclusion_fails:
   "p13_solves P13_U P13_V \<and>
    p13_required P13_V P13_U P13_Y \<and>
    \<not> (\<exists>x. p13_solves x P13_Y)"
-  by (simp add: p13_solves.simps p13_required.simps)
+  by (auto simp: p13_solves.simps p13_required.simps)
 
 section \<open>A positive strictly decreasing entropy sequence exists\<close>
 
