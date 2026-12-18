@@ -1,3 +1,5 @@
+> **HISTORICAL SNAPSHOT — SUPERSEDED (18 December 2026).** This report records the initial, pre-verification state of Phase 1 and is retained for audit history only. Its “not yet certified complete” verdict and pending-CI language are not current. The final Phase 1 status, corrected semantic analysis, and current verification evidence are in [the completion report](phase-1-completion-report.md), [the semantic model](../docs/phase-1/semantic-model.md), and [the Phase 1 ledger](../proof-obligations/phase1.md). The final verified review commit is `cc8dd983884e28fa19f9008e5a5852c538907395`; push run [#181](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50270024861) and PR run [#182](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50270034164) passed.
+
 # Phase 1 Initial Report — Formal Semantic Model
 
 **Review date:** 2026-12-17
