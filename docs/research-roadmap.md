@@ -30,7 +30,7 @@ Phase 1 deliberately leaves \(P_Y(X)\) and \(S_Y(X)\) as abstract set-valued ope
 
 ## Phase 2 — Foundational structural claims
 
-**Status:** under implementation on phase-2/independent-foundational-audit, tracked by draft PR #6.
+**Status:** implementation and verification complete on `phase-2/independent-foundational-audit`, tracked by PR #6; branch CI passed and the PR remains unmerged for review.
 
 Current scope:
 - Theorem 1.6 and its existential logical negation;
@@ -42,7 +42,7 @@ Current scope:
 - mutual-providing equivalence and quotient/overlap results under explicit equivalence axioms;
 - Python finite models, exact rational entropy checks, and exhaustive enumeration of 16 tiny abstract problem-space assignments.
 
-The latest source-fidelity refactor removed the temporary relation-derived interpretation of induced spaces and restored the Phase 1 abstract operators. Python checks have passed on that refactor; the exact current head still requires a clean Isabelle2026 build and final independent review.
+The source-fidelity refactor preserves the Phase 1 abstract operators. The verified branch passed Python compilation, source-manifest validation, all 62 repository tests, and the Isabelle2026 full-session build. The formal theories and countermodels were independently reviewed against the stated definitions. PR #6 remains open and unmerged.
 
 Detailed source analyses:
 - docs/phase-2/theorem-1-6-audit.md
@@ -76,4 +76,4 @@ A phase requires inspected source material, Isabelle build evidence where formal
 
 ## Current status
 
-Phase 0 is complete and merged. Phase 1 is complete as a source-boundary audit. Phase 2 is under implementation and independent verification. Phases 3–7 have not started. No result for P versus NP is claimed.
+Phase 0 is complete and merged. Phase 1 is complete as a source-boundary audit. Phase 2 implementation and verification are complete on its branch; PR #6 awaits review and merge. Phases 3–7 have not started. No result for P versus NP is claimed.
