@@ -33,8 +33,8 @@ definition solved_problem_coverage :: bool where
     (\<forall>y. (\<exists>x. solves x y) \<longrightarrow>
       (\<exists>v u. solves u v \<and> y \<in> problem_space v u))"
 
-definition required_to_obtained_bridge :: bool where
-  "required_to_obtained_bridge \<longleftrightarrow>
+definition problem_to_solution_space_bridge :: bool where
+  "problem_to_solution_space_bridge \<longleftrightarrow>
     (\<forall>v u y x.
       y \<in> problem_space v u \<and> solves x y
       \<longrightarrow> x \<in> solution_space v u)"
@@ -51,8 +51,8 @@ definition solution_space_composition :: bool where
       x \<in> solution_space v u \<and> z \<in> solution_space y x
       \<longrightarrow> z \<in> solution_space v u)"
 
-definition every_required_problem_is_solvable :: bool where
-  "every_required_problem_is_solvable \<longleftrightarrow>
+definition every_problem_space_member_is_solvable :: bool where
+  "every_problem_space_member_is_solvable \<longleftrightarrow>
     (\<forall>v u y. solves u v \<and> y \<in> problem_space v u
       \<longrightarrow> (\<exists>x. solves x y))"
 
@@ -75,7 +75,7 @@ proof
 qed
 
 lemma solution_space_inclusion_under_bridge_and_composition:
-  assumes bridge: "required_to_obtained_bridge"
+  assumes bridge: "problem_to_solution_space_bridge"
     and composition: "solution_space_composition"
     and outer_member: "y \<in> problem_space v u"
     and supplied_solves_middle: "solves x y"
@@ -85,19 +85,19 @@ proof
   assume z_member: "z \<in> solution_space y x"
   have x_member: "x \<in> solution_space v u"
     using bridge outer_member supplied_solves_middle
-    unfolding required_to_obtained_bridge_def by blast
+    unfolding problem_to_solution_space_bridge_def by blast
   show "z \<in> solution_space v u"
     using composition x_member z_member
     unfolding solution_space_composition_def by blast
 qed
 
 lemma proposition_1_3_under_explicit_solvability_condition:
-  assumes solvable: "every_required_problem_is_solvable"
+  assumes solvable: "every_problem_space_member_is_solvable"
     and outer_pair: "solves u v"
     and required: "y \<in> problem_space v u"
   shows "\<exists>x. solves x y"
   using solvable outer_pair required
-  unfolding every_required_problem_is_solvable_def by blast
+  unfolding every_problem_space_member_is_solvable_def by blast
 
 end
 
@@ -219,14 +219,14 @@ proof -
   show False using hA solved_A no_cover by blast
 qed
 
-lemma required_to_obtained_bridge_is_not_automatic:
-  "\<not> phase2_model.required_to_obtained_bridge"
+lemma problem_to_solution_space_bridge_is_not_automatic:
+  "\<not> phase2_model.problem_to_solution_space_bridge"
 proof -
-  assume h: "phase2_model.required_to_obtained_bridge"
+  assume h: "phase2_model.problem_to_solution_space_bridge"
   have hB:
     "P_A \<in> phase2_problem_space P_B X_B \<and> phase2_solves X_A P_A
       \<longrightarrow> X_A \<in> phase2_solution_space P_B X_B"
-    using h unfolding phase2_model.required_to_obtained_bridge_def by blast
+    using h unfolding phase2_model.problem_to_solution_space_bridge_def by blast
   have member_A: "P_A \<in> phase2_problem_space P_B X_B" by simp
   have solve_A: "phase2_solves X_A P_A" by simp
   have solution_member: "X_A \<in> phase2_solution_space P_B X_B"
@@ -400,14 +400,14 @@ lemma proposition_1_3_hypotheses_hold_but_conclusion_fails:
   by (auto simp: p13_solves.simps p13_problem_space.simps)
 
 lemma proposition_1_3_not_automatic:
-  "\<not> p13_model.every_required_problem_is_solvable"
+  "\<not> p13_model.every_problem_space_member_is_solvable"
 proof -
-  assume h: "p13_model.every_required_problem_is_solvable"
+  assume h: "p13_model.every_problem_space_member_is_solvable"
   have hV:
     "p13_solves P13_U P13_V \<and>
      P13_Y \<in> p13_problem_space P13_V P13_U
      \<longrightarrow> (\<exists>x. p13_solves x P13_Y)"
-    using h unfolding p13_model.every_required_problem_is_solvable_def by blast
+    using h unfolding p13_model.every_problem_space_member_is_solvable_def by blast
   have pair_solves: "p13_solves P13_U P13_V" by simp
   have required: "P13_Y \<in> p13_problem_space P13_V P13_U" by simp
   have no_solution: "\<not> (\<exists>x. p13_solves x P13_Y)" by simp
