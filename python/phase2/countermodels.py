@@ -35,6 +35,17 @@ def run() -> dict[str, object]:
         "embedding_right_solution_space": sorted(right),
         "shared_membership": bool(left.intersection(right)),
         "claimed_embedding_holds": left.issubset(right),
+        "embedding_theorem_1_6_holds": embedding.theorem_1_6_holds(),
+        "embedding_coverage_holds": embedding.solved_problem_coverage_holds(),
+        "embedding_coherence_holds": embedding.required_problem_subproblem_coherence_holds(),
+        "proposition_1_2_hypotheses_hold": embedding.proposition_1_2_hypotheses_hold(
+            "A", "xA", "B", "xB"
+        ),
+        "proposition_1_2_problem_space_inclusion_holds": (
+            embedding.problem_space("A", "xA").issubset(
+                embedding.problem_space("B", "xB")
+            )
+        ),
         "entropy_first_values": [str(entropy(n)) for n in range(6)],
         "entropy_strictly_decreases": entropy_sequence_is_strictly_decreasing(20),
     }
