@@ -16,7 +16,7 @@ definition equivalence_class :: "'a \<Rightarrow> 'a set" where
   "equivalence_class x = {y. equivalent y x}"
 
 definition quotient_set :: "'a set set" where
-  "quotient_set = equivalence_class \` UNIV"
+  "quotient_set = image equivalence_class UNIV"
 
 lemma representative_in_its_class:
   "x \<in> equivalence_class x"
