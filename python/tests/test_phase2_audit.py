@@ -1,4 +1,4 @@
-"""Independent regression tests for Phase 2 mathematical countermodels."""
+"""Independent regression tests for Phase 2 abstract-space countermodels."""
 from fractions import Fraction
 from pathlib import Path
 import sys
@@ -8,11 +8,10 @@ PYTHON_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PYTHON_ROOT))
 
 from phase2.audit_model import (  # noqa: E402
-    FiniteAuditModel,
     FiniteRelation,
     entropy_for_index,
     entropy_index_below,
-    enumerate_two_problem_required_relations,
+    enumerate_two_problem_space_interpretations,
     equivalence_class,
     mutual_providing,
     proposition_1_2_countermodel,
@@ -27,7 +26,10 @@ from phase2.audit_model import (  # noqa: E402
 class Theorem16AuditTests(unittest.TestCase):
     def test_negation_of_universal_theorem_is_not_global_failure(self):
         model = theorem_1_6_mixed_countermodel()
-        self.assertEqual(model.theorem_1_6_failure_witnesses(), frozenset({("A", "xA")}))
+        self.assertEqual(
+            model.theorem_1_6_failure_witnesses(),
+            frozenset({("A", "xA")}),
+        )
         self.assertFalse(model.theorem_1_6_holds())
         self.assertFalse(model.global_nonmembership_assumption_holds())
 
@@ -36,18 +38,19 @@ class Theorem16AuditTests(unittest.TestCase):
 
     def test_solved_problem_coverage_is_an_independent_condition(self):
         model = uncovered_problem_countermodel()
-        self.assertIn(("A", "xA"), model.valid_pairs())
+        self.assertIn(("xA", "A"), model.solves)
         self.assertFalse(model.solved_problem_coverage_holds())
 
     def test_required_to_obtained_bridge_is_not_automatic(self):
         model = theorem_1_6_mixed_countermodel()
-        self.assertTrue(model.required_for)
-        self.assertFalse(model.obtained)
+        self.assertIn("A", model.problem_space("B", "xB"))
+        self.assertIn(("xA", "A"), model.solves)
+        self.assertNotIn("xA", model.solution_space("B", "xB"))
         self.assertFalse(model.required_to_obtained_bridge_holds())
 
-    def test_required_relation_composition_is_not_automatic(self):
-        model = theorem_1_6_mixed_countermodel()
-        self.assertFalse(model.required_relation_composition_holds())
+    def test_problem_space_composition_is_not_automatic(self):
+        model = proposition_1_2_countermodel()
+        self.assertFalse(model.problem_space_composition_holds())
 
     def test_spaces_reject_pairs_that_are_not_solutions(self):
         model = theorem_1_6_mixed_countermodel()
@@ -69,6 +72,15 @@ class Proposition12And13Tests(unittest.TestCase):
             middle_target="A", middle_solution="xA",
         ))
 
+    def test_common_solution_member_does_not_imply_solution_space_inclusion(self):
+        model = proposition_1_2_countermodel()
+        self.assertIn("xA", model.solution_space("A", "xA"))
+        self.assertIn("xA", model.solution_space("B", "xB"))
+        self.assertFalse(model.proposition_1_2_solution_space_inclusion_holds(
+            outer_target="B", outer_solution="xB",
+            middle_target="A", middle_solution="xA",
+        ))
+
     def test_proposition_1_2_countermodel_has_coherent_total_subproblem_order(self):
         model = proposition_1_2_countermodel()
         order = FiniteRelation(
@@ -82,9 +94,11 @@ class Proposition12And13Tests(unittest.TestCase):
         self.assertTrue(order.is_transitive())
         self.assertTrue(order.is_antisymmetric())
         self.assertTrue(order.is_total())
-        self.assertTrue(all(order.holds(required, target)
-                            for target, _solution, required in model.required_for))
-        self.assertFalse(model.required_relation_composition_holds())
+        self.assertTrue(all(
+            order.holds(member, target)
+            for target, _solution, member in model.problem_spaces
+        ))
+        self.assertFalse(model.problem_space_composition_holds())
 
     def test_non_strict_inclusion_does_not_establish_proper_inclusion(self):
         left = frozenset({"shared"})
@@ -93,13 +107,11 @@ class Proposition12And13Tests(unittest.TestCase):
         self.assertFalse(left < right)
 
     def test_proposition_1_3_required_problem_can_be_unsolvable(self):
-        problems, solutions, solves, required = proposition_1_3_countermodel()
-        target, supplied, required_problem = required
-        self.assertIn((supplied, target), solves)
-        self.assertIn(target, problems)
-        self.assertIn(required_problem, problems)
-        self.assertIn(supplied, solutions)
-        self.assertFalse(any(problem == required_problem for _, problem in solves))
+        model = proposition_1_3_countermodel()
+        self.assertIn(("u", "V"), model.solves)
+        self.assertIn("Y", model.problem_space("V", "u"))
+        self.assertFalse(any(problem == "Y" for _, problem in model.solves))
+        self.assertFalse(model.every_required_problem_is_solvable())
 
 
 class OrderAndEquivalenceTests(unittest.TestCase):
@@ -190,8 +202,8 @@ class EntropyAndEnumerationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             entropy_index_below(Fraction(-1, 10))
 
-    def test_two_problem_relation_enumeration_is_exhaustive(self):
-        models = enumerate_two_problem_required_relations()
+    def test_two_problem_space_enumeration_is_exhaustive(self):
+        models = enumerate_two_problem_space_interpretations()
         self.assertEqual(len(models), 16)
         self.assertTrue(any(m.solved_problem_coverage_holds() and not m.theorem_1_6_holds()
                             for m in models))
