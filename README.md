@@ -4,9 +4,9 @@ This repository is a research workspace for a source-faithful reconstruction and
 
 ## Current state
 
-- **Phase 0:** complete on `phase-0/source-recovery`. The source register, corrected printed-page crosswalk, commit/tree provenance, documentary-obligation ledger, Python validator (18 tests), and Isabelle/HOL provenance theory passed GitHub Actions run #54.
-- **Mathematical status:** the manuscript's claim (P=NP) is an author claim, not an established result of this repository. No P-vs-NP theorem is claimed proved here.
-- Later phase directories remain scaffolding until their obligations are actually discharged.
+- **Phase 0:** complete and merged into main. Its source records, corrected printed-page crosswalk, documentary-obligation ledger, 18 Python tests, and Isabelle/HOL provenance theory passed GitHub Actions run #56.
+- **Phase 1:** complete and CI-verified on `phase-1/formal-semantics`. GitHub Actions push run [#123](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50079624274) and PR run [#124](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50079639515) passed Python compilation, manifest validation, all 38 repository tests, and Isabelle2026 on code commit `cca96770954f81c784509c42c8d1cdcb1c2487a9`. New Isabelle theories expose the undefined `required_for` and `obtained` predicates and give a conditional bridge to decision languages; finite Python checks test proposed encodings. The source does not supply unique induced-space membership rules or an encoding/verifier map.
+- **Mathematical status:** the manuscript's claim (P=NP) is an author claim, not an established result of this repository. No P-vs-NP theorem is claimed proved.
 
 ## Rules
 
@@ -37,15 +37,14 @@ This repository is a research workspace for a source-faithful reconstruction and
 - reports/: phase and final reports.
 - sources/: reviewed source manifest.
 
-A phase is complete only after its source analysis, formal build, Python checks, obligation ledger, report, and CI evidence are all reviewed. Phase 0's ledger is documentary/provenance-focused; it does not certify a mathematical result.
+A phase is complete only after its source analysis, formal build, Python checks, obligation ledger, report, and CI evidence are all reviewed.
 
-## Phase 0 quick checks
+## Verification commands
 
-Run:
-- python python/validate_source_manifest.py sources/source-manifest.json
-- python -m unittest discover -s python/tests -v
-- isabelle build -D formal P_vs_NP_Scaffold
+python python/validate_source_manifest.py sources/source-manifest.json
+python -m unittest discover -s python/tests -v
+isabelle build -D formal P_vs_NP_Scaffold
 
 The primary-source identity is **viXra:2412.0121**, not viXra:2412.0103 (a different paper titled *Problem Theory*). See the Phase 0 source register, version comparison, and proof-obligations/phase0.md.
 
-The Phase 0 validator checks local record structure and consistency. It does not fetch external records or verify arbitrary Git objects.
+Phase 1 deliberately separates the manuscript's abstract problem/solution vocabulary from conventional decision languages and certificates. Phase 1 is complete as a source-faithful boundary audit, not as a proof of the manuscript's claims and not as a P=NP result.

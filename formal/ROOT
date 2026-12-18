@@ -14,6 +14,10 @@ session P_vs_NP_Scaffold = HOL +
     Solution_Model
     Subproblem_Relation
     Induced_Spaces
+    Source_Semantics_Boundary
+    Decision_Language_Model
+    Decision_Language_Bridge
+    Phase1_Countermodels
     Reducibility
     Regularity
     Separability

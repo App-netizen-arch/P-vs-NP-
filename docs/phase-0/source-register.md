@@ -41,7 +41,7 @@ The target's reference list is reproduced below in its own numbering. These work
 | Target ref. | Work | Public identifier / locator | Source date and notes |
 |---|---|---|---|
 | [1] | Theophilus Agama, *On the topology of problems and their solutions* | [DOI 10.14293/111.000/000058.v1](https://doi.org/10.14293/111.000/000058.v1); [viXra:2303.0051](https://vixra.org/abs/2303.0051) | ScienceOpen/AfricArXiv record: 7 March 2023. |
-| [2] | Theophilus Agama, *On the theory of problems and their solution spaces* | [DOI 10.14293/111.000/000051.v1](https://doi.org/10.14293/111.000/000051.v1) | ScienceOpen/AfricArXiv record: 15 November 2022. |
+| [2] | Theophilus Agama, *On the theory of problems and their solution spaces* | [DOI 10.14293/111.000/000051.v1](https://doi.org/10.14293/111.000/000051.v1); viXra:2211.0091 | ScienceOpen/AfricArXiv record: 15 November 2022. The viXra record has v1 (15 November) and v2 (12 December 2022); v2 is the current archive PDF. |
 | [3] | Theophilus Agama, *On the time complexity of problem and solution spaces* | [viXra:2409.0036](https://vixra.org/abs/2409.0036) | Archive listing: submitted 7 September 2024; 6 pages. |
 | [4] | Theophilus Agama, *Analysis on the topology of problem spaces* | [viXra:2410.0112](https://vixra.org/abs/2410.0112) | Archive record: submitted 19 October 2024; 7 pages. |
 | [5] | Theophilus Agama, *On maps between problem and solution spaces* | [viXra:2412.0001](https://vixra.org/abs/2412.0001) | Archive record: submitted 1 December 2024; 5 pages. |
@@ -65,3 +65,8 @@ The DOI and archive records above establish source identity and public availabil
 - No DOI for the target manuscript was identified in the retrieved record.
 - The archive record for the target lists only v1; no later target version was shown there at retrieval time.
 - The local Git blob SHA is Git's object identifier, not a standalone SHA-256 checksum of the PDF.
+
+
+### Version note for supporting reference [2]
+
+The matching viXra archive record is [viXra:2211.0091](https://vixra.org/abs/2211.0091). Its archive page lists v1 submitted 15 November 2022 and v2 replaced 12 December 2022, and comments that an important correction was made to the problem-space definition. The DOI citation in the target's bibliography is retained as written; this record note does not assert that the DOI-hosted artifact is byte-identical to either viXra PDF.
