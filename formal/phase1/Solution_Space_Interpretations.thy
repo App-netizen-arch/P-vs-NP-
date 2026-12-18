@@ -63,6 +63,36 @@ lemma proposition_1_1_from_target_membership_under_direct_reading:
   using target_is_solved target_is_required direct_reading
   by (auto simp: obtained_solution_space_def)
 
+
+(* The later proof of Theorem 1.6 uses only this one-way bridge at the
+   particular problem Y: if Y is required in P_Y(X), then Y is among the
+   problems whose solutions are collected in S_Y(X). The reverse implication
+   is not needed for that inference. *)
+lemma required_solution_space_subset_obtained_solution_space:
+  assumes required_to_obtained:
+    "\<And>V. required_for Y X V \<Longrightarrow> obtained Y X V"
+  shows "solution_space Y X \<subseteq> obtained_solution_space obtained Y X"
+  using required_to_obtained
+  by (auto simp: solution_space_def problem_space_def
+      obtained_solution_space_def)
+
+lemma proposition_1_1_from_target_requirement_and_one_way_bridge:
+  assumes target_is_solved: "solves X Y"
+      and target_is_required: "required_for Y X Y"
+      and required_to_obtained:
+        "\<And>V. required_for Y X V \<Longrightarrow> obtained Y X V"
+  shows "X \<in> obtained_solution_space obtained Y X"
+proof -
+  have direct_membership: "X \<in> solution_space Y X"
+    using target_is_solved target_is_required
+    by (auto simp: solution_space_def problem_space_def)
+  have inclusion:
+    "solution_space Y X \<subseteq> obtained_solution_space obtained Y X"
+    using required_solution_space_subset_obtained_solution_space[
+      OF required_to_obtained] .
+  show ?thesis using direct_membership inclusion by blast
+qed
+
 end
 
 end
