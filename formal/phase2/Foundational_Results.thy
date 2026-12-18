@@ -1,95 +1,84 @@
 theory Foundational_Results
-  imports Complex_Main
+  imports Induced_Spaces Complex_Main
 begin
 
-section \<open>Generic source semantics and conditional dependencies\<close>
+section \<open>Abstract source-space audit\<close>
+
+text \<open>
+The Phase 1 model deliberately keeps P_Y(X) and S_Y(X) as abstract set-valued
+operators. The source describes their members in natural language, but does
+not give a unique operational membership predicate. This theory therefore
+does not define either space from a new required/obtained relation.
+\<close>
 
 locale induced_space_audit =
   fixes solves :: "'solution \<Rightarrow> 'problem \<Rightarrow> bool"
-    and required_for :: "'problem \<Rightarrow> 'solution \<Rightarrow> 'problem \<Rightarrow> bool"
-    and obtained :: "'problem \<Rightarrow> 'solution \<Rightarrow> 'problem \<Rightarrow> bool"
+    and subproblem :: "'problem \<Rightarrow> 'problem \<Rightarrow> bool"
+    and problem_space :: "'problem \<Rightarrow> 'solution \<Rightarrow> 'problem set"
+    and solution_space :: "'problem \<Rightarrow> 'solution \<Rightarrow> 'solution set"
+  assumes problem_space_members_are_subproblems:
+    "\<And>v y x. v \<in> problem_space y x \<Longrightarrow> subproblem v y"
 begin
-
-definition problem_space ::
-  "'problem \<Rightarrow> 'solution \<Rightarrow> 'problem set" where
-  "problem_space y x = {v. required_for y x v}"
-
-definition direct_solution_space ::
-  "'problem \<Rightarrow> 'solution \<Rightarrow> 'solution set" where
-  "direct_solution_space y x =
-    {t. \<exists>v. required_for y x v \<and> solves t v}"
-
-definition obtained_solution_space ::
-  "'problem \<Rightarrow> 'solution \<Rightarrow> 'solution set" where
-  "obtained_solution_space y x =
-    {t. \<exists>v. obtained y x v \<and> solves t v}"
 
 definition theorem_1_6_property :: bool where
   "theorem_1_6_property \<longleftrightarrow>
-    (\<forall>y x. solves x y \<longrightarrow> required_for y x y)"
+    (\<forall>y x. solves x y \<longrightarrow> y \<in> problem_space y x)"
 
 definition global_nonmembership_assumption :: bool where
   "global_nonmembership_assumption \<longleftrightarrow>
-    (\<forall>y x. solves x y \<longrightarrow> \<not> required_for y x y)"
+    (\<forall>y x. solves x y \<longrightarrow> y \<notin> problem_space y x)"
 
 definition solved_problem_coverage :: bool where
   "solved_problem_coverage \<longleftrightarrow>
     (\<forall>y. (\<exists>x. solves x y) \<longrightarrow>
-      (\<exists>v u. solves u v \<and> required_for v u y))"
+      (\<exists>v u. solves u v \<and> y \<in> problem_space v u))"
 
 definition required_to_obtained_bridge :: bool where
   "required_to_obtained_bridge \<longleftrightarrow>
-    (\<forall>v u z. required_for v u z \<longrightarrow> obtained v u z)"
+    (\<forall>v u y x.
+      y \<in> problem_space v u \<and> solves x y
+      \<longrightarrow> x \<in> solution_space v u)"
 
-definition required_relation_composition :: bool where
-  "required_relation_composition \<longleftrightarrow>
+definition problem_space_composition :: bool where
+  "problem_space_composition \<longleftrightarrow>
     (\<forall>v u y x z.
-      required_for v u y \<and> solves x y \<and> required_for y x z
-      \<longrightarrow> required_for v u z)"
+      y \<in> problem_space v u \<and> solves x y \<and> z \<in> problem_space y x
+      \<longrightarrow> z \<in> problem_space v u)"
 
 definition every_required_problem_is_solvable :: bool where
   "every_required_problem_is_solvable \<longleftrightarrow>
-    (\<forall>v u y. solves u v \<and> required_for v u y
+    (\<forall>v u y. solves u v \<and> y \<in> problem_space v u
       \<longrightarrow> (\<exists>x. solves x y))"
 
 lemma theorem_1_6_negation_is_existential:
   "\<not> theorem_1_6_property \<longleftrightarrow>
-    (\<exists>y x. solves x y \<and> \<not> required_for y x y)"
+    (\<exists>y x. solves x y \<and> y \<notin> problem_space y x)"
   unfolding theorem_1_6_property_def by blast
 
 lemma problem_space_inclusion_under_composition:
-  assumes composition: "required_relation_composition"
-    and outer_requires_middle: "required_for v u y"
+  assumes composition: "problem_space_composition"
+    and outer_requires_middle: "y \<in> problem_space v u"
     and supplied_solves_middle: "solves x y"
   shows "problem_space y x \<subseteq> problem_space v u"
-  using composition outer_requires_middle supplied_solves_middle
-  unfolding required_relation_composition_def problem_space_def
-  by blast
-
-lemma direct_solution_space_inclusion_under_composition_and_bridge:
-  assumes composition: "required_relation_composition"
-    and bridge: "required_to_obtained_bridge"
-    and outer_requires_middle: "required_for v u y"
-    and supplied_solves_middle: "solves x y"
-  shows "direct_solution_space y x \<subseteq> obtained_solution_space v u"
-  using composition bridge outer_requires_middle supplied_solves_middle
-  unfolding required_relation_composition_def
-    required_to_obtained_bridge_def
-    direct_solution_space_def obtained_solution_space_def
-  by blast
+proof
+  fix z
+  assume z_member: "z \<in> problem_space y x"
+  show "z \<in> problem_space v u"
+    using composition outer_requires_middle supplied_solves_middle z_member
+    unfolding problem_space_composition_def by blast
+qed
 
 lemma proposition_1_3_under_explicit_solvability_condition:
   assumes solvable: "every_required_problem_is_solvable"
     and outer_pair: "solves u v"
-    and required: "required_for v u y"
+    and required: "y \<in> problem_space v u"
   shows "\<exists>x. solves x y"
   using solvable outer_pair required
-  unfolding every_required_problem_is_solvable_def
-  by blast
+  unfolding every_required_problem_is_solvable_def by blast
 
 end
 
-section \<open>Theorem 1.6: its negation and counterinterpretations\<close>
+section \<open>Theorem 1.6: abstract finite counterinterpretation\<close>
 
 datatype phase2_problem = P_A | P_B
 datatype phase2_solution = X_A | X_B
@@ -99,40 +88,58 @@ fun phase2_solves :: "phase2_solution \<Rightarrow> phase2_problem \<Rightarrow>
 | "phase2_solves X_B P_B = True"
 | "phase2_solves _ _ = False"
 
-fun phase2_required_for ::
-  "phase2_problem \<Rightarrow> phase2_solution \<Rightarrow> phase2_problem \<Rightarrow> bool" where
-  "phase2_required_for P_A X_A P_B = True"
-| "phase2_required_for P_B X_B P_A = True"
-| "phase2_required_for P_B X_B P_B = True"
-| "phase2_required_for _ _ _ = False"
+fun phase2_subproblem :: "phase2_problem \<Rightarrow> phase2_problem \<Rightarrow> bool" where
+  "phase2_subproblem P_A P_A = True"
+| "phase2_subproblem P_A P_B = True"
+| "phase2_subproblem P_B P_B = True"
+| "phase2_subproblem _ _ = False"
 
-fun phase2_obtained ::
-  "phase2_problem \<Rightarrow> phase2_solution \<Rightarrow> phase2_problem \<Rightarrow> bool" where
-  "phase2_obtained _ _ _ = False"
+fun phase2_problem_space ::
+  "phase2_problem \<Rightarrow> phase2_solution \<Rightarrow> phase2_problem set" where
+  "phase2_problem_space P_A X_A = {}"
+| "phase2_problem_space P_B X_B = {P_A, P_B}"
+| "phase2_problem_space _ _ = {}"
+
+definition phase2_solution_space ::
+  "phase2_problem \<Rightarrow> phase2_solution \<Rightarrow> phase2_solution set" where
+  "phase2_solution_space y x = {}"
 
 interpretation phase2_model:
-  induced_space_audit phase2_solves phase2_required_for phase2_obtained .
+  induced_space_audit phase2_solves phase2_subproblem
+    phase2_problem_space phase2_solution_space
+proof
+  fix v y x
+  assume member: "v \<in> phase2_problem_space y x"
+  show "phase2_subproblem v y"
+    using member
+    by (cases y; cases x; cases v;
+        simp add: phase2_problem_space.simps phase2_subproblem.simps)
+qed
 
 lemma phase2_theorem_1_6_is_false:
   "\<not> phase2_model.theorem_1_6_property"
 proof -
   assume h: "phase2_model.theorem_1_6_property"
-  have hA: "phase2_solves X_A P_A \<longrightarrow> phase2_required_for P_A X_A P_A"
+  have hA:
+    "phase2_solves X_A P_A \<longrightarrow>
+      P_A \<in> phase2_problem_space P_A X_A"
     using h unfolding phase2_model.theorem_1_6_property_def by blast
   have solve_A: "phase2_solves X_A P_A" by simp
-  have not_required_A: "\<not> phase2_required_for P_A X_A P_A" by simp
-  show False using hA solve_A not_required_A by blast
+  have not_member_A: "P_A \<notin> phase2_problem_space P_A X_A" by simp
+  show False using hA solve_A not_member_A by blast
 qed
 
 lemma phase2_global_nonmembership_is_false:
   "\<not> phase2_model.global_nonmembership_assumption"
 proof -
   assume h: "phase2_model.global_nonmembership_assumption"
-  have hB: "phase2_solves X_B P_B \<longrightarrow> \<not> phase2_required_for P_B X_B P_B"
+  have hB:
+    "phase2_solves X_B P_B \<longrightarrow>
+      P_B \<notin> phase2_problem_space P_B X_B"
     using h unfolding phase2_model.global_nonmembership_assumption_def by blast
   have solve_B: "phase2_solves X_B P_B" by simp
-  have required_B: "phase2_required_for P_B X_B P_B" by simp
-  show False using hB solve_B required_B by blast
+  have member_B: "P_B \<in> phase2_problem_space P_B X_B" by simp
+  show False using hB solve_B member_B by blast
 qed
 
 lemma phase2_coverage_holds:
@@ -141,7 +148,7 @@ lemma phase2_coverage_holds:
 proof (intro allI impI)
   fix y
   assume solved: "\<exists>x. phase2_solves x y"
-  show "\<exists>v u. phase2_solves u v \<and> phase2_required_for v u y"
+  show "\<exists>v u. phase2_solves u v \<and> y \<in> phase2_problem_space v u"
   proof (cases y)
     case P_A
     then show ?thesis
@@ -159,12 +166,19 @@ lemma negated_universal_theorem_is_not_global_nonmembership:
   using phase2_theorem_1_6_is_false
     phase2_global_nonmembership_is_false by blast
 
-definition no_required_problem ::
-  "phase2_problem \<Rightarrow> phase2_solution \<Rightarrow> phase2_problem \<Rightarrow> bool" where
-  "no_required_problem _ _ _ \<longleftrightarrow> False"
+definition empty_problem_space ::
+  "phase2_problem \<Rightarrow> phase2_solution \<Rightarrow> phase2_problem set" where
+  "empty_problem_space y x = {}"
 
 interpretation uncovered_model:
-  induced_space_audit phase2_solves no_required_problem phase2_obtained .
+  induced_space_audit phase2_solves phase2_subproblem
+    empty_problem_space phase2_solution_space
+proof
+  fix v y x
+  assume "v \<in> empty_problem_space y x"
+  then show "phase2_subproblem v y"
+    by (simp add: empty_problem_space_def)
+qed
 
 lemma solved_problem_coverage_is_not_automatic:
   "\<not> uncovered_model.solved_problem_coverage"
@@ -172,13 +186,13 @@ proof -
   assume h: "uncovered_model.solved_problem_coverage"
   have hA:
     "(\<exists>x. phase2_solves x P_A) \<longrightarrow>
-     (\<exists>v u. phase2_solves u v \<and> no_required_problem v u P_A)"
+     (\<exists>v u. phase2_solves u v \<and> P_A \<in> empty_problem_space v u)"
     using h unfolding uncovered_model.solved_problem_coverage_def by blast
   have solved_A: "\<exists>x. phase2_solves x P_A"
     by (intro exI[of _ X_A]; simp)
   have no_cover:
-    "\<not> (\<exists>v u. phase2_solves u v \<and> no_required_problem v u P_A)"
-    by (simp add: no_required_problem_def)
+    "\<not> (\<exists>v u. phase2_solves u v \<and> P_A \<in> empty_problem_space v u)"
+    by (simp add: empty_problem_space_def)
   show False using hA solved_A no_cover by blast
 qed
 
@@ -187,16 +201,17 @@ lemma required_to_obtained_bridge_is_not_automatic:
 proof -
   assume h: "phase2_model.required_to_obtained_bridge"
   have hB:
-    "phase2_required_for P_B X_B P_A \<longrightarrow> phase2_obtained P_B X_B P_A"
+    "P_A \<in> phase2_problem_space P_B X_B \<and> phase2_solves X_A P_A
+      \<longrightarrow> X_A \<in> phase2_solution_space P_B X_B"
     using h unfolding phase2_model.required_to_obtained_bridge_def by blast
-  have required_B: "phase2_required_for P_B X_B P_A" by simp
-  have not_obtained_B: "\<not> phase2_obtained P_B X_B P_A" by simp
-  have obtained_B: "phase2_obtained P_B X_B P_A"
-    by (rule mp[OF hB required_B])
-  show False using obtained_B by simp
+  have member_A: "P_A \<in> phase2_problem_space P_B X_B" by simp
+  have solve_A: "phase2_solves X_A P_A" by simp
+  have solution_member: "X_A \<in> phase2_solution_space P_B X_B"
+    using hB member_A solve_A by blast
+  then show False by (simp add: phase2_solution_space_def)
 qed
 
-section \<open>Proposition 1.2: shared membership is not set inclusion\<close>
+section \<open>Proposition 1.2: abstract spaces and non-inclusion\<close>
 
 datatype embedding_problem = E_A | E_B | E_C
 datatype embedding_solution = S_A | S_B | S_C
@@ -208,15 +223,6 @@ fun embedding_solves ::
 | "embedding_solves S_C E_C = True"
 | "embedding_solves _ _ = False"
 
-fun embedding_required_for ::
-  "embedding_problem \<Rightarrow> embedding_solution \<Rightarrow> embedding_problem \<Rightarrow> bool" where
-  "embedding_required_for E_A S_A E_A = True"
-| "embedding_required_for E_A S_A E_C = True"
-| "embedding_required_for E_B S_B E_A = True"
-| "embedding_required_for E_B S_B E_B = True"
-| "embedding_required_for E_C S_C E_C = True"
-| "embedding_required_for _ _ _ = False"
-
 fun embedding_subproblem ::
   "embedding_problem \<Rightarrow> embedding_problem \<Rightarrow> bool" where
   "embedding_subproblem E_A E_A = True"
@@ -227,17 +233,31 @@ fun embedding_subproblem ::
 | "embedding_subproblem E_C E_C = True"
 | "embedding_subproblem _ _ = False"
 
+fun embedding_problem_space ::
+  "embedding_problem \<Rightarrow> embedding_solution \<Rightarrow> embedding_problem set" where
+  "embedding_problem_space E_A S_A = {E_A, E_C}"
+| "embedding_problem_space E_B S_B = {E_A, E_B}"
+| "embedding_problem_space E_C S_C = {E_C}"
+| "embedding_problem_space _ _ = {}"
 
-definition embedding_obtained ::
-  "embedding_problem \<Rightarrow> embedding_solution \<Rightarrow> embedding_problem \<Rightarrow> bool" where
-  "embedding_obtained = embedding_required_for"
+fun embedding_solution_space ::
+  "embedding_problem \<Rightarrow> embedding_solution \<Rightarrow> embedding_solution set" where
+  "embedding_solution_space E_A S_A = {S_A, S_C}"
+| "embedding_solution_space E_B S_B = {S_A, S_B}"
+| "embedding_solution_space E_C S_C = {S_C}"
+| "embedding_solution_space _ _ = {}"
 
 interpretation embedding_model:
-  induced_space_audit embedding_solves embedding_required_for embedding_obtained .
-
-lemma embedding_required_members_are_subproblems:
-  "embedding_required_for y x v \<Longrightarrow> embedding_subproblem v y"
-  by (cases y; cases x; cases v; simp_all)
+  induced_space_audit embedding_solves embedding_subproblem
+    embedding_problem_space embedding_solution_space
+proof
+  fix v y x
+  assume member: "v \<in> embedding_problem_space y x"
+  show "embedding_subproblem v y"
+    using member
+    by (cases y; cases x; cases v;
+        simp add: embedding_problem_space.simps embedding_subproblem.simps)
+qed
 
 lemma embedding_subproblem_reflexive:
   "embedding_subproblem x x"
@@ -257,81 +277,27 @@ lemma embedding_subproblem_total:
   "embedding_subproblem x y \<or> embedding_subproblem y x"
   by (cases x; cases y; simp_all)
 
-
 lemma embedding_left_problem_space:
   "embedding_model.problem_space E_A S_A = {E_A, E_C}"
-  by (rule set_eqI; case_tac x; simp_all add: embedding_model.problem_space_def)
+  by (simp add: embedding_problem_space.simps)
 
 lemma embedding_right_problem_space:
   "embedding_model.problem_space E_B S_B = {E_A, E_B}"
-  by (rule set_eqI; case_tac x; simp_all add: embedding_model.problem_space_def)
+  by (simp add: embedding_problem_space.simps)
 
 lemma embedding_left_solution_space:
-  "embedding_model.direct_solution_space E_A S_A = {S_A, S_C}"
-proof -
-  have SA: "S_A \<in> embedding_model.direct_solution_space E_A S_A"
-  proof -
-    show ?thesis
-      unfolding embedding_model.direct_solution_space_def
-      by (simp only: mem_Collect_eq; rule exI[where x=E_A]; simp)
-  qed
-  have SC: "S_C \<in> embedding_model.direct_solution_space E_A S_A"
-  proof -
-    show ?thesis
-      unfolding embedding_model.direct_solution_space_def
-      by (simp only: mem_Collect_eq; rule exI[where x=E_C]; simp)
-  qed
-  have sub: "embedding_model.direct_solution_space E_A S_A \<subseteq> {S_A, S_C}"
-  proof
-    fix t
-    assume t_mem: "t \<in> embedding_model.direct_solution_space E_A S_A"
-    then obtain v where req: "embedding_required_for E_A S_A v"
-      and sol: "embedding_solves t v"
-      unfolding embedding_model.direct_solution_space_def by blast
-    show "t \<in> {S_A, S_C}"
-      using req sol by (cases t; cases v; simp add: embedding_required_for.simps embedding_solves.simps)
-  qed
-  have sup: "{S_A, S_C} \<subseteq> embedding_model.direct_solution_space E_A S_A"
-    using SA SC by auto
-  show ?thesis using sub sup by blast
-qed
+  "embedding_model.solution_space E_A S_A = {S_A, S_C}"
+  by (simp add: embedding_solution_space.simps)
 
 lemma embedding_right_solution_space:
-  "embedding_model.direct_solution_space E_B S_B = {S_A, S_B}"
-proof -
-  have SA: "S_A \<in> embedding_model.direct_solution_space E_B S_B"
-  proof -
-    show ?thesis
-      unfolding embedding_model.direct_solution_space_def
-      by (simp only: mem_Collect_eq; rule exI[where x=E_A]; simp)
-  qed
-  have SB: "S_B \<in> embedding_model.direct_solution_space E_B S_B"
-  proof -
-    show ?thesis
-      unfolding embedding_model.direct_solution_space_def
-      by (simp only: mem_Collect_eq; rule exI[where x=E_B]; simp)
-  qed
-  have sub: "embedding_model.direct_solution_space E_B S_B \<subseteq> {S_A, S_B}"
-  proof
-    fix t
-    assume t_mem: "t \<in> embedding_model.direct_solution_space E_B S_B"
-    then obtain v where req: "embedding_required_for E_B S_B v"
-      and sol: "embedding_solves t v"
-      unfolding embedding_model.direct_solution_space_def by blast
-    show "t \<in> {S_A, S_B}"
-      using req sol by (cases t; cases v; simp add: embedding_required_for.simps embedding_solves.simps)
-  qed
-  have sup: "{S_A, S_B} \<subseteq> embedding_model.direct_solution_space E_B S_B"
-    using SA SB by auto
-  show ?thesis using sub sup by blast
-qed
+  "embedding_model.solution_space E_B S_B = {S_A, S_B}"
+  by (simp add: embedding_solution_space.simps)
 
 lemma proposition_1_2_source_hypotheses_hold:
-  "S_A \<in> embedding_model.direct_solution_space E_B S_B \<and>
+  "S_A \<in> embedding_model.solution_space E_B S_B \<and>
    E_A \<in> embedding_model.problem_space E_B S_B \<and>
    embedding_solves S_A E_A"
-  by (simp add: embedding_right_solution_space
-      embedding_right_problem_space embedding_solves.simps)
+  by (simp add: embedding_right_solution_space embedding_right_problem_space)
 
 lemma proposition_1_2_problem_space_inclusion_fails:
   "\<not> (embedding_model.problem_space E_A S_A
@@ -339,19 +305,19 @@ lemma proposition_1_2_problem_space_inclusion_fails:
   using embedding_left_problem_space embedding_right_problem_space by auto
 
 lemma proposition_1_2_solution_space_inclusion_fails:
-  "\<not> (embedding_model.direct_solution_space E_A S_A
-       \<subseteq> embedding_model.direct_solution_space E_B S_B)"
+  "\<not> (embedding_model.solution_space E_A S_A
+       \<subseteq> embedding_model.solution_space E_B S_B)"
   using embedding_left_solution_space embedding_right_solution_space by auto
 
-lemma embedding_required_relation_composition_fails:
-  "\<not> embedding_model.required_relation_composition"
+lemma embedding_problem_space_composition_fails:
+  "\<not> embedding_model.problem_space_composition"
 proof -
-  have outer: "embedding_required_for E_B S_B E_A" by simp
+  have outer: "E_A \<in> embedding_problem_space E_B S_B" by simp
   have middle: "embedding_solves S_A E_A" by simp
-  have inner: "embedding_required_for E_A S_A E_C" by simp
-  have missing: "\<not> embedding_required_for E_B S_B E_C" by simp
+  have inner: "E_C \<in> embedding_problem_space E_A S_A" by simp
+  have missing: "E_C \<notin> embedding_problem_space E_B S_B" by simp
   show ?thesis
-    unfolding embedding_model.required_relation_composition_def
+    unfolding embedding_model.problem_space_composition_def
     using outer middle inner missing by blast
 qed
 
@@ -359,7 +325,7 @@ lemma inclusion_does_not_imply_proper_inclusion:
   "{0::nat} \<subseteq> {0} \<and> \<not> ({0::nat} \<noteq> {0})"
   by simp
 
-section \<open>Proposition 1.3: required does not imply solvable\<close>
+section \<open>Proposition 1.3: required problem need not be solvable\<close>
 
 datatype p13_problem = P13_V | P13_Y
 datatype p13_solution = P13_U
@@ -368,16 +334,51 @@ fun p13_solves :: "p13_solution \<Rightarrow> p13_problem \<Rightarrow> bool" wh
   "p13_solves P13_U P13_V = True"
 | "p13_solves _ _ = False"
 
-fun p13_required ::
-  "p13_problem \<Rightarrow> p13_solution \<Rightarrow> p13_problem \<Rightarrow> bool" where
-  "p13_required P13_V P13_U P13_Y = True"
-| "p13_required _ _ _ = False"
+fun p13_subproblem :: "p13_problem \<Rightarrow> p13_problem \<Rightarrow> bool" where
+  "p13_subproblem P13_V P13_V = True"
+| "p13_subproblem P13_Y P13_V = True"
+| "p13_subproblem P13_Y P13_Y = True"
+| "p13_subproblem _ _ = False"
+
+fun p13_problem_space ::
+  "p13_problem \<Rightarrow> p13_solution \<Rightarrow> p13_problem set" where
+  "p13_problem_space P13_V P13_U = {P13_Y}"
+| "p13_problem_space _ _ = {}"
+
+definition p13_solution_space ::
+  "p13_problem \<Rightarrow> p13_solution \<Rightarrow> p13_solution set" where
+  "p13_solution_space y x = {}"
+
+interpretation p13_model:
+  induced_space_audit p13_solves p13_subproblem
+    p13_problem_space p13_solution_space
+proof
+  fix v y x
+  assume member: "v \<in> p13_problem_space y x"
+  show "p13_subproblem v y"
+    using member by (cases y; cases x; cases v; simp add: p13_problem_space.simps p13_subproblem.simps)
+qed
 
 lemma proposition_1_3_hypotheses_hold_but_conclusion_fails:
   "p13_solves P13_U P13_V \<and>
-   p13_required P13_V P13_U P13_Y \<and>
+   P13_Y \<in> p13_model.problem_space P13_V P13_U \<and>
    \<not> (\<exists>x. p13_solves x P13_Y)"
-  by (auto simp: p13_solves.simps p13_required.simps)
+  by (auto simp: p13_solves.simps p13_problem_space.simps)
+
+lemma proposition_1_3_not_automatic:
+  "\<not> p13_model.every_required_problem_is_solvable"
+proof -
+  assume h: "p13_model.every_required_problem_is_solvable"
+  have hV:
+    "p13_solves P13_U P13_V \<and>
+     P13_Y \<in> p13_problem_space P13_V P13_U
+     \<longrightarrow> (\<exists>x. p13_solves x P13_Y)"
+    using h unfolding p13_model.every_required_problem_is_solvable_def by blast
+  have pair_solves: "p13_solves P13_U P13_V" by simp
+  have required: "P13_Y \<in> p13_problem_space P13_V P13_U" by simp
+  have no_solution: "\<not> (\<exists>x. p13_solves x P13_Y)" by simp
+  show False using hV pair_solves required no_solution by blast
+qed
 
 section \<open>A positive strictly decreasing entropy sequence exists\<close>
 
