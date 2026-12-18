@@ -168,18 +168,8 @@ definition phase2_solution_space_with_proposition_1_1 ::
 interpretation phase2_p11_model:
   induced_space_audit_with_proposition_1_1 phase2_solves phase2_subproblem
     phase2_problem_space phase2_solution_space_with_proposition_1_1
-proof
-  fix v y x
-  assume member: "v \<in> phase2_problem_space y x"
-  show "phase2_subproblem v y"
-    using member
-    by (cases y; cases x; cases v;
-        simp add: phase2_problem_space.simps phase2_subproblem.simps)
-next
-  show "\<forall>y x. phase2_solves x y \<longrightarrow>
-      x \<in> phase2_solution_space_with_proposition_1_1 y x"
-    by (auto simp: phase2_solution_space_with_proposition_1_1_def)
-qed
+  by (unfold_locales, auto simp: phase2_problem_space.simps
+      phase2_subproblem.simps phase2_solution_space_with_proposition_1_1_def)
 
 lemma phase2_p11_proposition_1_1_holds:
   "\<forall>y x. phase2_solves x y \<longrightarrow>
@@ -472,18 +462,8 @@ definition p13_solution_space_with_proposition_1_1 ::
 interpretation p13_p11_model:
   induced_space_audit_with_proposition_1_1 p13_solves p13_subproblem
     p13_problem_space p13_solution_space_with_proposition_1_1
-proof
-  fix v y x
-  assume member: "v \<in> p13_problem_space y x"
-  show "p13_subproblem v y"
-    using member
-    by (cases y; cases x; cases v;
-        simp add: p13_problem_space.simps p13_subproblem.simps)
-next
-  show "\<forall>y x. p13_solves x y \<longrightarrow>
-      x \<in> p13_solution_space_with_proposition_1_1 y x"
-    by (auto simp: p13_solution_space_with_proposition_1_1_def)
-qed
+  by (unfold_locales, auto simp: p13_problem_space.simps
+      p13_subproblem.simps p13_solution_space_with_proposition_1_1_def)
 
 lemma p13_p11_proposition_1_1_holds:
   "\<forall>y x. p13_solves x y \<longrightarrow>
