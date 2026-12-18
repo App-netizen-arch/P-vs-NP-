@@ -301,57 +301,57 @@ lemma embedding_subproblem_total:
   by (cases x; cases y; simp_all)
 
 lemma embedding_left_problem_space:
-  "embedding_model.problem_space E_A S_A = {E_A, E_C}"
+  "embedding_problem_space E_A S_A = {E_A, E_C}"
   by (simp add: embedding_problem_space.simps)
 
 lemma embedding_right_problem_space:
-  "embedding_model.problem_space E_B S_B = {E_A, E_B}"
+  "embedding_problem_space E_B S_B = {E_A, E_B}"
   by (simp add: embedding_problem_space.simps)
 
 lemma embedding_left_solution_space:
-  "embedding_model.solution_space E_A S_A = {S_A, S_C}"
+  "embedding_solution_space E_A S_A = {S_A, S_C}"
   by (simp add: embedding_solution_space.simps)
 
 lemma embedding_right_solution_space:
-  "embedding_model.solution_space E_B S_B = {S_A, S_B}"
+  "embedding_solution_space E_B S_B = {S_A, S_B}"
   by (simp add: embedding_solution_space.simps)
 
 lemma proposition_1_2_source_hypotheses_hold:
-  "S_A \<in> embedding_model.solution_space E_B S_B \<and>
-   E_A \<in> embedding_model.problem_space E_B S_B \<and>
+  "S_A \<in> embedding_solution_space E_B S_B \<and>
+   E_A \<in> embedding_problem_space E_B S_B \<and>
    embedding_solves S_A E_A"
   by (simp add: embedding_right_solution_space embedding_right_problem_space)
 
 lemma proposition_1_2_problem_space_inclusion_fails:
-  "\<not> (embedding_model.problem_space E_A S_A
-       \<subseteq> embedding_model.problem_space E_B S_B)"
+  "\<not> (embedding_problem_space E_A S_A
+       \<subseteq> embedding_problem_space E_B S_B)"
   using embedding_left_problem_space embedding_right_problem_space by auto
 
 lemma proposition_1_2_solution_space_inclusion_fails:
-  "\<not> (embedding_model.solution_space E_A S_A
-       \<subseteq> embedding_model.solution_space E_B S_B)"
+  "\<not> (embedding_solution_space E_A S_A
+       \<subseteq> embedding_solution_space E_B S_B)"
   using embedding_left_solution_space embedding_right_solution_space by auto
 
 lemma embedding_problem_space_composition_fails:
-  "\<not> embedding_model.problem_space_composition"
+  "\<not> embedding_problem_space_composition"
 proof -
   have outer: "E_A \<in> embedding_problem_space E_B S_B" by simp
   have middle: "embedding_solves S_A E_A" by simp
   have inner: "E_C \<in> embedding_problem_space E_A S_A" by simp
   have missing: "E_C \<notin> embedding_problem_space E_B S_B" by simp
   show ?thesis
-    unfolding embedding_model.problem_space_composition_def
+    unfolding embedding_problem_space_composition_def
     using outer middle inner missing by blast
 qed
 
 lemma embedding_solution_space_composition_fails:
-  "\<not> embedding_model.solution_space_composition"
+  "\<not> embedding_solution_space_composition"
 proof -
   have outer: "S_A \<in> embedding_solution_space E_B S_B" by simp
   have inner: "S_C \<in> embedding_solution_space E_A S_A" by simp
   have missing: "S_C \<notin> embedding_solution_space E_B S_B" by simp
   show ?thesis
-    unfolding embedding_model.solution_space_composition_def
+    unfolding embedding_solution_space_composition_def
     using outer inner missing by blast
 qed
 
@@ -395,7 +395,7 @@ qed
 
 lemma proposition_1_3_hypotheses_hold_but_conclusion_fails:
   "p13_solves P13_U P13_V \<and>
-   P13_Y \<in> p13_model.problem_space P13_V P13_U \<and>
+   P13_Y \<in> p13_problem_space P13_V P13_U \<and>
    \<not> (\<exists>x. p13_solves x P13_Y)"
   by (auto simp: p13_solves.simps p13_problem_space.simps)
 
