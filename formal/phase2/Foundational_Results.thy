@@ -340,7 +340,7 @@ proof -
   have inner: "E_C \<in> embedding_problem_space E_A S_A" by simp
   have missing: "E_C \<notin> embedding_problem_space E_B S_B" by simp
   show ?thesis
-    unfolding embedding_problem_space_composition_def
+    unfolding embedding_model.problem_space_composition_def
     using outer middle inner missing by blast
 qed
 
@@ -351,7 +351,7 @@ proof -
   have inner: "S_C \<in> embedding_solution_space E_A S_A" by simp
   have missing: "S_C \<notin> embedding_solution_space E_B S_B" by simp
   show ?thesis
-    unfolding embedding_solution_space_composition_def
+    unfolding embedding_model.solution_space_composition_def
     using outer inner missing by blast
 qed
 
