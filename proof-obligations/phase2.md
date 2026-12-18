@@ -1,39 +1,34 @@
 # Phase 2 — Proof-Obligation Ledger
 
 **Phase:** 2 — Foundational structural claims  
-**Status:** In progress; initial audit of Theorem 1.6 formalized, CI verification pending for the current branch head.  
+**Status:** In progress. The first Theorem 1.6 audit is formalized in Isabelle and finite Python models; Python has passed 55 tests. The corrected Isabelle build is pending.  
 **Primary source:** Theophilus Agama, *A Progress on the P vs NP Problem*, viXra:2412.0121 v1.  
-**Current focus:** Theorem 1.6 and its proof, printed p. 2.
+**Current target:** Theorem 1.6 and Proposition 1.2, printed pp. 2–3.
 
-## Source statement and dependency chain
+## Theorem 1.6 — source statement
 
-Theorem 1.6 claims that for every solution X to a problem Y, the target problem itself belongs to its induced problem space: \(Y \in P_Y(X)\).
+The theorem asserts that for every valid pair \(solves(X,Y)\), the target problem is in its own induced problem space:
 
-The proof then uses the following chain:
+\[
+\forall Y\,X.\; solves(X,Y)\longrightarrow required\_for(Y,X,Y).
+\]
 
-1. Assume target membership fails.
-2. Assert every solved problem Y occurs in some induced problem space \(P_V(U)\).
-3. From \(Y \in P_V(U)\) and X solving Y, infer \(X \in S_V(U)\).
-4. Infer the set inclusion \(S_Y(X) \subset S_V(U)\) because X belongs to both spaces.
-5. Repeat the construction at V, then at K, to obtain a strict infinite chain.
-6. Infer a positive strictly decreasing entropy sequence and state that such a sequence is impossible.
-
-Each transition has a separate obligation. The manuscript's statement is not used as its own proof.
+The proof's route is: assume failure; use coverage of solved problems by some induced problem space; infer membership in the corresponding solution space; infer a whole-space inclusion; iterate; and then claim a positive decreasing entropy sequence is impossible. Each dependency is a separate obligation.
 
 ## Obligations
 
 | ID | Obligation | Evidence / dependency | Status |
 |---|---|---|---|
-| P2-01 | Type Theorem 1.6 with its intended quantifiers. | theorem_1_6_property: every valid pair solves X Y satisfies required_for(Y,X,Y). | Formalized |
-| P2-02 | Clarify the contradiction assumption's scope. | A pointwise counterexample to a universal theorem is existential; iteration over new pairs needs more than one fixed-pair failure. A finite mixed model exhibits one failing pair and another successful pair. | Countermodel formalized; source-reading analysis ongoing |
-| P2-03 | Justify solved-problem coverage. | Required premise: every solved problem occurs in some valid context P_V(U). A second finite interpretation has a solved problem that occurs in no such space. | Countermodel formalized; not derivable from base locale |
-| P2-04 | Justify the required-to-obtained bridge. | The inference to X in S_V(U) needs a one-way required-to-obtained bridge. Phase 1 proved its conditional consequence, not the bridge itself. | Dependency exposed; no source derivation found yet |
-| P2-05 | Justify S_Y(X) subset S_V(U). | The proof cites a common member X. A finite induced-space model has a common member but the proposed inclusion fails. | Countermodel formalized |
-| P2-06 | Justify strictness of the asserted inclusion. | The source's notation distinguishes subspace inclusion from proper inclusion; a common member does not establish either inclusion or properness. | Basic set countermodel formalized |
-| P2-07 | Justify impossibility of the entropy sequence. | Finite spaces S_n={0,...,n} give index n+1 and entropy 1/(n+1)>0, strictly decreasing and arbitrarily close to zero. | Isabelle positive/decreasing sequence formalized; exact epsilon construction tested in Python |
-| P2-08 | Specify index/cardinality assumptions. | Entropy 1/I[S] requires a meaningful nonzero finite index if interpreted as a real reciprocal. Infinite cardinalities and codomains require Phase 3 treatment. | Deferred dependency; not assumed |
-| P2-09 | Audit Proposition 1.2 and Proposition 1.3. | Printed p. 3; inspect requiredness/subspace monotonicity and existence of solutions. | Not started |
-| P2-10 | Audit Definitions 1.8–1.10, Proposition 1.4 and Theorem 1.11. | Printed pp. 3–4; reducibility, irreducibility, regularity, maximal/minimal subproblems, and needed order properties. | Not started |
+| P2-01 | Type Theorem 1.6 and preserve the valid-pair quantifier. | theorem_1_6_property states the universal implication from solves to target membership in required_for. | Formalized |
+| P2-02 | Separate negation of Theorem 1.6 from global nonmembership. | The theorem's negation is existential (one failing valid pair). Iteration over newly selected pairs needs a stronger assumption. A finite mixed model has one failing pair and other satisfying pairs. | Counterinterpretation formalized |
+| P2-03 | Justify coverage of solved problems by induced problem spaces. | solved_problem_coverage is explicit. A finite model with solved problems but empty required_for violates coverage; another model has coverage while Theorem 1.6 fails. | Shown independent of Phase 1 base semantics |
+| P2-04 | Justify the required-to-obtained bridge used to infer X in S_V(U). | Phase 1 proves the consequence conditionally, but the source definitions do not state a general identity; Theorem 1.6 uses a pointwise required-to-obtained inference. | Dependency formalized; derivation from source still open |
+| P2-05 | Justify the induced solution-space inclusion in Theorem 1.6. | A shared element does not imply set inclusion. A stronger finite model will satisfy Theorem 1.6, coverage, coherence, and order laws while refuting the asserted inclusion. | Counterinterpretation implemented; Isabelle run pending |
+| P2-06 | Justify Proposition 1.2's induced problem-space inclusion. | Proposition 1.2's premises do not, by themselves, imply P_Y(X) subset P_V(U). The needed solution-specific composition property is formalized separately. | Strong counterinterpretation implemented; Isabelle run pending |
+| P2-07 | Justify strictness of a nested-space chain. | Inclusion and proper inclusion are distinct; even if inclusion were established, strictness needs a separate argument. | Basic set counterexample formalized |
+| P2-08 | Justify the entropy contradiction. | S_n={0,...,n}, I[S_n]=n+1, gives E[S_n]=1/(n+1)>0, strictly decreasing and arbitrarily close to zero. A positive decreasing sequence is not inherently impossible. | Isabelle proof scripts present; Python exact-rational tests passed; Isabelle run pending |
+| P2-09 | Specify index and cardinality assumptions. | 1/I[S] as a real reciprocal requires nonzero finite index, or an explicitly chosen extension. Proper inclusion need not increase cardinality for infinite sets. | Carried to Phase 3; not assumed |
+| P2-10 | Audit Proposition 1.3 and Definitions 1.8–1.10, Proposition 1.4, and Theorem 1.11. | Printed pp. 3–4: solution existence, reducibility, irreducibility, regularity, maximal/minimal subproblems, and order properties. | Not started |
 
 ## Implemented artifacts
 
@@ -44,12 +39,16 @@ Each transition has a separate obligation. The manuscript's statement is not use
 - Unit tests: python/tests/test_phase2_audit.py.
 - Source analysis: docs/phase-2/theorem-1-6-audit.md.
 
-## Verification
+## Current verification
 
-The first Python run on commit 18b2d90ac047c584a0a72dc38e2e01c8a1f866ca passed 51 repository tests. The Isabelle2026 job is still running at the time of this ledger update. Do not treat that preliminary run as final Phase 2 verification.
+On code commit 42a77ddd72777c9baad219ea6260b10e259527f6, the Python job passed **55 tests**. The corrected Isabelle2026 build is still running. Earlier Isabelle attempts exposed proof-script defects; those failures are recorded during development and are not represented as successful verification.
 
-## Classification at this point
+## Current mathematical classification
 
-The current formal model demonstrates that the definitions and relations inherited from Phase 1, by themselves, do not entail Theorem 1.6 or several inferences in its proof. This is a counterinterpretation to the base semantic framework, not yet a refutation of every stronger interpretation the paper may intend. Theorem 1.6 remains **not established from the stated definitions** pending the remaining source-level dependency audit.
+The finite models show that the Phase 1 base semantics do not entail Theorem 1.6, coverage, or the required-to-obtained bridge. More strongly, the three-problem model is designed to satisfy Theorem 1.6, coverage, the optional required-problem/subproblem coherence condition, and a reflexive, transitive, antisymmetric, total subproblem relation, while Proposition 1.2's premises hold and its proposed problem-space inclusion fails. The separate solution-space inclusion also fails.
+
+This isolates a missing solution-specific required-relation composition premise. Under that explicitly stated closure property, Isabelle has conditional lemmas deriving the corresponding induced-space inclusions. The closure is not an axiom of Phase 1 and is not inferred merely from ordinary order laws.
+
+These are counterinterpretations to the formalized assumptions, not a proof that no stronger intended interpretation could rescue the manuscript. Theorem 1.6 and the later structural chain remain **not established** until every required condition is derived from the chosen source semantics.
 
 Phase 2 is not complete. No P = NP conclusion is claimed.
