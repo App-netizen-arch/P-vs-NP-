@@ -35,6 +35,7 @@ Phase 1 deliberately leaves \(P_Y(X)\) and \(S_Y(X)\) as abstract set-valued ope
 Current scope:
 - Theorem 1.6 and its existential logical negation;
 - coverage, problem-to-solution-space bridge, and solution-space composition as distinct obligations;
+- companion countermodels strengthened by earlier Proposition 1.1, \(Solves(X,Y)\Rightarrow X\in S_Y(X)\);
 - the entropy sequence and finite-index domain;
 - abstract-space countermodels for Propositions 1.2 and 1.3;
 - reducibility and irreducibility, Proposition 1.4 under explicit transitivity and antisymmetry;
@@ -42,7 +43,7 @@ Current scope:
 - mutual-providing equivalence and quotient/overlap results under explicit equivalence axioms;
 - Python finite models, exact rational entropy checks, and exhaustive enumeration of 16 tiny abstract problem-space assignments.
 
-The source-fidelity refactor preserves the Phase 1 abstract operators. The verified branch passed Python compilation, source-manifest validation, all 62 repository tests, and the Isabelle2026 full-session build. The formal theories and countermodels were independently reviewed against the stated definitions. The review found no failed proof or broken countermodel; it required a sharper distinction between non-entailment under the abstract interface and refutation of stronger operational readings. This is now stated claim by claim, including the conditional solvability reading of Proposition 1.3. PR #6 remains open and unmerged.
+The source-fidelity refactor preserves the Phase 1 abstract operators. The verified branch passed Python compilation, source-manifest validation, all 62 repository tests, and the Isabelle2026 full-session build. The formal theories and countermodels were independently reviewed against the stated definitions. The review found no failed proof or broken countermodel; it required a sharper distinction between non-entailment under the abstract interface and refutation of stronger operational readings. This is now stated claim by claim, including the conditional solvability reading of Proposition 1.3. A second review also identified an earlier-source dependency (Proposition 1.1); strengthened Theorem 1.6 and Proposition 1.3 countermodels now satisfy that self-membership proposition, and Proposition 1.2 is tested against it. PR #6 remains open and unmerged.
 
 Detailed source analyses:
 - docs/phase-2/theorem-1-6-audit.md

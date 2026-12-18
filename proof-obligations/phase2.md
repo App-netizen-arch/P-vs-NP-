@@ -26,6 +26,7 @@ Phase 1 leaves \(P_Y(X)\) and \(S_Y(X)\) as abstract set-valued operators. Phase
 | P2-11 | Audit Definitions 1.8–1.10 and Proposition 1.4. | Reducible/irreducible duality; Prop. 1.4 under transitivity and antisymmetry; separate countermodels for each law. | Conditional theorem and countermodels |
 | P2-12 | Audit Theorem 1.11 under all-subproblems enumeration. | Total-order model where every subproblem has a maximal proper subproblem but no exhaustive descending enumeration exists. | Countermodel formalized |
 | P2-13 | Check the proof's proper-subproblem chain reading separately from all-subproblems enumeration. | Isabelle definition enumerates every proper subproblem with V as upper bound; the same total-order model has no such chain enumeration. | Countermodel formalized |
+| P2-14 | Test Phase 2 countermodels against earlier source Proposition 1.1, \(Solves(X,Y)\Rightarrow X\in S_Y(X)\). | Strengthened Isabelle and Python companions for Theorem 1.6 and Proposition 1.3; Proposition 1.2 model checked to satisfy it already. | Strengthened countermodels formalized and tested |
 
 ## Implemented artifacts
 
@@ -51,6 +52,8 @@ The Phase 2 implementation is complete and verified on its branch. PR #6 is stil
 No failed Isabelle proof or broken Python countermodel was identified in the independent Phase 2 review. The substantive correction was semantic scope: countermodels establish non-entailment under the formalized abstract interface, not refutation of every stronger operational reading of the paper. The report and theorem audit now state this claim by claim. Proposition 1.3 is explicitly conditional on whether membership itself carries solvability.
 
 Theorem 1.11 now has a separate formal predicate for the source proof's proper-subproblem chain, with V as an upper bound, in addition to the all-subproblems enumeration predicate.
+
+The second independent review identified that the earlier minimal-interface countermodels for Theorem 1.6 and Proposition 1.3 used empty solution spaces and therefore did not satisfy the source's earlier Proposition 1.1. The strengthened locale and companion models now impose \(Solves(X,Y)\Rightarrow X\in S_Y(X)\). They preserve the Theorem 1.6 failure, the bridge failure, and the unsolvable required-problem witness for Proposition 1.3. The Proposition 1.2 model is independently checked to satisfy Proposition 1.1 already.
 
 ## Mathematical boundary
 

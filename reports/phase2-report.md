@@ -32,11 +32,12 @@ The proof dependencies are now explicit separate predicates:
 8. Proposition 1.4 follows under transitivity and antisymmetry; separate countermodels show that omitting either condition invalidates the implication.
 9. Theorem 1.11 fails under the source-shaped sequence-enumeration definition, even in a total order where every subproblem has a maximal proper subproblem.
 10. Mutual-providing equivalence is symmetric, but reflexivity and transitivity are conditional; quotient and overlap results require an equivalence relation.
+11. The second independent review found that two baseline countermodels omitted earlier Proposition 1.1. Strengthened companion models now satisfy \(Solves(X,Y)\Rightarrow X\in S_Y(X)\) while preserving their target failures; the Proposition 1.2 model already satisfied this property.
 
 ## Formal and executable artifacts
 
-- Isabelle: formal/phase2/Foundational_Results.thy, Reducibility.thy, Regularity.thy, Separability.thy, Quotient_Spaces.thy.
-- Python: python/phase2/audit_model.py, countermodels.py, model_enumeration.py, and python/tests/test_phase2_audit.py.
+- Isabelle: formal/phase2/Foundational_Results.thy (including the Proposition 1.1-strengthened locale and companion models), Reducibility.thy, Regularity.thy, Separability.thy, Quotient_Spaces.thy.
+- Python: python/phase2/audit_model.py (including Proposition 1.1 companion models), countermodels.py, model_enumeration.py, and python/tests/test_phase2_audit.py.
 - Documentation: docs/phase-2/theorem-1-6-audit.md and order-and-equivalence-audit.md.
 
 ## Verification state
@@ -61,6 +62,8 @@ For Theorem 1.11, the Isabelle audit now checks both (i) enumeration of all
 subproblems and (ii) the proof's more literal proper-subproblem chain, with V
 as the upper bound. The same total-order countermodel defeats both
 enumeration readings.
+
+The second review's Proposition 1.1 qualification is also addressed: strengthened Isabelle and Python companions add the source's self-membership condition while preserving the Theorem 1.6 and Proposition 1.3 counterexamples. Proposition 1.2 is tested to satisfy that condition already.
 
 ## Limitations
 
