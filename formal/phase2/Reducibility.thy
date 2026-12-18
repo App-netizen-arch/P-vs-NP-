@@ -64,7 +64,7 @@ proof
     using minimal zproper z_ne_y
     unfolding minimal_subproblem_def by blast
   have "y = z" using antisym[OF yz zy] .
-  with z_ne_y show False by contradiction
+  with z_ne_y show False by simp
 qed
 
 lemma proposition_1_4_under_transitivity_and_antisymmetry:
