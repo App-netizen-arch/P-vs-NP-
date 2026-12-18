@@ -17,31 +17,22 @@ Independently reconstruct and audit Theophilus Agama's *A Progress on the P vs N
 
 ## Phase 0 — Source recovery and provenance
 
-**Implementation status:** complete on `phase-0/source-recovery`. The target is viXra:2412.0121 v1. The previously confused viXra:2412.0103 record is the distinct paper *Problem Theory*, not the P-vs-NP target. The repository snapshot SHA fields, rendered-page crosswalk locators, and Phase 0 documentary-obligation ledger have been corrected.
-
-Deliverables:
-- docs/phase-0/source-register.md
-- docs/phase-0/source-retrieval-log.md
-- docs/phase-0/source-corpus-audit.md
-- docs/phase-0/definition-theorem-crosswalk.md
-- docs/phase-0/version-comparison-2412.0121.md
-- sources/source-manifest.json
-- python/validate_source_manifest.py and python/tests/test_source_manifest.py
-- formal/phase0/Phase0_Provenance.thy
-- proof-obligations/phase0.md
-- reports/phase-0-completion-report.md
-
-**Snapshot correction:** the inspected base commit is d7f2616df825b7cd75054451b292a5139b9eedf9; its actual root tree SHA is 1f2cd6cee559b3b2af49822c294660f61df4a6b8. These are separate Git objects and are recorded separately in the manifest and source register.
-
-**Crosswalk correction:** locators use printed PDF page numbers checked against rendered pages, including spanning results: Proposition 2.2 on pp. 5–6, Proposition 2.3 on pp. 6–7, and Section 5.1 on p. 12.
-
-**Final CI:** GitHub Actions run [#54](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50066334303) passed on final source-navigation commit `8d08ef1b43ff432f57b32b87121c3f069096f6ff`. Python compilation, source-manifest validation, all 18 unit tests, and the Isabelle2026 `P_vs_NP_Scaffold` session passed.
-
-**Scope boundary:** Phase 0 establishes source identity, provenance, and navigation only. It does not establish any mathematical claim in the paper.
+**Status:** complete on phase-0/source-recovery. See proof-obligations/phase0.md and reports/phase-0-completion-report.md. The final PR-head workflow was run #57; source recovery and CI evidence do not establish a mathematical claim.
 
 ## Phase 1 — Formal semantic model
 
-Define problems, solutions, subproblems, solving, and induced spaces with explicit types and domains. Distinguish abstract problems, decision languages, inputs, and certificates.
+**Status:** complete as a typed semantic reconstruction and source-boundary audit on `phase-1/semantic-model`.
+
+The phase introduces separate problem and solution carriers, the solving relation, the source's furnished-subproblem direction, the required-problem predicate, and induced problem/solution spaces. It formalizes the direct reading of Definition 1.3 as solutions to members of P_Y(X), but does not insert X by fiat. The finite Isabelle model shows that solves X Y alone does not provide the required self-membership witness under that reading.
+
+The “problems obtained” phrase in Definition 1.3 is formalized through an independent relation. Full equality with the required-problem relation remains a stronger candidate interpretation; the weaker one-way required-to-obtained bridge needed by the later proof is also stated and checked conditionally. The proof of Theorem 1.6 uses that pointwise inference but does not derive a general bridge from the two definitions. “Furnishes” also remains a primitive relation with a separate candidate transfer semantics.
+
+Code-review checks on `cc8dd983884e28fa19f9008e5a5852c538907395` passed in runs #181/#182. The final Phase 1 PR-head synchronization commit `a0e51cd2578a12cf5059313ca26c6dbb293d5d21` passed push run [#218](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50276333925) and PR run [#219](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50276338542); each passed compilation, manifest validation, all 40 tests, and Isabelle2026.
+
+Carry-over boundaries:
+- Phase 2: audit the logical scope of the contradiction assumption, derive or refute the coverage and required-to-obtained premises, test the claimed solution-space embeddings and entropy argument in Theorem 1.6, and then examine order-like structural claims.
+- Phase 3: define finite/infinite cardinalities and complexity semantics.
+- Phase 4: justify any encoding from abstract problems/solutions to a decision language and resource-bounded verifier.
 
 ## Phase 2 — Foundational structural claims
 
@@ -69,8 +60,8 @@ Rebuild from a clean checkout, rerun Python tests and Isabelle sessions, review 
 
 ## Completion requirements
 
-A phase requires inspected source material, Isabelle build evidence where formalization is relevant, executable Python tests/experiments, a phase-specific proof-obligation ledger, a report, and passing CI. For Phase 0, the ledger is documentary/provenance-focused rather than mathematical; mathematical proof obligations begin in Phase 1. The existence of placeholder files is not completion.
+A phase requires inspected source material, formal build evidence where formalization is relevant, executable Python tests/experiments, a phase-specific proof-obligation ledger, a report, and passing CI. Open source ambiguities must be recorded explicitly and cannot be silently repaired by stronger assumptions.
 
 ## Current status
 
-Phase 0 is complete on the correction branch. Phases 1–7 are not certified complete. No result for P versus NP is claimed.
+Phase 0 is documented and reproduced. Phase 1 is complete on its review branch. Phases 2–7 are not certified complete. No P-versus-NP result is claimed.

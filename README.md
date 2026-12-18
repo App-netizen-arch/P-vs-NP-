@@ -4,11 +4,12 @@ This repository is a research workspace for a source-faithful reconstruction and
 
 ## Current state
 
-- **Phase 0:** complete on `phase-0/source-recovery`. The source register, corrected printed-page crosswalk, commit/tree provenance, documentary-obligation ledger, Python validator (18 tests), and Isabelle/HOL provenance theory passed GitHub Actions run #54.
+- **Phase 0:** source identity, provenance, source navigation, documentary ledger, and provenance tooling passed review on phase-0/source-recovery.
+- **Phase 1:** complete as a typed semantic reconstruction and source-boundary audit on `phase-1/semantic-model`. It distinguishes the direct interpretation of Definition 1.3 from an independent “obtained problems” relation, formalizes the weaker one-way required-to-obtained bridge used by the later proof, keeps furnishing transfer semantics conditional, and tests Proposition 1.1 without inserting it as an axiom. Code-review runs #181/#182 passed on `cc8dd983884e28fa19f9008e5a5852c538907395`. Final PR-head synchronization commit `a0e51cd2578a12cf5059313ca26c6dbb293d5d21` also passed push run [#218](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50276333925) and PR run [#219](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50276338542), including Python compilation, manifest validation, all 40 tests, and Isabelle2026. The initial report is historical and superseded.
 - **Mathematical status:** the manuscript's claim (P=NP) is an author claim, not an established result of this repository. No P-vs-NP theorem is claimed proved here.
-- Later phase directories remain scaffolding until their obligations are actually discharged.
+- Later phases remain incomplete until their own proof obligations are discharged.
 
-## Rules
+## Methodological rules
 
 - Reconstruct the actual source argument before proposing repairs.
 - Preserve source terminology, assumptions, quantifiers, and inference order.
@@ -25,7 +26,7 @@ This repository is a research workspace for a source-faithful reconstruction and
 3. Resolution and verification complexity.
 4. Standard NP verifier bridge.
 5. Topology, maps, compactness, and isotopes.
-6. Full target P vs NP inference chain.
+6. Full target P-vs-NP inference chain.
 7. Independent reproduction and final report.
 
 ## Layout
@@ -33,19 +34,13 @@ This repository is a research workspace for a source-faithful reconstruction and
 - docs/: roadmap, source audit, terminology, and phase records.
 - formal/: Isabelle/HOL session and phase theories.
 - python/: validators, finite models, experiments, and tests.
-- proof-obligations/: phase-specific documentary and mathematical obligations.
+- proof-obligations/: phase-specific proof-obligation ledgers.
 - reports/: phase and final reports.
 - sources/: reviewed source manifest.
 
-A phase is complete only after its source analysis, formal build, Python checks, obligation ledger, report, and CI evidence are all reviewed. Phase 0's ledger is documentary/provenance-focused; it does not certify a mathematical result.
+## Verification commands
 
-## Phase 0 quick checks
+- `python -m unittest discover -s python/tests -v`
+- `isabelle build -D formal P_vs_NP_Scaffold`
 
-Run:
-- python python/validate_source_manifest.py sources/source-manifest.json
-- python -m unittest discover -s python/tests -v
-- isabelle build -D formal P_vs_NP_Scaffold
-
-The primary-source identity is **viXra:2412.0121**, not viXra:2412.0103 (a different paper titled *Problem Theory*). See the Phase 0 source register, version comparison, and proof-obligations/phase0.md.
-
-The Phase 0 validator checks local record structure and consistency. It does not fetch external records or verify arbitrary Git objects.
+Phase 1 separates the manuscript's abstract problem/solution vocabulary from encoded decision languages, inputs, certificates, and verifier relations. It does not establish NP membership or any P-vs-NP conclusion.
