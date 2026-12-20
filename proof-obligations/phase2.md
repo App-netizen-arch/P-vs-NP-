@@ -27,8 +27,8 @@ Phase 1 leaves \(P_Y(X)\) and \(S_Y(X)\) as abstract set-valued operators. Phase
 | P2-12 | Audit Theorem 1.11 under all-subproblems enumeration. | Total-order model where every subproblem has a maximal proper subproblem but no exhaustive descending enumeration exists. | Countermodel formalized |
 | P2-13 | Check the proof's proper-subproblem chain reading separately from all-subproblems enumeration. | Isabelle definition enumerates every proper subproblem with V as upper bound; the same total-order model has no such chain enumeration. | Countermodel formalized |
 | P2-14 | Test Phase 2 countermodels against earlier source Proposition 1.1, \(Solves(X,Y)\Rightarrow X\in S_Y(X)\). | Strengthened Isabelle and Python companions for Theorem 1.6 and Proposition 1.3; Proposition 1.2 model checked to satisfy it already. | Strengthened countermodels formalized and tested |
-| P2-15 | Make strict nesting of the finite solution-space counterexample explicit. | Isabelle proves \\(S_n\\subset S_{n+1}\\) and strict cardinality growth; Python regression checks finite nesting and entropy/cardinality agreement. | Formalized and tested |
-| P2-16 | Prove the reciprocal entropy sequence converges to zero in Isabelle. | Lemma growing_entropy_tends_to_zero proves \\(E_n\\to0\\); Python retains exact rational epsilon witnesses. | Formalized and tested |
+| P2-15 | Make strict nesting of the finite solution-space counterexample explicit. | Isabelle proves \(S_n\subset S_{n+1}\) and strict cardinality growth; Python regression checks finite nesting and entropy/cardinality agreement. | Formalized and tested |
+| P2-16 | Prove the reciprocal entropy sequence converges to zero in Isabelle. | Lemma growing_entropy_tends_to_zero proves \(E_n\to0\); Python retains exact rational epsilon witnesses. | Formalized and tested |
 
 ## Implemented artifacts
 
