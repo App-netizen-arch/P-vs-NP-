@@ -554,7 +554,13 @@ lemma growing_solution_space_card_strictly_increasing:
 
 lemma growing_entropy_tends_to_zero:
   "(\<lambda>n. growing_entropy n) \<longlonglongrightarrow> (0::real)"
-  unfolding growing_entropy_closed_form
-  by (simp add: divide_inverse LIMSEQ_inverse_real_of_nat)
+proof -
+  have entropy_eq:
+    "(\<lambda>n. growing_entropy n) = (\<lambda>n. inverse (real (Suc n)))"
+    by (rule ext) (simp add: growing_entropy_closed_form)
+  show ?thesis
+    unfolding entropy_eq
+    by (rule LIMSEQ_inverse_real_of_nat)
+qed
 
 end
