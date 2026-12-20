@@ -1,6 +1,6 @@
 # Foundational Structural Claims — Phase 2
 
-**Status:** Complete for the declared abstract-semantic scope and CI-verified on `phase-2/independent-foundational-audit` (commit `1907dae100f4f667dccb061f9211037691058e39`, 68 tests, Isabelle2026); PR #6 remains open and unmerged for review.
+**Status:** Complete for the declared abstract-semantic scope on `phase-2/independent-foundational-audit`. Current PR head `6638b6c7586636cd2d659afaccb7efe4021071a4`; latest pull-request workflow [#406](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50619265356) passed on merge-ref `24f7aaf329e5ef6e9463451c97b756d2e9ff8fd9`, with 68 Python tests and the Isabelle2026 `P_vs_NP_Scaffold` session successful. PR #6 remains open and unmerged for review.
 
 ## Purpose
 
@@ -38,7 +38,7 @@ The problem-to-solution-space bridge is not entailed by the minimal abstract set
 
 ## Verification evidence
 
-Final same-head verification passed on `1907dae100f4f667dccb061f9211037691058e39`: Python compilation, Phase 0 source-manifest validation (7 sources, 10 crosswalk entries), **68 tests passed**, and Isabelle2026 session `P_vs_NP_Scaffold` passed ([workflow #401](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50618949281)). PR #6 remains open and unmerged.
+Latest pull-request validation passed for current PR head `6638b6c7586636cd2d659afaccb7efe4021071a4` in workflow [#406](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50619265356). The workflow tested merge-ref commit `24f7aaf329e5ef6e9463451c97b756d2e9ff8fd9` against base `a1c78bbae5a2106ec96be6b9c553bf74feff65f6`: Python compilation and source-manifest validation passed, **68 tests passed**, and Isabelle2026 session `P_vs_NP_Scaffold` completed successfully. PR #6 remains open and unmerged.
 
 ## Artifacts
 

@@ -1,7 +1,7 @@
 # Phase 2 — Proof-Obligation Ledger
 
 **Phase:** 2 — Foundational structural claims  
-**Status:** Complete for the declared abstract-semantic scope; final same-head CI passed on `1907dae100f4f667dccb061f9211037691058e39` (68 tests and Isabelle2026); PR #6 remains open and unmerged for review.  
+**Status:** Complete for the declared abstract-semantic scope. Current PR head `6638b6c7586636cd2d659afaccb7efe4021071a4`; latest pull-request workflow [#406](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50619265356) passed on merge-ref `24f7aaf329e5ef6e9463451c97b756d2e9ff8fd9` (base `a1c78bbae5a2106ec96be6b9c553bf74feff65f6`), with **68 tests** and Isabelle2026 successful. PR #6 remains open and unmerged for review.  
 **Primary source:** Theophilus Agama, *A Progress on the P vs NP Problem*, viXra:2412.0121 v1, printed pp. 2–4.  
 **Source PDF:** https://vixra.org/pdf/2412.0121v1.pdf
 
@@ -39,14 +39,14 @@ Phase 1 leaves \(P_Y(X)\) and \(S_Y(X)\) as abstract set-valued operators. Phase
 
 ## Verification completed
 
-The final full GitHub Actions workflow passed on the exact Phase 2 branch head:
+The latest pull-request GitHub Actions workflow passed for the current PR head and its merge ref:
 
-1. **Verified commit:** `1907dae100f4f667dccb061f9211037691058e39`.
+1. **Current PR head:** `6638b6c7586636cd2d659afaccb7efe4021071a4`; CI tested merge-ref commit `24f7aaf329e5ef6e9463451c97b756d2e9ff8fd9` against base `a1c78bbae5a2106ec96be6b9c553bf74feff65f6`.
 2. Python source compilation — passed.
 3. Phase 0 source-manifest validation — passed (7 sources and 10 crosswalk entries).
 4. Complete repository unit-test suite — **68 tests passed**, including the countermodel-inventory entry-point regression and finite-set nesting tests.
 5. Isabelle2026 session `P_vs_NP_Scaffold` — passed, including the explicit entropy-limit theorem.
-6. **CI run:** [#401 — success](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50618949281).
+6. **Latest CI run:** [#406 — success](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50619265356).
 7. PR #6 still has no formal review submissions or open review threads at this check; it remains open and unmerged.
 
 Phase 2 is complete for its declared abstract-semantic scope, with the operational-semantic qualifications below. PR #6 awaits human review; it has not been merged.

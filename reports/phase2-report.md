@@ -3,8 +3,8 @@
 **Date:** 20 December 2026  
 **Repository:** App-netizen-arch/P-vs-NP-  
 **Branch:** phase-2/independent-foundational-audit  
-**Verified commit:** `1907dae100f4f667dccb061f9211037691058e39`  
-**Status:** Phase 2 complete for the declared abstract-semantic scope; final Python and Isabelle2026 CI passed on this exact revision ([workflow #401](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50618949281)). PR #6 remains open and unmerged for review.
+**Current PR head:** `6638b6c7586636cd2d659afaccb7efe4021071a4`  
+**Status:** Phase 2 complete for the declared abstract-semantic scope. Latest pull-request workflow [#406](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50619265356) passed on merge-ref commit `24f7aaf329e5ef6e9463451c97b756d2e9ff8fd9`, combining current PR head `6638b6c7586636cd2d659afaccb7efe4021071a4` with base `a1c78bbae5a2106ec96be6b9c553bf74feff65f6`: 68 Python tests and the Isabelle2026 `P_vs_NP_Scaffold` session passed. PR #6 remains open and unmerged for review.
 
 ## Scope
 
@@ -43,7 +43,7 @@ The proof dependencies are now explicit separate predicates:
 
 ## Verification state
 
-The final same-head verification passed on `1907dae100f4f667dccb061f9211037691058e39`: Python source compilation, Phase 0 source-manifest validation (7 sources and 10 crosswalk entries), all **68 repository tests**, and the Isabelle2026 session `P_vs_NP_Scaffold`. The Python regression suite invokes the countermodel inventory script and tests finite-set strict nesting/cardinality agreement. Isabelle proves the entropy limit by identifying the model sequence with the library's reciprocal sequence. [GitHub Actions run #401 — success](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50618949281). PR #6 remains open and unmerged for review.
+The latest pull-request verification passed for current PR head `6638b6c7586636cd2d659afaccb7efe4021071a4` in workflow [#406](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50619265356). GitHub tested merge-ref commit `24f7aaf329e5ef6e9463451c97b756d2e9ff8fd9`, combining the PR head with base `a1c78bbae5a2106ec96be6b9c553bf74feff65f6`. Python source compilation and Phase 0 source-manifest validation passed; the complete repository suite reported **68 tests passed**; and the Isabelle2026 session `P_vs_NP_Scaffold` finished successfully. The Python regression suite invokes the countermodel inventory script and tests finite-set strict nesting/cardinality agreement. Isabelle proves the entropy limit by identifying the model sequence with the library's reciprocal sequence. PR #6 remains open and unmerged for review.
 
 ## Independent-review correction and interpretation boundary
 
@@ -76,13 +76,7 @@ The second review's Proposition 1.1 qualification is also addressed: strengthene
 
 The third review's entropy refinements are now complete in the formal theory: `growing_solution_space_strictly_nested`, `growing_solution_space_card_strictly_increasing`, and `growing_entropy_tends_to_zero` prove the requested properties of the same sequence. Two new ledger obligations (P2-15 and P2-16) track these results explicitly.
 
-The third review requested two entropy refinements. The Isabelle theory now proves
-\(S_n\subset S_{n+1}\), strict growth of \(|S_n|\), and
-\(E_n\to0\) for the same sequence \(S_n=\{0,\ldots,n\}\),
-\(E_n=1/(n+1)\). Python regression tests check the finite nesting and its
-cardinality/entropy correspondence. A positive strictly decreasing entropy
-therefore does not contradict the existence of an infinite sequence of
-strictly nested finite sets.
+
 
 
 ## Limitations

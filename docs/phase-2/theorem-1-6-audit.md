@@ -2,7 +2,7 @@
 
 **Primary source:** Theophilus Agama, *A Progress on the P vs NP Problem*, viXra:2412.0121 v1, printed p. 2.  
 **Source PDF:** https://vixra.org/pdf/2412.0121v1.pdf  
-**Status:** Source-faithful abstract-space formalization passed final same-head CI on `1907dae100f4f667dccb061f9211037691058e39`: 68 Python tests plus the Isabelle2026 `P_vs_NP_Scaffold` session ([workflow #401](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50618949281)); PR #6 remains open for review and unmerged.
+**Status:** Source-faithful abstract-space formalization. Current PR head `6638b6c7586636cd2d659afaccb7efe4021071a4`; latest pull-request validation [workflow #406](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50619265356) passed on merge-ref `24f7aaf329e5ef6e9463451c97b756d2e9ff8fd9`, including 68 Python tests and the Isabelle2026 `P_vs_NP_Scaffold` session. PR #6 remains open for review and unmerged.
 
 ## 1. Statement and Phase 1 vocabulary
 
