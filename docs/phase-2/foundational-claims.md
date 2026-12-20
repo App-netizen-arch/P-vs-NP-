@@ -1,6 +1,6 @@
 # Foundational Structural Claims — Phase 2
 
-**Status:** Complete for the declared abstract-semantic scope on `phase-2/independent-foundational-audit`. Current PR head `6638b6c7586636cd2d659afaccb7efe4021071a4`; latest pull-request workflow [#406](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50619265356) passed on merge-ref `24f7aaf329e5ef6e9463451c97b756d2e9ff8fd9`, with 68 Python tests and the Isabelle2026 `P_vs_NP_Scaffold` session successful. PR #6 remains open and unmerged for review.
+**Status:** Complete for the declared abstract-semantic scope on `phase-2/independent-foundational-audit`. The Phase 2 formal and Python implementation audited here is unchanged from `6638b6c7586636cd2d659afaccb7efe4021071a4`. The documentation/verification-record checkpoint `dc636caabdc81078ba9585db345824d25dac4d46` was checked by the latest completed pull-request workflow [#408](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50620367107), which passed on merge-ref `4ae7280818ce8c9f70430f8c713b56e9e3f139fe` (PR checkpoint against base `a1c78bbae5a2106ec96be6b9c553bf74feff65f6`): Python compilation, source-manifest validation, **68 repository tests**, and Isabelle2026 session `P_vs_NP_Scaffold` all passed. PR #6 remains open and unmerged.
 
 ## Purpose
 
@@ -38,7 +38,7 @@ The problem-to-solution-space bridge is not entailed by the minimal abstract set
 
 ## Verification evidence
 
-Latest pull-request validation passed for current PR head `6638b6c7586636cd2d659afaccb7efe4021071a4` in workflow [#406](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50619265356). The workflow tested merge-ref commit `24f7aaf329e5ef6e9463451c97b756d2e9ff8fd9` against base `a1c78bbae5a2106ec96be6b9c553bf74feff65f6`: Python compilation and source-manifest validation passed, **68 tests passed**, and Isabelle2026 session `P_vs_NP_Scaffold` completed successfully. PR #6 remains open and unmerged.
+The latest completed pull-request verification recorded here is workflow [#408](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50620367107). It checked documentation checkpoint `dc636caabdc81078ba9585db345824d25dac4d46` on merge-ref `4ae7280818ce8c9f70430f8c713b56e9e3f139fe` against base `a1c78bbae5a2106ec96be6b9c553bf74feff65f6`: Python compilation and source-manifest validation passed, **68 tests passed**, and Isabelle2026 session `P_vs_NP_Scaffold` completed successfully. PR #6 remains open and unmerged.
 
 ## Artifacts
 
