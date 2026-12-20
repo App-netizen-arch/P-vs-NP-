@@ -557,7 +557,7 @@ lemma growing_entropy_tends_to_zero:
 proof -
   have entropy_eq:
     "(\<lambda>n. growing_entropy n) = (\<lambda>n. inverse (real (Suc n)))"
-    by (rule ext) (simp add: growing_entropy_closed_form)
+    by (rule ext) (simp add: growing_entropy_closed_form divide_inverse)
   show ?thesis
     unfolding entropy_eq
     by (rule LIMSEQ_inverse_real_of_nat)
