@@ -27,7 +27,7 @@ The proof dependencies are now explicit separate predicates:
 2. Coverage does not follow from the abstract Phase 1 interface.
 3. The transition from a member of \(P_V(U)\) to the corresponding solution's membership in \(S_V(U)\) requires an extra bridge condition.
 4. The subsequent inclusion \(S_Y(X)\subseteq S_V(U)\) requires solution-space composition. A common solution in both sets is insufficient.
-5. A positive strictly decreasing sequence can approach zero. For the explicit construction (S_n=\{0,\ldots,n\}), (E_n=1/(n+1)), Isabelle now proves strict nesting, strict cardinality growth, positivity, strict decrease, and (E_n\to0); positivity and strict decrease do not produce the claimed contradiction.
+5. A positive strictly decreasing sequence can approach zero. For the explicit construction \(S_n=\{0,\ldots,n\}\), \(E_n=1/(n+1)\), Isabelle now proves strict nesting, strict cardinality growth, positivity, strict decrease, and \(E_n\to0\); positivity and strict decrease do not produce the claimed contradiction.
 6. Proposition 1.2 is not entailed by its displayed premises in the explicit abstract-space model, even with a coherent total subproblem order.
 7. Proposition 1.3 requires a further solvability condition.
 8. Proposition 1.4 follows under transitivity and antisymmetry; separate countermodels show that omitting either condition invalidates the implication.

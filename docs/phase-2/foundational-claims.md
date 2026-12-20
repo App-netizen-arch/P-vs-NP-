@@ -25,7 +25,7 @@ Reconstruct and test the foundational results used by the paper's later complexi
 - The implication from a problem-space member and a solving relation to solution-space membership is an independent bridge condition.
 - Even with that bridge, the claimed whole solution-space inclusion needs a further solution-space composition condition.
 - Common membership does not imply inclusion of entire sets.
-- Positive strictly decreasing entropy can converge to zero; Isabelle formally proves strict nesting and cardinality growth of (S_n=\{0,\ldots,n\}) together with (E_n=1/(n+1)\to0).
+- Positive strictly decreasing entropy can converge to zero; Isabelle formally proves strict nesting and cardinality growth of \(S_n=\{0,\ldots,n\}\) together with \(E_n=1/(n+1)\to0\).
 - Proposition 1.2 is not entailed by its displayed premises in the explicit abstract-space countermodel, even with a coherent total subproblem order.
 - Proposition 1.3 needs an additional solvability condition.
 - Proposition 1.4 follows under transitivity and antisymmetry; finite countermodels show why each law matters.
