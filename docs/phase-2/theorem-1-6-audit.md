@@ -103,7 +103,9 @@ Y\in P_V(U)\land solves(X,Y)\Longrightarrow X\in S_V(U).
 
 A finite abstract interpretation violates this bridge while respecting the Phase 1 types and subproblem invariant.
 
-**Classification:** A required proof obligation; not an axiom of the source-space interface.
+**Operational qualification:** An intended operational reading of Definition 1.3 may make the bridge valid if the construction of \(S_V(U)\) explicitly includes every solution of every required problem in \(P_V(U)\). Under that added semantic commitment, the bridge follows by definition. The present countermodel does not refute that enriched reading; it shows only that the bridge is not entailed by the Phase 1 abstract set-valued interface as formalized. The manuscript's wording does not uniquely settle whether this closure rule is intended, so it remains an explicit semantic dependency rather than a silently added axiom.
+
+**Classification:** Not derivable from the abstract interface alone; conditionally valid under the stated operational closure rule.
 
 ### P2-05 — Whole solution-space inclusion
 
@@ -137,9 +139,16 @@ E[S_n]=\frac{1}{n+1}.
 
 Every term is positive and \(E[S_{n+1}]<E[S_n]\). It can be made smaller than any prescribed positive rational.
 
-The Isabelle theory formalizes positivity and strict decrease. The Python checks use exact rational arithmetic.
+The Isabelle theory now proves all of the following for this same construction:
 
-**Classification:** Positivity and strict decrease alone do not yield a contradiction.
+- \(S_n\subset S_{n+1}\): the finite solution spaces are strictly nested;
+- \(|S_n|=n+1\): their finite cardinalities strictly increase;
+- \(E_n=1/(n+1)>0\) and \(E_{n+1}<E_n\);
+- \(E_n\to 0\) as \(n\to\infty\), via the explicit Isabelle limit lemma \(\texttt{growing\_entropy\_tends\_to\_zero}\).
+
+Python uses exact rational arithmetic and now checks the finite-set nesting and the cardinality/entropy correspondence in addition to the arbitrary-positive-rational epsilon bound.
+
+**Classification:** The proposed impossibility inference is false: strict nesting and positive strict decrease are compatible with entropy converging to zero.
 
 ### P2-08 — Entropy domain
 
@@ -189,6 +198,9 @@ that the manuscript's informal descriptions might intend.
 In particular:
 - the coverage, problem-to-solution-space bridge, and composition conditions
   are kept as distinct dependencies rather than silently assumed;
+- the bridge itself may follow under an operational reading of Definition 1.3
+  that closes \(S_V(U)\) under all solutions of required members of
+  \(P_V(U)\); this reading is not encoded by the abstract interface;
 - Proposition 1.3 follows if solvability of every induced problem-space member
   is made part of the membership semantics;
 - Proposition 1.2 follows under the corresponding problem-space composition

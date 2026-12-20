@@ -19,7 +19,7 @@ Phase 1 leaves \(P_Y(X)\) and \(S_Y(X)\) as abstract set-valued operators. Phase
 | P2-04 | Justify the problem-to-solution-space bridge. | Separate conditional \(Y\in P_V(U)\land solves(X,Y)\Rightarrow X\in S_V(U)\), plus a finite counterinterpretation. | Not a source axiom |
 | P2-05 | Justify inclusion \(S_Y(X)\subseteq S_V(U)\). | Separate solution-space composition condition and conditional inclusion lemma; finite common-member countermodel. | Not derivable from common membership |
 | P2-06 | Justify strict rather than non-strict inclusion. | Equal-set example; proper inclusion requires an additional witness. | Missing strictness premise |
-| P2-07 | Justify the entropy contradiction. | Isabelle positive strictly decreasing reciprocal sequence and exact rational Python checks. | Claimed impossibility false in this generality |
+| P2-07 | Justify the entropy contradiction. | Isabelle positivity, strict decrease, and convergence-to-zero theorem for the reciprocal sequence; exact rational Python checks. | Claimed impossibility false in this generality |
 | P2-08 | Specify finite/infinite entropy index domain. | Real reciprocal entropy requires a finite positive index under the ordinary interpretation. | Deferred to Phase 3 |
 | P2-09 | Audit Propositions 1.2 and 1.3. | Abstract-space countermodel to Prop. 1.2 with coherent total order and failed composition; unsolvable member for Prop. 1.3. | Countermodels formalized |
 | P2-10 | Audit Definition 1.7 and quotient/overlap consequences. | Mutual providing is symmetric; reflexivity/transitivity are extra assumptions. Quotient lemmas are conditional. | Conditional results formalized |
@@ -27,11 +27,13 @@ Phase 1 leaves \(P_Y(X)\) and \(S_Y(X)\) as abstract set-valued operators. Phase
 | P2-12 | Audit Theorem 1.11 under all-subproblems enumeration. | Total-order model where every subproblem has a maximal proper subproblem but no exhaustive descending enumeration exists. | Countermodel formalized |
 | P2-13 | Check the proof's proper-subproblem chain reading separately from all-subproblems enumeration. | Isabelle definition enumerates every proper subproblem with V as upper bound; the same total-order model has no such chain enumeration. | Countermodel formalized |
 | P2-14 | Test Phase 2 countermodels against earlier source Proposition 1.1, \(Solves(X,Y)\Rightarrow X\in S_Y(X)\). | Strengthened Isabelle and Python companions for Theorem 1.6 and Proposition 1.3; Proposition 1.2 model checked to satisfy it already. | Strengthened countermodels formalized and tested |
+| P2-15 | Make strict nesting of the finite solution-space counterexample explicit. | Isabelle proves \\(S_n\\subset S_{n+1}\\) and strict cardinality growth; Python regression checks finite nesting and entropy/cardinality agreement. | Formalized and tested |
+| P2-16 | Prove the reciprocal entropy sequence converges to zero in Isabelle. | Lemma growing_entropy_tends_to_zero proves \\(E_n\\to0\\); Python retains exact rational epsilon witnesses. | Formalized and tested |
 
 ## Implemented artifacts
 
 - Isabelle theories under formal/phase2/.
-- Finite abstract-space models and rational entropy arithmetic under python/phase2/.
+- Finite abstract-space models, the executable finite-set nesting example, and rational entropy arithmetic under python/phase2/.
 - Regression tests under python/tests/test_phase2_audit.py.
 - Source audits under docs/phase-2/.
 
@@ -55,6 +57,10 @@ Theorem 1.11 now has a separate formal predicate for the source proof's proper-s
 
 The second independent review identified that the earlier minimal-interface countermodels for Theorem 1.6 and Proposition 1.3 used empty solution spaces and therefore did not satisfy the source's earlier Proposition 1.1. The strengthened locale and companion models now impose \(Solves(X,Y)\Rightarrow X\in S_Y(X)\). They preserve the Theorem 1.6 failure, the bridge failure, and the unsolvable required-problem witness for Proposition 1.3. The Proposition 1.2 model is independently checked to satisfy Proposition 1.1 already.
 
+## Operational-semantic qualification
+
+The problem-to-solution-space bridge is not a consequence of the minimal abstract interface. If an operational interpretation of Definition 1.3 explicitly defines the outer solution space to contain every solution of every required problem in the outer problem space, then the bridge is valid under that stronger closure rule. The finite bridge countermodel is therefore a non-entailment result for the abstract interface, not a refutation of the operationally strengthened semantics.
+
 ## Mathematical boundary
 
-Finite interpretations refute only the specified implications under their stated semantics. They are not a proof or disproof of P=NP.
+Finite interpretations refute only the specified implications under their stated semantics. They are not a proof or disproof of P=NP. The entropy example also shows, by a formal strictly nested finite-set construction, that its positive reciprocal entropy can converge to zero.

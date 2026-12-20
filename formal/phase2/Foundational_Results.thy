@@ -537,4 +537,24 @@ proof -
     by (simp add: growing_entropy_closed_form divide_inverse)
 qed
 
+text \<open>
+The finite solution-space counterexample is not merely a positive decreasing
+entropy sequence. Its underlying finite sets are strictly nested, their
+cardinalities strictly increase, and the reciprocal entropy converges to zero.
+\<close>
+
+lemma growing_solution_space_strictly_nested:
+  "growing_solution_space n \<subset> growing_solution_space (Suc n)"
+  by (auto simp: growing_solution_space_def)
+
+lemma growing_solution_space_card_strictly_increasing:
+  "card (growing_solution_space n) <
+    card (growing_solution_space (Suc n))"
+  by (simp add: growing_solution_space_card)
+
+lemma growing_entropy_tends_to_zero:
+  "tendsto (\<lambda>n. growing_entropy n) sequentially (0::real)"
+  unfolding growing_entropy_closed_form
+  by (simp add: divide_inverse LIMSEQ_inverse_real_of_nat)
+
 end

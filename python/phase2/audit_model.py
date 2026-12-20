@@ -266,6 +266,13 @@ def equivalence_class(relation: Iterable[Pair], representative: str,
     return frozenset(x for x in carrier if (x, representative) in pairs)
 
 
+def growing_solution_space(index: int) -> FrozenSet[int]:
+    """The finite set S_index = {0, ..., index} used by the entropy model."""
+    if index < 0:
+        raise ValueError("the finite solution-space index must be nonnegative")
+    return frozenset(range(index + 1))
+
+
 def entropy_for_index(index: int) -> Fraction:
     if index <= 0:
         raise ValueError("the reciprocal entropy requires a positive index")

@@ -58,12 +58,29 @@ abstract-space contract; if induced-space membership itself includes actual
 solvability, the proposition follows conditionally. Proposition 1.2 is
 likewise separated from any stronger composition-closed interpretation.
 
+The problem-to-solution-space bridge has the same semantic boundary. If an
+operational interpretation of Definition 1.3 explicitly includes every
+solution of every required member of the outer problem space in the outer
+solution space, then the bridge follows under that closure rule. The current
+bridge countermodel establishes non-entailment only for the abstract Phase 1
+interface and must not be described as refuting this stronger operational
+reading.
+
 For Theorem 1.11, the Isabelle audit now checks both (i) enumeration of all
 subproblems and (ii) the proof's more literal proper-subproblem chain, with V
 as the upper bound. The same total-order countermodel defeats both
 enumeration readings.
 
 The second review's Proposition 1.1 qualification is also addressed: strengthened Isabelle and Python companions add the source's self-membership condition while preserving the Theorem 1.6 and Proposition 1.3 counterexamples. Proposition 1.2 is tested to satisfy that condition already.
+
+The third review requested two entropy refinements. The Isabelle theory now proves
+\(S_n\subset S_{n+1}\), strict growth of \(|S_n|\), and
+\(E_n\to0\) for the same sequence \(S_n=\{0,\ldots,n\}\),
+\(E_n=1/(n+1)\). Python regression tests check the finite nesting and its
+cardinality/entropy correspondence. A positive strictly decreasing entropy
+therefore does not contradict the existence of an infinite sequence of
+strictly nested finite sets.
+
 
 ## Limitations
 

@@ -13,6 +13,7 @@ from phase2.audit_model import (  # noqa: E402
     FiniteRelation,
     entropy_for_index,
     entropy_index_below,
+    growing_solution_space,
     enumerate_two_problem_space_interpretations,
     equivalence_class,
     mutual_providing,
@@ -233,6 +234,21 @@ class CountermodelInventoryTests(unittest.TestCase):
 
 
 class EntropyAndEnumerationTests(unittest.TestCase):
+    def test_growing_solution_spaces_are_finite_and_strictly_nested(self):
+        for index in range(20):
+            current = growing_solution_space(index)
+            following = growing_solution_space(index + 1)
+            self.assertEqual(len(current), index + 1)
+            self.assertTrue(current < following)
+            self.assertEqual(
+                entropy_for_index(index + 1),
+                Fraction(1, len(current)),
+            )
+
+    def test_growing_solution_space_rejects_negative_index(self):
+        with self.assertRaises(ValueError):
+            growing_solution_space(-1)
+
     def test_reciprocal_entropy_requires_positive_index(self):
         self.assertEqual(entropy_for_index(4), Fraction(1, 4))
         with self.assertRaises(ValueError):
