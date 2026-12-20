@@ -1,6 +1,6 @@
 # Foundational Structural Claims — Phase 2
 
-**Status:** Complete and CI-verified on `phase-2/independent-foundational-audit`; PR #6 remains open and unmerged for review.
+**Status:** Complete for the declared abstract-semantic scope and CI-verified on `phase-2/independent-foundational-audit` (commit `1907dae100f4f667dccb061f9211037691058e39`, 68 tests, Isabelle2026); PR #6 remains open and unmerged for review.
 
 ## Purpose
 
@@ -25,12 +25,20 @@ Reconstruct and test the foundational results used by the paper's later complexi
 - The implication from a problem-space member and a solving relation to solution-space membership is an independent bridge condition.
 - Even with that bridge, the claimed whole solution-space inclusion needs a further solution-space composition condition.
 - Common membership does not imply inclusion of entire sets.
-- Positive strictly decreasing entropy can converge to zero.
+- Positive strictly decreasing entropy can converge to zero; Isabelle formally proves strict nesting and cardinality growth of (S_n=\{0,\ldots,n\}) together with (E_n=1/(n+1)\to0).
 - Proposition 1.2 is not entailed by its displayed premises in the explicit abstract-space countermodel, even with a coherent total subproblem order.
 - Proposition 1.3 needs an additional solvability condition.
 - Proposition 1.4 follows under transitivity and antisymmetry; finite countermodels show why each law matters.
 - Theorem 1.11 has a total-order countermodel under the source-shaped exhaustive-sequence definition of regularity.
 - Mutual providing is symmetric but not automatically reflexive or transitive. Quotient and overlap claims are conditional.
+
+## Operational-semantics boundary
+
+The problem-to-solution-space bridge is not entailed by the minimal abstract set-valued interface. Under an operational reading of Definition 1.3 that closes the outer solution space under every solution of each required problem, the bridge follows by that stronger closure rule. The bridge countermodel is therefore a non-entailment witness for the abstract interface, not a refutation of that operational interpretation. Proposition 1.3 carries the analogous solvability qualification. These boundaries are part of the Phase 2 result and must remain explicit downstream.
+
+## Verification evidence
+
+Final same-head verification passed on `1907dae100f4f667dccb061f9211037691058e39`: Python compilation, Phase 0 source-manifest validation (7 sources, 10 crosswalk entries), **68 tests passed**, and Isabelle2026 session `P_vs_NP_Scaffold` passed ([workflow #401](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50618949281)). PR #6 remains open and unmerged.
 
 ## Artifacts
 

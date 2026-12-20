@@ -1,7 +1,7 @@
 # Phase 2 — Proof-Obligation Ledger
 
 **Phase:** 2 — Foundational structural claims  
-**Status:** Complete and CI-verified on `phase-2/independent-foundational-audit`; PR #6 remains open and unmerged for review.  
+**Status:** Complete for the declared abstract-semantic scope; final same-head CI passed on `1907dae100f4f667dccb061f9211037691058e39` (68 tests and Isabelle2026); PR #6 remains open and unmerged for review.  
 **Primary source:** Theophilus Agama, *A Progress on the P vs NP Problem*, viXra:2412.0121 v1, printed pp. 2–4.  
 **Source PDF:** https://vixra.org/pdf/2412.0121v1.pdf
 
@@ -39,15 +39,17 @@ Phase 1 leaves \(P_Y(X)\) and \(S_Y(X)\) as abstract set-valued operators. Phase
 
 ## Verification completed
 
-The latest full GitHub Actions workflow passed on the Phase 2 correction branch:
+The final full GitHub Actions workflow passed on the exact Phase 2 branch head:
 
-1. Python source compilation — passed.
-2. Phase 0 source-manifest validation — passed (7 sources and 10 crosswalk entries).
-3. Complete repository unit-test suite — **66 tests passed**, including the countermodel-inventory entry-point regression.
-4. Isabelle2026 session `P_vs_NP_Scaffold` — passed.
-5. Final PR diff review — 16 changed files, with no open review threads at the time of review.
+1. **Verified commit:** `1907dae100f4f667dccb061f9211037691058e39`.
+2. Python source compilation — passed.
+3. Phase 0 source-manifest validation — passed (7 sources and 10 crosswalk entries).
+4. Complete repository unit-test suite — **68 tests passed**, including the countermodel-inventory entry-point regression and finite-set nesting tests.
+5. Isabelle2026 session `P_vs_NP_Scaffold` — passed, including the explicit entropy-limit theorem.
+6. **CI run:** [#401 — success](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50618949281).
+7. PR #6 still has no formal review submissions or open review threads at this check; it remains open and unmerged.
 
-The Phase 2 implementation is complete and verified on its branch. PR #6 is still open and unmerged for review.
+Phase 2 is complete for its declared abstract-semantic scope, with the operational-semantic qualifications below. PR #6 awaits human review; it has not been merged.
 
 ## Independent-review correction
 
@@ -59,7 +61,7 @@ The second independent review identified that the earlier minimal-interface coun
 
 ## Operational-semantic qualification
 
-The problem-to-solution-space bridge is not a consequence of the minimal abstract interface. If an operational interpretation of Definition 1.3 explicitly defines the outer solution space to contain every solution of every required problem in the outer problem space, then the bridge is valid under that stronger closure rule. The finite bridge countermodel is therefore a non-entailment result for the abstract interface, not a refutation of the operationally strengthened semantics.
+The problem-to-solution-space bridge is not a consequence of the minimal abstract interface. If an operational interpretation of Definition 1.3 explicitly defines the outer solution space to contain every solution of every required problem in the outer problem space, then the bridge is valid under that stronger closure rule. The finite bridge countermodel is therefore a non-entailment result for the abstract interface, not a refutation of the operationally strengthened semantics. This qualification is part of the phase's result and limits the completion claim to the formalized abstract interface; it must be retained in any publication or downstream phase.
 
 ## Mathematical boundary
 

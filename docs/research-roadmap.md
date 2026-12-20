@@ -30,20 +30,20 @@ Phase 1 deliberately leaves \(P_Y(X)\) and \(S_Y(X)\) as abstract set-valued ope
 
 ## Phase 2 — Foundational structural claims
 
-**Status:** implementation and verification complete on `phase-2/independent-foundational-audit`, tracked by PR #6; branch CI passed and the PR remains unmerged for review.
+**Status:** complete for the declared abstract-semantic audit scope on `phase-2/independent-foundational-audit`, tracked by PR #6. Final verification passed on commit `1907dae100f4f667dccb061f9211037691058e39` in [workflow #401](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50618949281); PR #6 remains open and unmerged for review. Stronger operational interpretations are recorded as qualifications, not treated as refuted.
 
 Current scope:
 - Theorem 1.6 and its existential logical negation;
 - coverage, problem-to-solution-space bridge, and solution-space composition as distinct obligations;
 - companion countermodels strengthened by earlier Proposition 1.1, \(Solves(X,Y)\Rightarrow X\in S_Y(X)\);
-- the entropy sequence and finite-index domain;
+- the entropy sequence, strict nesting of its finite solution spaces, cardinality growth, and formal convergence to zero; the separate infinite-index/domain question remains for Phase 3;
 - abstract-space countermodels for Propositions 1.2 and 1.3;
 - reducibility and irreducibility, Proposition 1.4 under explicit transitivity and antisymmetry;
 - a total-order countermodel to Theorem 1.11 under both all-subproblems enumeration and the proof's proper-subproblem-chain reading (with V as upper bound);
 - mutual-providing equivalence and quotient/overlap results under explicit equivalence axioms;
 - Python finite models, exact rational entropy checks, and exhaustive enumeration of 16 tiny abstract problem-space assignments.
 
-The source-fidelity refactor preserves the Phase 1 abstract operators. The verified branch passed Python compilation, source-manifest validation, all 66 repository tests, and the Isabelle2026 full-session build. The formal theories and countermodels were independently reviewed against the stated definitions. The review found no failed proof or broken countermodel; it required a sharper distinction between non-entailment under the abstract interface and refutation of stronger operational readings. This is now stated claim by claim, including the conditional solvability reading of Proposition 1.3. A second review also identified an earlier-source dependency (Proposition 1.1); strengthened Theorem 1.6 and Proposition 1.3 countermodels now satisfy that self-membership proposition, and Proposition 1.2 is tested against it. The regression suite also executes the finite-countermodel inventory script. PR #6 remains open and unmerged.
+The source-fidelity refactor preserves the Phase 1 abstract operators. Final same-head CI passed on `1907dae100f4f667dccb061f9211037691058e39`: Python compilation, source-manifest validation (7 sources and 10 crosswalk entries), **68 repository tests**, and the Isabelle2026 full-session build `P_vs_NP_Scaffold` ([workflow #401](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50618949281)). The formal theories and countermodels were independently reviewed against the stated definitions. The reviews require a sharp distinction between non-entailment under the abstract interface and refutation of stronger operational readings. This is stated claim by claim, including Proposition 1.3's conditional solvability reading and the corresponding operational qualification for the problem-to-solution-space bridge. The strengthened Theorem 1.6 and Proposition 1.3 companion countermodels satisfy earlier Proposition 1.1; Proposition 1.2 is tested against it. The entropy counterexample now formally proves strict nesting, strict cardinality growth, and convergence of the reciprocal entropy to zero. The regression suite also executes the finite-countermodel inventory script. PR #6 remains open and unmerged.
 
 Detailed source analyses:
 - docs/phase-2/theorem-1-6-audit.md
@@ -77,4 +77,4 @@ A phase requires inspected source material, Isabelle build evidence where formal
 
 ## Current status
 
-Phase 0 is complete and merged. Phase 1 is complete as a source-boundary audit. Phase 2 implementation and verification are complete on its branch; PR #6 awaits review and merge. Phases 3–7 have not started. No result for P versus NP is claimed.
+Phase 0 is complete and merged. Phase 1 is complete as a source-boundary audit. Phase 2 is complete for the declared abstract-semantic scope and verified on its branch; PR #6 awaits review and merge. Its operational-semantic limits are explicit. Phases 3–7 have not started. No result for P versus NP is claimed.

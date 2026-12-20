@@ -1,9 +1,10 @@
 # Phase 2 — Foundational Structural Audit (Implementation Report)
 
-**Date:** 18 December 2026  
+**Date:** 20 December 2026  
 **Repository:** App-netizen-arch/P-vs-NP-  
 **Branch:** phase-2/independent-foundational-audit  
-**Status:** Phase 2 implementation and independent audit complete; Python and Isabelle2026 CI passed on the verified branch revision. PR #6 remains open and unmerged for review.
+**Verified commit:** `1907dae100f4f667dccb061f9211037691058e39`  
+**Status:** Phase 2 complete for the declared abstract-semantic scope; final Python and Isabelle2026 CI passed on this exact revision ([workflow #401](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50618949281)). PR #6 remains open and unmerged for review.
 
 ## Scope
 
@@ -26,7 +27,7 @@ The proof dependencies are now explicit separate predicates:
 2. Coverage does not follow from the abstract Phase 1 interface.
 3. The transition from a member of \(P_V(U)\) to the corresponding solution's membership in \(S_V(U)\) requires an extra bridge condition.
 4. The subsequent inclusion \(S_Y(X)\subseteq S_V(U)\) requires solution-space composition. A common solution in both sets is insufficient.
-5. A positive strictly decreasing sequence can approach zero; positivity and strict decrease do not produce the claimed contradiction.
+5. A positive strictly decreasing sequence can approach zero. For the explicit construction (S_n=\{0,\ldots,n\}), (E_n=1/(n+1)), Isabelle now proves strict nesting, strict cardinality growth, positivity, strict decrease, and (E_n\to0); positivity and strict decrease do not produce the claimed contradiction.
 6. Proposition 1.2 is not entailed by its displayed premises in the explicit abstract-space model, even with a coherent total subproblem order.
 7. Proposition 1.3 requires a further solvability condition.
 8. Proposition 1.4 follows under transitivity and antisymmetry; separate countermodels show that omitting either condition invalidates the implication.
@@ -42,7 +43,7 @@ The proof dependencies are now explicit separate predicates:
 
 ## Verification state
 
-The latest full verification passed: Python source compilation, Phase 0 source-manifest validation (7 sources and 10 crosswalk entries), all **66 repository tests**, and the Isabelle2026 session `P_vs_NP_Scaffold`. The Python regression suite also invokes the countermodel inventory script, checking the new Proposition 1.1 companions through the reproducibility entry point. PR #6 remains open and unmerged for review.
+The final same-head verification passed on `1907dae100f4f667dccb061f9211037691058e39`: Python source compilation, Phase 0 source-manifest validation (7 sources and 10 crosswalk entries), all **68 repository tests**, and the Isabelle2026 session `P_vs_NP_Scaffold`. The Python regression suite invokes the countermodel inventory script and tests finite-set strict nesting/cardinality agreement. Isabelle proves the entropy limit by identifying the model sequence with the library's reciprocal sequence. [GitHub Actions run #401 — success](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50618949281). PR #6 remains open and unmerged for review.
 
 ## Independent-review correction and interpretation boundary
 
@@ -72,6 +73,8 @@ as the upper bound. The same total-order countermodel defeats both
 enumeration readings.
 
 The second review's Proposition 1.1 qualification is also addressed: strengthened Isabelle and Python companions add the source's self-membership condition while preserving the Theorem 1.6 and Proposition 1.3 counterexamples. Proposition 1.2 is tested to satisfy that condition already.
+
+The third review's entropy refinements are now complete in the formal theory: `growing_solution_space_strictly_nested`, `growing_solution_space_card_strictly_increasing`, and `growing_entropy_tends_to_zero` prove the requested properties of the same sequence. Two new ledger obligations (P2-15 and P2-16) track these results explicitly.
 
 The third review requested two entropy refinements. The Isabelle theory now proves
 \(S_n\subset S_{n+1}\), strict growth of \(|S_n|\), and
