@@ -1,12 +1,28 @@
-"""Scaffold placeholder: model_enumeration (2).
+"""Exhaustive enumeration of tiny abstract problem-space assignments."""
+from __future__ import annotations
 
-Implement after inspecting the exact source definitions and recording
-the corresponding proof obligations. Finite experiments are not general proofs.
-"""
+from pathlib import Path
+import sys
 
-def run():
-    """Run this model or experiment; implementation pending."""
-    raise NotImplementedError("model_enumeration is a scaffold placeholder.")
+PYTHON_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PYTHON_ROOT))
+
+from phase2.audit_model import enumerate_two_problem_space_interpretations  # noqa: E402
+
+
+def run() -> list[dict[str, object]]:
+    models = enumerate_two_problem_space_interpretations()
+    return [
+        {
+            "problem_spaces": sorted(model.problem_spaces),
+            "theorem_1_6": model.theorem_1_6_holds(),
+            "coverage": model.solved_problem_coverage_holds(),
+            "problem_to_solution_space_bridge": model.problem_to_solution_space_bridge_holds(),
+        }
+        for model in models
+    ]
+
 
 if __name__ == "__main__":
-    run()
+    for index, model in enumerate(run()):
+        print(index, model)
