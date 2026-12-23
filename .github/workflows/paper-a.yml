@@ -1,4 +1,4 @@
-name: Build Paper-A PDF
+name: Build Paper-A PDF and source-code supplement
 
 on:
   push:
@@ -12,10 +12,12 @@ on:
   workflow_dispatch:
 
 jobs:
-  build-pdf:
+  build-paper-a:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Verify and package version-pinned source code
+        run: python papers/Paper-A/build_code_supplement.py
       - name: Install TeX Live
         run: |
           sudo apt-get update
@@ -30,4 +32,10 @@ jobs:
         with:
           name: Paper-A-PDF
           path: papers/Paper-A/main.pdf
+          if-no-files-found: error
+      - name: Upload Paper-A source-code supplement
+        uses: actions/upload-artifact@v4
+        with:
+          name: Paper-A-Code-Supplement
+          path: papers/Paper-A/Paper-A-Code-Supplement.zip
           if-no-files-found: error
