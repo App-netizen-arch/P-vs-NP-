@@ -5,7 +5,7 @@
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{booktabs,tabularx,longtable,array}
 \usepackage{enumitem,fancyhdr,hyperref,xurl,csquotes}
-\hypersetup{colorlinks=false,pdfborder={0 0 0},pdftitle={Paper-A: A Formal and Computational Audit of the Foundational Semantics and Structural Claims in a Proposed P versus NP Argument},pdfauthor={P-vs-NP Independent Audit Project},pdfsubject={Consolidated audit of Phases 0--2}}
+\hypersetup{colorlinks=false,pdfborder={0 0 0},pdftitle={Paper-A: A Formal and Computational Audit of the Foundational Semantics and Structural Claims in a Proposed P versus NP Argument},pdfauthor={P-vs-NP Independent Audit Project},pdfsubject={Consolidated audit of Phases 0--2 with version-pinned source-code supplement}}
 \setlength{\parskip}{0.45em}\setlength{\parindent}{1.2em}
 \setlist[itemize]{leftmargin=1.6em,itemsep=0.2em,topsep=0.3em}
 \setlist[enumerate]{leftmargin=1.8em,itemsep=0.2em,topsep=0.3em}
@@ -19,14 +19,14 @@
 \newcommand{\Pspace}[2]{P_{#1}(#2)}\newcommand{\Sspace}[2]{S_{#1}(#2)}
 \newcommand{\Entropy}{\mathcal{E}}\newcommand{\Nat}{\mathbb{N}}\newcommand{\Proper}{\mathrel{\subsetneq}}
 \newcommand{\PhaseTwoHead}{\texttt{6638b6c7\allowbreak 586636cd\allowbreak 2d659afaccb7\allowbreak efe4021071a4}}
-\newcommand{\PaperCheckpoint}{\texttt{cebd9988\allowbreak 16571d1c\allowbreak 4079f903\allowbreak 722a1ac8\allowbreak b6da4ff8}}
+\newcommand{\PaperCheckpoint}{\texttt{cebd9988\allowbreak 16571d1c\allowbreak 4079f903\allowbreak 722a1ac8\allowbreak b6da4ff8}}\n\newcommand{\CodeBaseline}{\texttt{6638b6c7\allowbreak 586636cd\allowbreak 2d659afaccb7\allowbreak efe4021071a4}}
 \title{\textbf{Paper-A: A Formal and Computational Audit of the Foundational Semantics and Structural Claims in a Proposed P versus NP Argument}\\[0.6em]\large An independent reconstruction and verification of Phases 0--2}
 \author{P-vs-NP Independent Audit Project\\\small Repository: \url{https://github.com/App-netizen-arch/P-vs-NP-}}
-\date{20 December 2026\\[0.4em]\small Working-paper draft 0.1 --- prepared for independent review}
+\date{23 December 2026\\[0.4em]\small Working-paper draft 0.2 --- version-pinned source-code supplement}
 \begin{document}
 \maketitle
 \begin{center}
-\fbox{\parbox{0.91\textwidth}{\small\textbf{Status and scope.} This is a consolidated working-paper draft of the repository's Phases 0--2. It is not a proof of $P=NP$ or $P\ne NP$. Phase 2 is complete for its declared abstract-semantic scope on a separate, open pull request; it is not yet merged into \texttt{main}. This draft consolidates the currently recorded results and is itself subject to a further independent audit.}}
+\fbox{\parbox{0.91\textwidth}{\small\textbf{Status and scope.} This is a consolidated working-paper draft of the repository's Phases 0--2. It is not a proof of $P=NP$ or $P\ne NP$. Phase 2 is complete for its declared abstract-semantic scope and was merged into \texttt{main} through PR \#6 on 20 December 2026. This draft includes a version-pinned supplementary source-code manifest and remains subject to further independent review.}}
 \end{center}
 \begin{abstract}
 This paper presents a source-faithful reconstruction and formal audit of the foundational semantics and structural claims in Theophilus Agama's manuscript \emph{A Progress on the P vs NP Problem} (viXra:2412.0121 v1). The work consolidates three stages of an independent research audit: source recovery and provenance (Phase 0), a typed semantic model (Phase 1), and an Isabelle/HOL and Python examination of foundational structural claims (Phase 2). The manuscript under study asserts $P=NP$; the present paper does not assess the complete complexity-theoretic argument and makes no such conclusion.
@@ -35,7 +35,7 @@ The source audit records the identity, version, page structure, and documentary 
 
 The Phase 2 audit examines Theorem 1.6, Propositions 1.2--1.4, Theorem 1.11, equivalence and quotient constructions, and the entropy argument. It separates the existential negation of a universal statement from a stronger global nonmembership assumption; isolates coverage, a problem-to-solution-space bridge, and composition conditions as distinct dependencies; and constructs finite countermodels under the declared abstract semantics. Strengthened companion models are checked against the earlier Proposition 1.1. Proposition 1.4 is proved conditionally under transitivity and antisymmetry, while quotient results are conditional on an equivalence relation. For the sequence $S_n=\{0,\ldots,n\}$ and $E_n=1/(n+1)$, Isabelle proves strict nesting, strict cardinality growth, positivity, strict decrease, and convergence to zero. Thus positivity and strict decrease alone do not yield the asserted entropy impossibility.
 
-The computational record includes a successful Isabelle2026 session and 68 passing Python tests on the documented Phase 2 pull-request validation. All countermodel conclusions are restricted to their explicit formal interfaces and premises; stronger operational readings of the source are not ruled out. The findings establish a reproducible audit of the opening foundations, not a resolution of the P versus NP problem.
+The computational record includes a successful Isabelle2026 session and 68 passing Python tests on the Phase 2 pull-request validation (workflow \#410). PR \#6 was subsequently merged into \texttt{main}. The supplementary code manifest pins the principal Phase 0--2 Isabelle theories, Python models, tests, and source manifest to their Git blob SHA-1 identifiers at implementation revision \CodeBaseline. All countermodel conclusions remain restricted to their explicit formal interfaces and premises; stronger operational readings of the source are not ruled out. The findings establish a reproducible audit of the opening foundations, not a resolution of the P versus NP problem.
 \end{abstract}
 \noindent\textbf{Keywords:} P versus NP; formal verification; Isabelle/HOL; mathematical semantics; finite countermodels; induced problem spaces; entropy; reproducibility.
 \noindent\textbf{Mathematics Subject Classification (2020):} 03B35, 68Q15, 68Q17.
@@ -333,14 +333,39 @@ The Python implementation includes finite abstract-space models, exhaustive enum
 The Phase 2 pull-request workflow reported 68 tests passing. The latest checked PR workflow at the time this draft was assembled is run \#410, which completed successfully for documentation checkpoint \PaperCheckpoint. The run built the Isabelle2026 session and reported 68 Python tests. The formal Phase 2 implementation audited is at \PhaseTwoHead; subsequent commits in the paper branch are documentation or manuscript additions and do not alter that implementation.
 
 \subsection{Reproduction commands}
-From a clean checkout of the Phase 2 branch, the documented checks are:
+The audited implementation baseline is commit \CodeBaseline. The associated pull-request validation workflow \#410 completed successfully, reporting 68 passing Python tests and a successful Isabelle2026 session. PR \#6 was merged into \texttt{main} on 20 December 2026. The following commands reproduce the Phase 0--2 checks from a clean checkout of the implementation baseline:
 \begin{verbatim}
+git clone https://github.com/App-netizen-arch/P-vs-NP-.git
+cd P-vs-NP-
+git checkout 6638b6c7586636cd2d659afaccb7efe4021071a4
 python -m compileall -q python
 python python/validate_source_manifest.py sources/source-manifest.json
 python -m unittest discover -s python/tests -v
 isabelle build -D formal P_vs_NP_Scaffold
 \end{verbatim}
-For exact reproducibility, the reviewer should check out the Phase 2 implementation revision cited above and then inspect the verification-record commit and its GitHub Actions run. The branch is separate from \texttt{main} until PR \#6 is merged.
+A separate Paper-A source-code package is generated from the repository checkout by:
+\begin{verbatim}
+python papers/Paper-A/build_code_supplement.py
+\end{verbatim}
+The package builder verifies every listed file against the Git blob SHA-1 in \path{papers/Paper-A/code-manifest.json} before creating the ZIP archive. The manifest is pinned to the Phase 2 implementation baseline; a future code change requires a new reviewed manifest rather than silently changing the code associated with this draft.
+
+\subsection{Version-pinned supplementary source code}
+The machine-executable source is maintained in the repository's \path{formal/} and \path{python/} directories rather than duplicated as large listings in this manuscript. The accompanying \path{Paper-A-Code-Supplement.zip} contains the selected source files, the exact-hash manifest, and instructions. Its build script is part of this manuscript branch, and the GitHub Actions workflow builds and uploads it alongside the PDF.
+
+\small
+\begin{longtable}{p{0.12\textwidth}p{0.39\textwidth}p{0.37\textwidth}}
+\toprule
+\textbf{Stage} & \textbf{Isabelle/HOL and data} & \textbf{Python implementation and tests}\\
+\midrule
+0 & \path{formal/phase0/Phase0\_Provenance.thy}; \path{formal/ROOT}; \path{sources/source-manifest.json} & \path{python/validate\_source\_manifest.py}\\
+1 & \path{formal/phase1/Problem\_Model.thy}; \path{Solution\_Model.thy}; \path{Subproblem\_Relation.thy}; \path{Induced\_Spaces.thy}; \path{Decision\_Language\_Model.thy}; \path{Decision\_Language\_Bridge.thy}; \path{Source\_Semantics\_Boundary.thy}; \path{Phase1\_Countermodels.thy} & \path{python/phase1/decision\_languages.py}; \path{python/tests/test\_phase1\_semantics.py}\\
+2 & \path{formal/phase2/Foundational\_Results.thy}; \path{Reducibility.thy}; \path{Regularity.thy}; \path{Separability.thy}; \path{Quotient\_Spaces.thy} & \path{python/phase2/audit\_model.py}; \path{model\_enumeration.py}; \path{countermodels.py}; \path{python/tests/test\_phase2\_audit.py}\\
+\bottomrule
+\end{longtable}
+\normalsize
+Each entry in the JSON manifest records its path, phase, role, and Git blob SHA-1. The baseline repository commit is \CodeBaseline; the manifest can be checked independently without relying on a PDF viewer. The code archive is a convenience supplement, not a replacement for the full repository checkout: the complete test suite and Isabelle session should be run from the full tree at the stated revision.
+
+The Phase 3--6 theory files currently present in the Isabelle session are initial placeholders, not completed formalizations. They are intentionally excluded from this Phase 0--2 supplement and are not cited as evidence for any conclusion in this paper.
 
 \section{Discussion}
 The Phases 0--2 results reveal a distinction between formal consistency and source interpretation. Typed interfaces prevent category errors and expose where the source's prose does not determine unique mathematical operators. Countermodels then test whether particular conclusions follow from the chosen interface. Some source claims require additional assumptions; other inferences, such as the impossibility of a positive strictly decreasing reciprocal entropy sequence, fail under straightforward real-valued constructions.
@@ -360,7 +385,7 @@ The present paper has the following limitations:
 \item Finite countermodels are scoped to their exact formal interfaces and premises.
 \item The target manuscript's cited supporting works have not all been independently audited mathematically in Phases 0--2.
 \item Phase 3 (complexity definitions and aggregate sums), Phase 4 (resource-bounded NP verifier bridge), Phase 5 (topology, maps, compactness, and isotopes), Phase 6 (the complete inference chain), and Phase 7 (independent reproduction) remain to be completed.
-\item Phase 2 is recorded on a separate open pull request and is not yet merged into \texttt{main}.
+\item Phase 2 was merged into \texttt{main} through PR \#6 on 20 December 2026; this paper's mathematical scope remains limited to the declared abstract-semantic audit.
 \end{enumerate}
 
 \section{Conclusion}
@@ -404,7 +429,7 @@ The revisions relevant to reproduction are listed separately below. The Phase 2 
 \item Later documentation/status checkpoint tested by PR workflow \#410: \PaperCheckpoint.
 \item Latest pull-request validation: \url{https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50620629542}.
 \end{itemize}
-The latest checked workflow passed with 68 Python tests and the Isabelle2026 session. Phase 2 PR \#6 remains open and unmerged.
+The checked PR workflow \#410 passed with 68 Python tests and the Isabelle2026 session. PR \#6 was subsequently merged into \texttt{main}; the audited implementation baseline remains \CodeBaseline.
 
 \section{Primary source locator}
 Agama's target manuscript is available at \url{https://vixra.org/pdf/2412.0121v1.pdf}. The repository copy is \texttt{docs/papers/pvsnp.pdf}. The Phase 0 source register records the manuscript metadata and the supporting bibliography as it appeared in the target.
