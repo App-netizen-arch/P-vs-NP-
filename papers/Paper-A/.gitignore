@@ -1,4 +1,4 @@
-# LaTeX build artifacts
+# LaTeX build and generated supplement artifacts
 main.aux
 main.fdb_latexmk
 main.fls
@@ -6,3 +6,4 @@ main.log
 main.out
 main.toc
 main.pdf
+Paper-A-Code-Supplement.zip
