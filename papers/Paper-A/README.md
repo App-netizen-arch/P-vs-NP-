@@ -2,7 +2,7 @@
 
 **Title:** A Formal and Computational Audit of the Foundational Semantics and Structural Claims in a Proposed P versus NP Argument
 
-Paper-A consolidates Phases 0–2 of the App-netizen-arch/P-vs-NP- research project. Draft 0.2 adds a version-pinned source-code supplement and automated source-integrity check.
+Paper-A consolidates Phases 0–2 of the App-netizen-arch/P-vs-NP- research project. Draft 0.2 adds a version-pinned code supplement and automated source-integrity checks.
 
 ## Status
 
@@ -19,6 +19,7 @@ Paper-A consolidates Phases 0–2 of the App-netizen-arch/P-vs-NP- research proj
 - `code-manifest.json` — exact Git blob SHA-1 pins for the principal Phase 0–2 Isabelle theories, Python models, tests, and source manifest.
 - `build_code_supplement.py` — verifies the pinned source files and builds the companion ZIP.
 - `CODE_SUPPLEMENT_README.md` — instructions included in the ZIP.
+- `tests/test_code_supplement.py` — regression tests for hash verification, path safety, and deterministic archive creation.
 - `README.md` — this file.
 
 ## Build the PDF
@@ -31,17 +32,20 @@ pdflatex -interaction=nonstopmode -halt-on-error main.tex
 pdflatex -interaction=nonstopmode -halt-on-error main.tex
 ```
 
-## Verify and package the code
+## Verify the code supplement
 
 Run from the repository root:
 
 ```bash
+python -m unittest discover -s papers/Paper-A/tests -v
 python papers/Paper-A/build_code_supplement.py
 ```
 
-The builder verifies the exact Git blob SHA-1 of every file in `code-manifest.json` before creating `papers/Paper-A/Paper-A-Code-Supplement.zip`. The archive contains the selected Phase 0–2 sources, manifest, and reproduction instructions. For a complete run of the Python tests and Isabelle session, clone the entire repository and check out the code baseline above.
+The tests exercise the supplement builder's Git-blob hashing, manifest rejection cases, repository path restrictions, and deterministic ZIP output. The builder then verifies the exact Git blob SHA-1 of every file in `code-manifest.json` before creating `papers/Paper-A/Paper-A-Code-Supplement.zip`.
 
-GitHub Actions builds both deliverables:
+The manifest is pinned to the Phase 0–2 implementation baseline. The tests above verify packaging integrity; the underlying mathematical results are represented in the Isabelle theories and research Python tests listed in the manifest. For a complete run of the Python tests and Isabelle session, clone the entire repository and check out the code baseline above.
+
+GitHub Actions builds both deliverables and runs the supplement-builder tests:
 - `Paper-A-PDF`
 - `Paper-A-Code-Supplement`
 
