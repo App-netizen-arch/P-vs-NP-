@@ -17,7 +17,7 @@ SHA1_PATTERN = re.compile(r"^[0-9a-f]{40}$")
 
 def git_blob_sha1(data: bytes) -> str:
     """Return the SHA-1 object ID Git assigns to a blob containing data."""
-    header = f"blob {len(data)}\\0".encode("ascii")
+    header = b"blob " + str(len(data)).encode("ascii") + bytes([0])
     return hashlib.sha1(header + data).hexdigest()
 
 
