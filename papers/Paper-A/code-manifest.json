@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "paper": "Paper-A",
+  "paper_draft": "0.2",
+  "scope": "Phases 0–2 only",
+  "source_revision": "6638b6c7586636cd2d659afaccb7efe4021071a4",
+  "verification": {
+    "workflow": "Phase 2 pull-request validation #410",
+    "url": "https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50620629542",
+    "result": "success",
+    "evidence": "68 Python tests passed; Isabelle2026 session P_vs_NP_Scaffold passed."
+  },
+  "files": [
+    {
+      "phase": "0",
+      "role": "Isabelle session",
+      "path": "formal/ROOT",
+      "git_blob_sha1": "9fc4fb91597efcbfe525f8e968faafa64fc52fef"
+    },
+    {
+      "phase": "0",
+      "role": "Isabelle theory",
+      "path": "formal/phase0/Phase0_Provenance.thy",
+      "git_blob_sha1": "053c37383e3fada187354e658c6ee7ffc2b0cfec"
+    },
+    {
+      "phase": "0",
+      "role": "Source manifest",
+      "path": "sources/source-manifest.json",
+      "git_blob_sha1": "577b73534bb1663ef54ff5c21c29f705948dc007"
+    },
+    {
+      "phase": "0",
+      "role": "Python validator",
+      "path": "python/validate_source_manifest.py",
+      "git_blob_sha1": "57dbc3e572b3242897b194fff724897a972131c7"
+    },
+    {
+      "phase": "1",
+      "role": "Isabelle theory",
+      "path": "formal/phase1/Problem_Model.thy",
+      "git_blob_sha1": "0f5da8840584113e1707dfb0323ebd53909d6096"
+    },
+    {
+      "phase": "1",
+      "role": "Isabelle theory",
+      "path": "formal/phase1/Solution_Model.thy",
+      "git_blob_sha1": "fead1c384e48ae9c6fb84d497016305b4f932d6f"
+    },
+    {
+      "phase": "1",
+      "role": "Isabelle theory",
+      "path": "formal/phase1/Subproblem_Relation.thy",
+      "git_blob_sha1": "9a4811b679de84932389177e2c37ea064f6a4407"
+    },
+    {
+      "phase": "1",
+      "role": "Isabelle theory",
+      "path": "formal/phase1/Induced_Spaces.thy",
+      "git_blob_sha1": "f6c1489d66354db257df31e37010731a35954950"
+    },
+    {
+      "phase": "1",
+      "role": "Isabelle theory",
+      "path": "formal/phase1/Decision_Language_Model.thy",
+      "git_blob_sha1": "b7664eab1de8b6706f8b3ab207d37d4ea5f9d093"
+    },
+    {
+      "phase": "1",
+      "role": "Isabelle theory",
+      "path": "formal/phase1/Decision_Language_Bridge.thy",
+      "git_blob_sha1": "5d362451c621e47de01a39ff84fded38966fff89"
+    },
+    {
+      "phase": "1",
+      "role": "Isabelle theory",
+      "path": "formal/phase1/Source_Semantics_Boundary.thy",
+      "git_blob_sha1": "5cb64b0867b73815367a842e88fe8215083b1aa3"
+    },
+    {
+      "phase": "1",
+      "role": "Isabelle theory",
+      "path": "formal/phase1/Phase1_Countermodels.thy",
+      "git_blob_sha1": "788fd5005e7e4b7c74f6a7e49bf4c59575302546"
+    },
+    {
+      "phase": "1",
+      "role": "Python model",
+      "path": "python/phase1/decision_languages.py",
+      "git_blob_sha1": "97b71cfe178d8f2fe864bbc57a7eee95a76e761d"
+    },
+    {
+      "phase": "1",
+      "role": "Python tests",
+      "path": "python/tests/test_phase1_semantics.py",
+      "git_blob_sha1": "e3ff624c7788988bd14294026ea6846bab5e6c73"
+    },
+    {
+      "phase": "2",
+      "role": "Isabelle theory",
+      "path": "formal/phase2/Foundational_Results.thy",
+      "git_blob_sha1": "5dfeeb66697bdc0ba74584b873948fed7a585e8a"
+    },
+    {
+      "phase": "2",
+      "role": "Isabelle theory",
+      "path": "formal/phase2/Reducibility.thy",
+      "git_blob_sha1": "7c297352020466a57b3d0adcacc60f6a6ec81329"
+    },
+    {
+      "phase": "2",
+      "role": "Isabelle theory",
+      "path": "formal/phase2/Regularity.thy",
+      "git_blob_sha1": "384dd77764b75fbce77da40b86d29155a3ebef8e"
+    },
+    {
+      "phase": "2",
+      "role": "Isabelle theory",
+      "path": "formal/phase2/Separability.thy",
+      "git_blob_sha1": "8974f1c4c4716ee70c8eeb330e3ea36795c8948d"
+    },
+    {
+      "phase": "2",
+      "role": "Isabelle theory",
+      "path": "formal/phase2/Quotient_Spaces.thy",
+      "git_blob_sha1": "c831cecc388363207018edf7040deb285e4d0b62"
+    },
+    {
+      "phase": "2",
+      "role": "Python model",
+      "path": "python/phase2/audit_model.py",
+      "git_blob_sha1": "c67308bb2b3fcfba67d8463610e5ed33b7b18b69"
+    },
+    {
+      "phase": "2",
+      "role": "Python model",
+      "path": "python/phase2/model_enumeration.py",
+      "git_blob_sha1": "8d631b9046c8a3cc7ec7b5b56044cc3b27b13d94"
+    },
+    {
+      "phase": "2",
+      "role": "Python model",
+      "path": "python/phase2/countermodels.py",
+      "git_blob_sha1": "b44a9fbd390ac59749b921f93da76c527d20990b"
+    },
+    {
+      "phase": "2",
+      "role": "Python tests",
+      "path": "python/tests/test_phase2_audit.py",
+      "git_blob_sha1": "d8815337a034670a96bc642ab239c96427821d9b"
+    }
+  ]
+}
