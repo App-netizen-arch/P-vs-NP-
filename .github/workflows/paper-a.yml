@@ -16,6 +16,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Test source-supplement builder
+        run: python -m unittest discover -s papers/Paper-A/tests -v
       - name: Verify and package version-pinned source code
         run: python papers/Paper-A/build_code_supplement.py
       - name: Install TeX Live
