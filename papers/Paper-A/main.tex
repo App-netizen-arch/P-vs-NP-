@@ -1,0 +1,461 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,longtable,array}
+\usepackage{enumitem,fancyhdr,hyperref,xurl,csquotes}
+\hypersetup{colorlinks=false,pdfborder={0 0 0},pdftitle={Paper-A: A Formal and Computational Audit of the Foundational Semantics and Structural Claims in a Proposed P versus NP Argument},pdfauthor={P-vs-NP Independent Audit Project},pdfsubject={Consolidated audit of Phases 0--2 with version-pinned source-code supplement}}
+\setlength{\parskip}{0.45em}\setlength{\parindent}{1.2em}
+\setlist[itemize]{leftmargin=1.6em,itemsep=0.2em,topsep=0.3em}
+\setlist[enumerate]{leftmargin=1.8em,itemsep=0.2em,topsep=0.3em}
+\renewcommand{\arraystretch}{1.15}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Paper-A --- Phases 0--2}\fancyhead[R]{\small Independent mathematical audit}\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Prob}{\mathsf{Prob}}\newcommand{\Sol}{\mathsf{Sol}}\newcommand{\Solves}{\mathsf{Solves}}
+\newcommand{\Pspace}[2]{P_{#1}(#2)}\newcommand{\Sspace}[2]{S_{#1}(#2)}
+\newcommand{\Entropy}{\mathcal{E}}\newcommand{\Nat}{\mathbb{N}}\newcommand{\Proper}{\mathrel{\subsetneq}}
+\newcommand{\PhaseTwoHead}{\texttt{6638b6c7\allowbreak 586636cd\allowbreak 2d659afaccb7\allowbreak efe4021071a4}}
+\newcommand{\PaperCheckpoint}{\texttt{cebd9988\allowbreak 16571d1c\allowbreak 4079f903\allowbreak 722a1ac8\allowbreak b6da4ff8}}
+\newcommand{\CodeBaseline}{\texttt{6638b6c7\allowbreak 586636cd\allowbreak 2d659afaccb7\allowbreak efe4021071a4}}
+\title{\textbf{Paper-A: A Formal and Computational Audit of the Foundational Semantics and Structural Claims in a Proposed P versus NP Argument}\\[0.6em]\large An independent reconstruction and verification of Phases 0--2}
+\author{P-vs-NP Independent Audit Project\\\small Repository: \url{https://github.com/App-netizen-arch/P-vs-NP-}}
+\date{23 December 2026\\[0.4em]\small Working-paper draft 0.2 --- version-pinned source-code supplement}
+\begin{document}
+\maketitle
+\begin{center}
+\fbox{\parbox{0.91\textwidth}{\small\textbf{Status and scope.} This is a consolidated working-paper draft of the repository's Phases 0--2. It is not a proof of $P=NP$ or $P\ne NP$. Phase 2 is complete for its declared abstract-semantic scope and was merged into \texttt{main} through PR \#6 on 20 December 2026. This draft includes a version-pinned supplementary source-code manifest and remains subject to further independent review.}}
+\end{center}
+\begin{abstract}
+This paper presents a source-faithful reconstruction and formal audit of the foundational semantics and structural claims in Theophilus Agama's manuscript \emph{A Progress on the P vs NP Problem} (viXra:2412.0121 v1). The work consolidates three stages of an independent research audit: source recovery and provenance (Phase 0), a typed semantic model (Phase 1), and an Isabelle/HOL and Python examination of foundational structural claims (Phase 2). The manuscript under study asserts $P=NP$; the present paper does not assess the complete complexity-theoretic argument and makes no such conclusion.
+
+The source audit records the identity, version, page structure, and documentary limits of the target manuscript. The semantic reconstruction separates abstract problems, solutions, the solving relation, subproblem relations, induced problem spaces, and induced solution spaces. It identifies a central under-specification: the source gives natural-language descriptions of induced-space membership but does not provide unique operational membership predicates. A conditional bridge to decision languages and certificates is formalized, while polynomial certificate and verifier bounds remain unproved.
+
+The Phase 2 audit examines Theorem 1.6, Propositions 1.2--1.4, Theorem 1.11, equivalence and quotient constructions, and the entropy argument. It separates the existential negation of a universal statement from a stronger global nonmembership assumption; isolates coverage, a problem-to-solution-space bridge, and composition conditions as distinct dependencies; and constructs finite countermodels under the declared abstract semantics. Strengthened companion models are checked against the earlier Proposition 1.1. Proposition 1.4 is proved conditionally under transitivity and antisymmetry, while quotient results are conditional on an equivalence relation. For the sequence $S_n=\{0,\ldots,n\}$ and $E_n=1/(n+1)$, Isabelle proves strict nesting, strict cardinality growth, positivity, strict decrease, and convergence to zero. Thus positivity and strict decrease alone do not yield the asserted entropy impossibility.
+
+The computational record includes a successful Isabelle2026 session and 68 passing Python tests on the Phase 2 pull-request validation (workflow \#410). PR \#6 was subsequently merged into \texttt{main}. The supplementary code manifest pins the principal Phase 0--2 Isabelle theories, Python models, tests, and source manifest to their Git blob SHA-1 identifiers at implementation revision \CodeBaseline. All countermodel conclusions remain restricted to their explicit formal interfaces and premises; stronger operational readings of the source are not ruled out. The findings establish a reproducible audit of the opening foundations, not a resolution of the P versus NP problem.
+\end{abstract}
+\noindent\textbf{Keywords:} P versus NP; formal verification; Isabelle/HOL; mathematical semantics; finite countermodels; induced problem spaces; entropy; reproducibility.
+\noindent\textbf{Mathematics Subject Classification (2020):} 03B35, 68Q15, 68Q17.
+\tableofcontents\newpage
+
+\section{Introduction}
+The P versus NP problem asks whether every decision problem whose positive instances admit polynomially verifiable certificates also admits a deterministic polynomial-time decision algorithm. The target manuscript studied here proposes a solution through an abstract theory of problems and solution spaces, including an entropy construction, complexity quantities, and maps described as isotopes \cite{Agama2024}. Its abstract explicitly claims that it establishes $P=NP$.
+
+A claim of this scope requires every semantic and mathematical transition to be justified. In particular, abstract problem-theoretic objects must be related precisely to encoded decision instances, certificates, verification algorithms, and resource bounds. Structural statements about induced sets, subproblems, or mappings cannot be treated as standard complexity statements merely because the manuscript calls a cardinality a complexity or calls a quantity a time complexity.
+
+The purpose of this paper is limited and preliminary. It consolidates an independent audit of Phases 0--2 of the repository \url{https://github.com/App-netizen-arch/P-vs-NP-}. Phase 0 establishes which source is being examined. Phase 1 gives a typed semantic interface and records what the source leaves undefined. Phase 2 formalizes and tests selected foundational claims on printed pages 2--4 of the target, while also checking the earlier Proposition 1.1 on printed page 1.
+
+The research question is not whether one can add assumptions that make the author's conclusions true. It is whether the stated definitions and premises, faithfully represented, entail the conclusions claimed in the relevant arguments. When a result follows only after an additional assumption, the assumption is stated. When a finite countermodel exists, the conclusion is restricted to the interface and premises that the model satisfies.
+
+\subsection{Contributions and limits}
+The consolidated contributions are:
+\begin{enumerate}
+\item a documentary record of the target manuscript's identity, version, page locations, and bibliographic limits;
+\item a typed separation of abstract problems and solutions, together with explicit but unresolved membership predicates for induced spaces;
+\item a conditional representation schema connecting abstract solving to encoded language membership and certificate verification;
+\item formal analyses of the logic and dependencies in Theorem 1.6 and finite non-entailment witnesses for selected structural claims;
+\item conditional results for order-theoretic and quotient statements; and
+\item a machine-checked entropy sequence showing that a positive, strictly decreasing reciprocal sequence can converge to zero while its underlying finite sets are strictly nested.
+\end{enumerate}
+No result in this paper establishes or refutes $P=NP$. The audit does not yet cover the full resolution/verification complexity argument, the NP verifier resource-bound construction, the topology and isotope machinery, or the final inference chain. Those matters are assigned to later research phases.
+
+\section{Method and standards of evidence}
+The audit uses three complementary methods. First, the primary source is inspected directly, including its rendered pages and version metadata. Second, source statements are represented in Isabelle/HOL with explicit types, quantifiers, and assumptions. Third, Python finite models and regression tests are used to construct and inspect counterexamples on finite domains.
+
+The methods have different evidential force. A successful Isabelle build establishes that the encoded propositions and proofs are accepted by the specified proof assistant and session. It does not show that the formalization captures every intended meaning of informal prose. A finite Python test can verify a chosen finite instance or find a counterexample; it cannot establish an unrestricted or asymptotic theorem. The paper therefore distinguishes the source statement, the formal interpretation, added assumptions, and the scope of each conclusion.
+
+\subsection{Classification vocabulary}
+\begin{description}[style=nextline,leftmargin=2.2cm]
+\item[Formalized] A mathematical statement is represented in the proof development.
+\item[Proved] The stated conclusion follows in Isabelle from the explicitly listed assumptions.
+\item[Conditionally proved] The conclusion is proved only after additional hypotheses are supplied.
+\item[Non-entailment witness] A model satisfies the declared assumptions but violates the proposed conclusion.
+\item[Source limitation] The source does not specify enough semantics or data to instantiate the desired construction without further assumptions.
+\item[Not investigated here] The claim lies outside the Phases 0--2 scope.
+\end{description}
+A non-entailment witness is not automatically a refutation of every stronger operational reading of the source's natural-language definitions. This distinction is especially important for the bridge from a required problem to membership in an outer solution space and for the solvability of induced problem-space members.
+
+\section{Phase 0: source recovery and provenance}
+\subsection{Identification of the target}
+The primary source is Theophilus Agama, \emph{A Progress on the P vs NP Problem}, viXra:2412.0121 v1. The manuscript is dated 19 December 2024 on its title page and contains 13 pages. The archive record displays a submission timestamp of 20 December 2024. The repository source register identifies the manuscript's local copy as \texttt{docs/papers/pvsnp.pdf}, with a recorded size of 258,073 bytes and Git blob SHA-1 \texttt{34f5175925567035d2ab0930e9c6ce47773f8b2e} \cite{Phase0Register}.
+
+The nearby identifier viXra:2412.0103 is not the target. It is a different work titled \emph{Problem Theory}, with a different length and archive history. Phase 0 records this disambiguation because the two identifiers were initially confused in the research scaffold. The target record examined for this audit lists v1; no later version of the target was identified in the inspected record at the time of source recovery.
+
+The target is hosted as a preprint on viXra. The source register does not establish a journal publication or peer-review status for it. The cited papers in the target's bibliography are recorded as bibliographic sources only; their mathematical content is not validated by the source-identity audit.
+
+\subsection{Version and document comparison}
+A version comparison was also made for the related 2022 work \emph{On the theory of problems and their solution spaces}. Its viXra record has v1 and v2. The inspected v1 uses earlier wording involving \enquote{all sub-problems} and states a self-membership formula whose element is described as a solution while the containing set is described as a set of problems. The later v2 changes the problem-space wording and the membership statement. The 2023 restatement and the 2024 target use the later \enquote{all problems to be solved} wording. These records are not conflated: the target cites the DOI v1 record, while the existence of a later viXra replacement does not prove which version the target's author intended to rely on \cite{Agama2022DOI,Agama2022viXra,Agama2023}.
+
+The repository record reports matching 13-page extracted text for the local PDF and the viXra v1 PDF. This supports a content-level match of extracted text. It does not establish byte-for-byte identity between the PDF files.
+
+\subsection{Source crosswalk}
+The source crosswalk records, among other items, Definition 1.1 and Proposition 1.1 on printed page 1; Definitions 1.4--1.5, Theorem 1.6, and Definition 1.7 on printed page 2; Propositions 1.2--1.4 and Definitions 1.8--1.10 on printed page 3; and Theorem 1.11 on printed page 4. These page locators were checked against rendered pages of the 13-page manuscript.
+
+\subsection{Phase 0 conclusion}
+Phase 0 closes documentary obligations concerning primary-source identity, disambiguation, version history, bibliography traceability, repository snapshot identity, PDF location, page crosswalk, manifest validation, and reproducible provenance checks. It proves no mathematical theorem. Its role is to ensure that all later claims refer to the same manuscript and the same source locations.
+
+\section{Phase 1: formal semantic reconstruction}
+\subsection{Types and primitive relations}
+Let $\Prob$ be a type of abstract problems and $\Sol$ a distinct type of abstract solutions. The source relation is represented by
+\[
+  \Solves : \Sol\times\Prob\longrightarrow\{\mathsf{true},\mathsf{false}\},
+\]
+where $\Solves(x,y)$ means that solution $x$ solves problem $y$. A subproblem relation is represented by
+\[
+  \preceq\;\subseteq\Prob\times\Prob,
+\]
+where $v\preceq y$ means that $v$ is a subproblem of $y$ in the source's stated direction. Properness additionally requires $v\ne y$.
+
+The induced spaces have different codomains:
+\[
+  \Pspace{y}{x}\subseteq\Prob,
+  \qquad
+  \Sspace{y}{x}\subseteq\Sol.
+\]
+This type distinction prevents a problem from being silently identified with a solution. The two induced spaces are represented as set-valued operators or, equivalently, through explicit membership predicates. The source's prose does not uniquely determine those predicates.
+
+\subsection{Unspecified membership semantics}
+The target describes $P_Y(X)$ as the collection of problems that must be solved to provide solution $X$ to problem $Y$. It describes $S_Y(X)$ through solutions to problems \enquote{obtained} as a result of providing $X$ for $Y$. The source does not give an operational test determining exactly which problems are required or which problems are obtained. Nor does it specify the quantifiers or transfer witness behind the phrase that providing a solution to one problem \enquote{furnishes} a solution to a subproblem.
+
+The formal development therefore exposes these missing semantics rather than supplying a unique construction. One conditional representation is
+\[
+  v\in P_Y(X)\quad\Longleftrightarrow\quad
+  \mathsf{required\_for}(v,Y,X),
+\]
+and another is
+\[
+  t\in S_Y(X)\quad\Longleftrightarrow\quad
+  \exists v\;\bigl(\mathsf{obtained}(Y,X,v)\land\Solves(t,v)\bigr).
+\]
+These formulas make the missing predicates visible. They do not define them from the target's prose.
+
+In particular,
+\[
+  Y\in P_Y(X)\quad\Longleftrightarrow\quad
+  \mathsf{required\_for}(Y,Y,X),
+\]
+while
+\[
+  X\in S_Y(X)\quad\Longleftrightarrow\quad
+  \exists v\;\bigl(\mathsf{obtained}(Y,X,v)\land\Solves(X,v)\bigr).
+\]
+Thus Proposition 1.1 follows from the second construction if the original problem $Y$ is among the obtained problems. That membership condition is a semantic commitment; it is not hidden inside the generic typed interface.
+
+A provisional invariant that every member of $P_Y(X)$ is a subproblem of $Y$ is separately identified as a refinement assumption in the Phase 1 record. It is not treated as an unconditional theorem of the 2024 wording. Phase 2 uses the explicitly declared abstract interface and records this membership-to-subproblem condition as part of that interface.
+
+\subsection{Cardinality is not algorithmic time}
+The target's Definitions 1.2 and 1.4 define quantities by the number of elements in induced problem and solution spaces. These are cardinalities. They are not, by themselves, running-time functions of an encoded input length. For finite spaces, the formalization can assign a natural-number cardinality. For empty or infinite solution spaces, the reciprocal entropy requires additional domain conventions. In ordinary real arithmetic,
+\[
+  \Entropy(S)=\frac{1}{|S|}
+\]
+is only defined for a finite, nonempty $S$. The target does not define an extended-real or cardinal-arithmetic interpretation for infinite $|S|$.
+
+\subsection{Conditional bridge to decision languages}
+A conventional decision problem is represented by a language $L\subseteq\Sigma^*$, where $\Sigma$ is a finite alphabet. A verifier has the form
+\[
+  V:\Sigma^*\times\Sigma^*\to\{0,1\},
+\]
+and semantic certificate correctness is expressed by
+\[
+  x\in L\quad\Longleftrightarrow\quad
+  \exists w\;V(x,w)=1.
+\]
+The Phase 1 Isabelle locale gives a conditional schema connecting the abstract framework to this model. It requires, at minimum, encodings of abstract problems and solutions, agreement of the verifier with the source solving relation on encoded pairs, completeness of the source-solution encoding for verifier witnesses, and an exact correspondence between language membership and source solvability.
+
+These assumptions are not supplied by the target manuscript. Moreover, semantic exactness alone does not establish that certificates have polynomial length or that the verifier runs in polynomial time. Those resource bounds are essential for an NP result and remain open beyond Phase 1.
+
+\subsection{Phase 1 conclusion}
+Phase 1 establishes a typed and auditable boundary between the source vocabulary and conventional decision-language vocabulary. It identifies exactly where membership semantics and representation data are missing. It does not establish that the induced spaces are uniquely determined, that the abstract solution objects are certificates, or that an NP verifier has polynomial resource bounds.
+
+\section{Phase 2: audit of foundational structural claims}
+Phase 2 preserves the abstract set-valued spaces of Phase 1. It does not repair the source by defining new required/obtained relations. The audit formalizes dependencies as separate predicates and uses finite interpretations to test whether the stated implications follow from the declared interface.
+
+\subsection{Theorem 1.6: quantifiers and logical negation}
+The source states Theorem 1.6 as
+\begin{equation}\label{eq:t16}
+  \forall Y\in\Prob\;\forall X\in\Sol,\qquad
+  \Solves(X,Y)\Longrightarrow Y\in P_Y(X).
+\end{equation}
+Its exact logical negation is
+\begin{equation}\label{eq:t16neg}
+  \exists Y\in\Prob\;\exists X\in\Sol,\qquad
+  \Solves(X,Y)\land Y\notin P_Y(X).
+\end{equation}
+The negation is existential. It does not assert that every solved pair fails self-membership. The formal audit keeps this negation separate from the stronger global-nonmembership premise used in the source's contradiction argument.
+
+\subsection{Dependencies in the source proof}
+The proof on printed page 2 uses several logically distinct transitions. It assumes a failure of self-membership; asserts that every solved problem is covered by some induced problem space; moves from $Y\in P_V(U)$ and $\Solves(X,Y)$ to $X\in S_V(U)$; infers an inclusion of entire solution spaces; iterates this reasoning to create a nested chain; and concludes that a positive strictly decreasing entropy sequence is impossible.
+
+The audit represents the required dependencies separately. First, solved-problem coverage is the condition
+\[
+  \forall Y\;\Bigl[(\exists X\;\Solves(X,Y))\Rightarrow
+  \exists V,U\;(\Solves(U,V)\land Y\in P_V(U))\Bigr].
+\]
+Second, the problem-to-solution-space bridge is
+\[
+  Y\in P_V(U)\land\Solves(X,Y)
+  \Longrightarrow X\in S_V(U).
+\]
+Third, whole-space inclusion requires a composition rule such as
+\[
+  X\in S_V(U)\land\Solves(X,Y)\land Z\in S_Y(X)
+  \Longrightarrow Z\in S_V(U).
+\]
+Neither a common element nor the self-membership assertion alone implies this inclusion. Strict inclusion further requires a witness in the larger set that is absent from the smaller set.
+
+\subsection{Proposition 1.1 strengthened companion models}
+The target's Proposition 1.1 on printed page 1 states
+\begin{equation}\label{eq:p11}
+  \Solves(X,Y)\Longrightarrow X\in S_Y(X).
+\end{equation}
+The original minimal-interface countermodels with empty solution-space operators do not satisfy this earlier proposition. They are retained only as baseline witnesses for the weaker base interface. The Phase 2 theory adds a strengthened locale requiring (\ref{eq:p11}) and supplies companion finite models.
+
+For the Theorem 1.6 companion, the solved pairs are $(x_A,A)$ and $(x_B,B)$, and
+\[
+  S_A(x_A)=\{x_A\},\qquad S_B(x_B)=\{x_B\}.
+\]
+The relation includes $A\preceq B$. The outer problem-space assignment includes
+\[
+  A\in P_B(x_B),\qquad B\in P_B(x_B),
+\]
+while
+\[
+  A\notin P_A(x_A).
+\]
+Consequently, coverage and Proposition 1.1 can both hold while Theorem 1.6 fails at $(x_A,A)$. The bridge also fails at the outer pair: $A\in P_B(x_B)$ and $\Solves(x_A,A)$, but $x_A\notin S_B(x_B)$.
+
+For the Proposition 1.3 companion, the outer solved pair is $(u,V)$, with
+\[
+  S_V(u)=\{u\},\qquad Y\in P_V(u),
+\]
+but no solution solves $Y$. This model satisfies Proposition 1.1 for the solved outer pair while preserving an unsolvable member of the induced problem space. The Proposition 1.2 model described below also satisfies Proposition 1.1 for all its solved pairs.
+
+\subsection{Proposition 1.2: problem-space inclusion}
+The source's Proposition 1.2 states that if $X\in S_V(U)$, $Y\in P_V(U)$, and $X$ solves $Y$, then
+\[
+  P_Y(X)\subsetneq P_V(U).
+\]
+The finite model uses problems $A,B,C$, solutions $x_A,x_B,x_C$, and solved pairs $(x_A,A)$, $(x_B,B)$, $(x_C,C)$. Its subproblem relation is the total order
+\[
+  C\preceq A\preceq B.
+\]
+The relevant spaces are
+\[
+  P_A(x_A)=\{A,C\},\qquad P_B(x_B)=\{A,B\},
+\]
+and
+\[
+  S_A(x_A)=\{x_A,x_C\},\qquad S_B(x_B)=\{x_A,x_B\}.
+\]
+The displayed premises hold with $V=B$, $U=x_B$, $Y=A$, and $X=x_A$: in particular $x_A\in S_B(x_B)$, $A\in P_B(x_B)$, and $x_A$ solves $A$. Nevertheless,
+\[
+  P_A(x_A)\nsubseteq P_B(x_B),
+\]
+because $C$ belongs to the left-hand set and not the right-hand set. The model also satisfies Proposition 1.1 for each of its three solved pairs. It shows non-entailment under the abstract interface, not under every stronger composition-closed interpretation.
+
+A related solution-space assignment shows why common membership does not imply whole-space inclusion: $x_A$ belongs to both $S_A(x_A)$ and $S_B(x_B)$, while $x_C$ belongs to $S_A(x_A)$ but not $S_B(x_B)$.
+
+\subsection{Proposition 1.3: solvability of induced problems}
+The source asserts that if $V$ has solution $U$ and $Y\in P_V(U)$, then $Y$ has a solution. The strengthened companion model above has $\Solves(u,V)$ and $Y\in P_V(u)$, but no solution $x$ with $\Solves(x,Y)$. It is a non-entailment witness for the minimal abstract interface even when Proposition 1.1 is imposed.
+
+The operational boundary is important. If membership in $P_V(U)$ is defined to mean that the member is actually solved in constructing $U$, then Proposition 1.3 follows by that stronger semantic rule. The source's informal phrase \enquote{all problems to be solved} may be read operationally in this way. The audit therefore does not claim to refute that enriched reading; it shows that the bare abstract set-valued interface does not encode it.
+
+\subsection{Proposition 1.4: minimal subproblem implies reducibility}
+The source argues that the existence of a minimal proper subproblem of $V$ makes $V$ reducible. The formal proof establishes this implication under transitivity and antisymmetry of the subproblem relation. In outline, if a minimal proper subproblem $Y$ had a proper subproblem $Z$, transitivity would make $Z$ a proper subproblem of $V$; minimality would yield $Y\preceq Z$; and antisymmetry together with $Z\preceq Y$ would force $Y=Z$, contradicting properness.
+
+Neither transitivity nor antisymmetry is stated as an axiom in the source definition. Separate finite countermodels in Isabelle omit one of these laws at a time and exhibit a minimal proper subproblem that still has a proper subproblem. Therefore the result is conditional, not derived from the unaxiomatized relation.
+
+\subsection{Theorem 1.11: maximal proper subproblems and regularity}
+The source defines regularity through a sequence of all subproblems arranged in a descending chain. Its proof of Theorem 1.11 repeatedly selects maximal proper subproblems. The formal audit checks two readings: enumeration of all subproblems (including the root under reflexivity), and enumeration of proper subproblems only, with the original problem as upper bound.
+
+The countermodel is a total order with a root and two infinite descending tails. The root is above every element of both tails; each tail descends by one step; and every element of the second tail lies below every element of the first. Every element has a maximal proper subproblem. Nevertheless, no non-increasing sequence can enumerate all proper subproblems: once the sequence reaches the first element of the second tail, every later term must lie below it, so no later first-tail element can occur. Infinitely many first-tail elements would have to occur in the finite prefix preceding that point, which is impossible.
+
+The same model defeats both explicit enumeration readings. The result is a countermodel to those formalized definitions, not to an unspecified stronger notion of regularity.
+
+\subsection{Equivalence and quotient constructions}
+Definition 1.7 defines mutual provision. If $R(x,y)$ means that $x$ provides a solution to $y$, the induced relation is
+\[
+  x\approx y\quad\Longleftrightarrow\quad R(x,y)\land R(y,x).
+\]
+This relation is symmetric without additional assumptions. Reflexivity requires $R(x,x)$, and transitivity requires further properties of $R$. Finite countermodels show that neither property follows merely from mutual provision.
+
+The Isabelle quotient theory proves the standard conclusions conditionally when $\approx$ is an equivalence relation: representatives belong to their own classes; equivalent representatives have equal classes; overlapping classes are equal; distinct classes are disjoint; and the classes cover the carrier. These are valid conditional quotient results, not unconditional consequences of Definition 1.7 as stated.
+
+\section{Entropy analysis}
+\subsection{The source inference}
+Theorem 1.6 uses strict embeddings of solution spaces to infer a positive strictly decreasing sequence of reciprocal indices and then declares such a sequence impossible. A positive strictly decreasing real sequence is not, by those properties alone, impossible. It may converge to zero. The source must provide an additional argument excluding that possibility, such as a positive lower bound or an incompatible domain restriction, if it wishes to derive a contradiction from this step.
+
+\subsection{Machine-checked construction}
+For $n\in\Nat$, define
+\[
+  S_n=\{0,1,\ldots,n\},\qquad |S_n|=n+1,
+  \qquad E_n=\frac{1}{n+1}.
+\]
+Then
+\begin{align*}
+  S_n&\Proper S_{n+1},\\
+  |S_n|&<|S_{n+1}|,\\
+  E_n&>0,\\
+  E_{n+1}&<E_n,\\
+  \lim_{n\to\infty}E_n&=0.
+\end{align*}
+The Isabelle theory proves strict nesting, strict cardinality growth, positivity, strict decrease, and the real-sequence limit. The Python implementation uses exact rational arithmetic and checks finite nesting and epsilon witnesses. The formal result is not a numerical approximation.
+
+\begin{theorem}[Reciprocal entropy limit]
+For $S_n=\{0,1,\ldots,n\}$ and $E_n=1/|S_n|$, the sets are strictly nested and finite, and $E_n$ is positive, strictly decreasing, and converges to zero.
+\end{theorem}
+\begin{proof}
+The set $S_n$ has exactly $n+1$ elements, and $n+1$ is strictly smaller than $n+2$. Hence $S_n\Proper S_{n+1}$ and $|S_n|<|S_{n+1}|$. The entropy is $E_n=1/(n+1)$, so it is positive and strictly decreasing. The standard reciprocal sequence $1/(n+1)$ converges to zero. The corresponding Isabelle lemmas are \path{growing_solution_space_strictly_nested}, \path{growing_solution_space_card_strictly_increasing}, and \path{growing_entropy_tends_to_zero}.
+\end{proof}
+
+\begin{remark}
+This construction shows that positivity and strict decrease do not by themselves contradict an infinite sequence of strictly nested finite sets. It does not settle how the source intends to define its index or entropy when a solution space is infinite. The finite-positive domain and any infinite-cardinality convention remain separate questions.
+\end{remark}
+
+\section{Formal artifacts and computational reproducibility}
+\subsection{Isabelle/HOL development}
+The Phase 1 theories formalize the abstract typed vocabulary, source-semantic boundary predicates, and conditional decision-language bridge. The Phase 2 theories include:
+\begin{itemize}
+\item \texttt{Foundational\_Results.thy}: Theorem 1.6, its exact negation, coverage/bridge/composition conditions, strengthened Proposition 1.1 locale, countermodels, and entropy results;
+\item \texttt{Reducibility.thy}: reducibility, irreducibility, and the conditional Proposition 1.4 result with missing-axiom countermodels;
+\item \texttt{Regularity.thy}: regularity and the total-order countermodel to Theorem 1.11;
+\item \texttt{Separability.thy}: mutual provision and equivalence properties;
+\item \texttt{Quotient\_Spaces.thy}: conditional quotient and overlap theorems.
+\end{itemize}
+The Isabelle2026 session is named \texttt{P\_vs\_NP\_Scaffold}. Passing the session means the checked theories build in that session; it does not prove that every source interpretation has been captured.
+
+\subsection{Python checks}
+The Python implementation includes finite abstract-space models, exhaustive enumeration of 16 small assignments of two problem-space operators over two solved pairs and two problems, explicit countermodel constructors, exact rational entropy functions, and regression tests. The tests include a check that the countermodel inventory script actually executes and checks that the Proposition 1.1-strengthened companion models retain their intended properties.
+
+The Phase 2 pull-request workflow reported 68 tests passing. The latest checked PR workflow at the time this draft was assembled is run \#410, which completed successfully for documentation checkpoint \PaperCheckpoint. The run built the Isabelle2026 session and reported 68 Python tests. The formal Phase 2 implementation audited is at \PhaseTwoHead; subsequent commits in the paper branch are documentation or manuscript additions and do not alter that implementation.
+
+\subsection{Reproduction commands}
+The audited implementation baseline is commit \CodeBaseline. The associated pull-request validation workflow \#410 completed successfully, reporting 68 passing Python tests and a successful Isabelle2026 session. PR \#6 was merged into \texttt{main} on 20 December 2026. The following commands reproduce the Phase 0--2 checks from a clean checkout of the implementation baseline:
+\begin{verbatim}
+git clone https://github.com/App-netizen-arch/P-vs-NP-.git
+cd P-vs-NP-
+git checkout 6638b6c7586636cd2d659afaccb7efe4021071a4
+python -m compileall -q python
+python python/validate_source_manifest.py sources/source-manifest.json
+python -m unittest discover -s python/tests -v
+isabelle build -D formal P_vs_NP_Scaffold
+\end{verbatim}
+A separate Paper-A source-code package is generated from the repository checkout by:
+\begin{verbatim}
+python papers/Paper-A/build_code_supplement.py
+\end{verbatim}
+The package builder verifies every listed file against the Git blob SHA-1 in \path{papers/Paper-A/code-manifest.json} before creating the ZIP archive. The manifest is pinned to the Phase 2 implementation baseline; a future code change requires a new reviewed manifest rather than silently changing the code associated with this draft.
+
+\subsection{Version-pinned supplementary source code}
+The machine-executable source is maintained in the repository's \path{formal/} and \path{python/} directories rather than duplicated as large listings in this manuscript. The accompanying \path{Paper-A-Code-Supplement.zip} contains the selected source files, the exact-hash manifest, and instructions. Its build script is part of this manuscript branch, and the GitHub Actions workflow builds and uploads it alongside the PDF.
+
+\small
+\begin{longtable}{p{0.12\textwidth}p{0.39\textwidth}p{0.37\textwidth}}
+\toprule
+\textbf{Stage} & \textbf{Isabelle/HOL and data} & \textbf{Python implementation and tests}\\
+\midrule
+0 & \path{formal/phase0/Phase0\_Provenance.thy}; \path{formal/ROOT}; \path{sources/source-manifest.json} & \path{python/validate\_source\_manifest.py}\\
+1 & \path{formal/phase1/Problem\_Model.thy}; \path{Solution\_Model.thy}; \path{Subproblem\_Relation.thy}; \path{Induced\_Spaces.thy}; \path{Decision\_Language\_Model.thy}; \path{Decision\_Language\_Bridge.thy}; \path{Source\_Semantics\_Boundary.thy}; \path{Phase1\_Countermodels.thy} & \path{python/phase1/decision\_languages.py}; \path{python/tests/test\_phase1\_semantics.py}\\
+2 & \path{formal/phase2/Foundational\_Results.thy}; \path{Reducibility.thy}; \path{Regularity.thy}; \path{Separability.thy}; \path{Quotient\_Spaces.thy} & \path{python/phase2/audit\_model.py}; \path{model\_enumeration.py}; \path{countermodels.py}; \path{python/tests/test\_phase2\_audit.py}\\
+\bottomrule
+\end{longtable}
+\normalsize
+Each entry in the JSON manifest records its path, phase, role, and Git blob SHA-1. The baseline repository commit is \CodeBaseline; the manifest can be checked independently without relying on a PDF viewer. The code archive is a convenience supplement, not a replacement for the full repository checkout: the complete test suite and Isabelle session should be run from the full tree at the stated revision.
+
+The Phase 3--6 theory files currently present in the Isabelle session are initial placeholders, not completed formalizations. They are intentionally excluded from this Phase 0--2 supplement and are not cited as evidence for any conclusion in this paper.
+
+\section{Discussion}
+The Phases 0--2 results reveal a distinction between formal consistency and source interpretation. Typed interfaces prevent category errors and expose where the source's prose does not determine unique mathematical operators. Countermodels then test whether particular conclusions follow from the chosen interface. Some source claims require additional assumptions; other inferences, such as the impossibility of a positive strictly decreasing reciprocal entropy sequence, fail under straightforward real-valued constructions.
+
+The strongest conclusions are therefore dependency statements. Theorem 1.6's proof requires coverage, a problem-to-solution-space bridge, whole-space composition, strictness, and a valid entropy contradiction. Proposition 1.2 requires a suitable problem-space composition rule. Proposition 1.3 requires that induced problem-space members be solvable or that membership be given an operational meaning carrying solvability. Proposition 1.4 requires order laws. The quotient construction requires an equivalence relation. Theorem 1.11 requires more than local existence of maximal proper subproblems if regularity is defined by an exhaustive descending sequence.
+
+These conclusions should not be inflated into claims that every interpretation of the manuscript is false. A stronger operational semantics may entail some of the missing properties by definition. Such a semantics must be stated and justified before it can be used in a proof. The present project deliberately keeps those possibilities separate from the base abstract interface.
+
+\section{Limitations and open obligations}
+The present paper has the following limitations:
+\begin{enumerate}
+\item It covers source recovery and foundational statements, not the entire 13-page manuscript's argument.
+\item The induced problem-space and solution-space membership semantics remain under-specified in the source.
+\item The operational interpretation of \enquote{required} and \enquote{obtained} has not been uniquely fixed by the manuscript.
+\item The standard verifier bridge is conditional; no source-supported problem/certificate encoding with polynomial certificate and verifier bounds has been established.
+\item The source's entropy definition for infinite solution-space cardinalities remains unresolved.
+\item Finite countermodels are scoped to their exact formal interfaces and premises.
+\item The target manuscript's cited supporting works have not all been independently audited mathematically in Phases 0--2.
+\item Phase 3 (complexity definitions and aggregate sums), Phase 4 (resource-bounded NP verifier bridge), Phase 5 (topology, maps, compactness, and isotopes), Phase 6 (the complete inference chain), and Phase 7 (independent reproduction) remain to be completed.
+\item Phase 2 was merged into \texttt{main} through PR \#6 on 20 December 2026; this paper's mathematical scope remains limited to the declared abstract-semantic audit.
+\end{enumerate}
+
+\section{Conclusion}
+This paper consolidates a reproducible audit of the source and foundational semantics in Phases 0--2 of the independent P versus NP research project. It establishes a documented source identity, a typed semantic framework, a conditional decision-language representation schema, and formal analyses of several structural claims. It supplies finite non-entailment witnesses under the declared abstract semantics, conditional proofs where additional assumptions are required, and a machine-checked entropy sequence demonstrating convergence to zero despite positivity, strict decrease, and strict nesting of the underlying finite sets.
+
+The resulting contribution is a clarified map of what the opening mathematical framework does and does not entail. It is not a proof of $P=NP$, a proof of $P\ne NP$, or a complete audit of the author's argument. The next step is a second independent review of Phases 0--2, followed by the separate investigation of complexity definitions, resource-bounded verification, and the topological/isotope machinery.
+
+\appendix
+\section{Phase-to-artifact map}
+\small\setlength{\emergencystretch}{3em}\begin{longtable}{p{0.12\textwidth}p{0.29\textwidth}p{0.49\textwidth}}
+\toprule
+\textbf{Phase} & \textbf{Principal artifacts} & \textbf{What the artifacts establish}\\
+\midrule\endfirsthead
+\toprule
+\textbf{Phase} & \textbf{Principal artifacts} & \textbf{What the artifacts establish}\\
+\midrule\endhead
+0 & \path{docs/phase-0/source-register.md}; \path{sources/source-manifest.json}; \path{proof-obligations/phase0.md} & Source identity, disambiguation, version records, page crosswalk, and documentary provenance checks.\\
+1 & \path{formal/phase1/}; \path{python/phase1/}; \path{proof-obligations/phase1.md}; \path{reports/phase-1-progress-report.md} & Typed semantic interface, explicit missing membership predicates, conditional representation bridge, and finite checks.\\
+2 & \path{formal/phase2/}; \path{python/phase2/}; \path{python/tests/test_phase2_audit.py}; \path{proof-obligations/phase2.md}; \path{reports/phase2-report.md} & Structural claims, conditional theorems, finite countermodels, entropy results, and executable regressions.\\
+\bottomrule\end{longtable}\normalsize
+
+\section{Selected proof-obligation classifications}
+\small\setlength{\emergencystretch}{3em}\begin{longtable}{p{0.15\textwidth}p{0.43\textwidth}p{0.32\textwidth}}
+\toprule
+\textbf{Obligation} & \textbf{Issue} & \textbf{Phase 0--2 status}\\
+\midrule
+P0-01--P0-12 & Source identity, provenance, page locators and reproducibility & Closed as documentary obligations.\\
+P1-01--P1-08 & Typed problems/solutions, relations, cardinality and language vocabulary & Formalized.\\
+P1-09--P1-12 & Self-membership, unique induced-space semantics, and decision-language bridge & Conditional/source limitations recorded.\\
+P2-02--P2-06 & Theorem 1.6 negation, coverage, bridge, composition and strictness & Dependencies separated; finite non-entailment witnesses and conditional inclusion result.\\
+P2-07--P2-08 & Entropy contradiction and entropy domain & Finite reciprocal limit counterexample proved; infinite-index semantics deferred.\\
+P2-09--P2-14 & Propositions 1.2--1.3, order claims, equivalence, Theorem 1.11, Proposition 1.1 compatibility & Countermodels and conditional results formalized under explicit semantics.\\
+P2-15--P2-16 & Strict nesting and reciprocal entropy limit & Formalized and tested.\\
+\bottomrule\end{longtable}\normalsize
+
+\section{Repository revisions and verification record}
+The revisions relevant to reproduction are listed separately below. The Phase 2 implementation revision, the verification-record checkpoints, and the manuscript branch are distinct Git commits.
+\begin{itemize}
+\item Phase 2 implementation: \PhaseTwoHead.
+\item Documentation checkpoint tested by workflow \#408: \texttt{dc636caa\allowbreak bdc81078\allowbreak ba9585db\allowbreak 345824d2\allowbreak 5dac4d46}.
+\item Later documentation/status checkpoint tested by PR workflow \#410: \PaperCheckpoint.
+\item Latest pull-request validation: \url{https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50620629542}.
+\end{itemize}
+The checked PR workflow \#410 passed with 68 Python tests and the Isabelle2026 session. PR \#6 was subsequently merged into \texttt{main}; the audited implementation baseline remains \CodeBaseline.
+
+\section{Primary source locator}
+Agama's target manuscript is available at \url{https://vixra.org/pdf/2412.0121v1.pdf}. The repository copy is \texttt{docs/papers/pvsnp.pdf}. The Phase 0 source register records the manuscript metadata and the supporting bibliography as it appeared in the target.
+
+\begin{thebibliography}{99}
+\bibitem{Agama2024}
+T. Agama, \emph{A Progress on the P vs NP Problem}, viXra:2412.0121 v1, 19 December 2024 (13 pages). \url{https://vixra.org/abs/2412.0121}.
+\bibitem{Agama2023}
+T. Agama, \emph{On the topology of problems and their solutions}, DOI: 10.14293/111.000/000058.v1, 2023; viXra:2303.0051. \url{https://vixra.org/abs/2303.0051}.
+\bibitem{Agama2022DOI}
+T. Agama, \emph{On the theory of problems and their solution spaces}, DOI: 10.14293/111.000/000051.v1, 2022. \url{https://doi.org/10.14293/111.000/000051.v1}.
+\bibitem{Agama2022viXra}
+T. Agama, \emph{On the theory of problems and their solution spaces}, viXra:2211.0091, versions v1 and v2 (2022). \url{https://vixra.org/abs/2211.0091}.
+\bibitem{AgamaTime}
+T. Agama, \emph{On the time complexity of problem and solution spaces}, viXra:2409.0036, 2024. \url{https://vixra.org/abs/2409.0036}.
+\bibitem{AgamaTopology}
+T. Agama, \emph{Analysis on the topology of problem spaces}, viXra:2410.0112, 2024. \url{https://vixra.org/abs/2410.0112}.
+\bibitem{AgamaMaps}
+T. Agama, \emph{On maps between problem and solution spaces}, viXra:2412.0001, 2024. \url{https://vixra.org/abs/2412.0001}.
+\bibitem{Sipser}
+M. Sipser, \emph{Introduction to the Theory of Computation}, 3rd ed., Cengage Learning, 2012.
+\bibitem{AroraBarak}
+S. Arora and B. Barak, \emph{Computational Complexity: A Modern Approach}, Cambridge University Press, 2009.
+\bibitem{Phase0Register}
+P-vs-NP Independent Audit Project, \emph{Phase 0 Source Register and Documentary Proof-Obligation Ledger}, repository documentation, reviewed 17 December 2026.
+\url{https://github.com/App-netizen-arch/P-vs-NP-/tree/main/docs/phase-0}.
+\end{thebibliography}
+\end{document}
