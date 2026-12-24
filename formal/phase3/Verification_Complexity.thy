@@ -24,7 +24,15 @@ lemma pair_equilibrium_is_not_profile_equilibrium:
   "pair_costs_in_equilibrium 3 3 \<and>
    \<not> profiles_in_equilibrium (\<lambda>n. 3) (\<lambda>n. 3 + real n)"
   unfolding pair_costs_in_equilibrium_def profiles_in_equilibrium_def
-  by (intro conjI; rule exI[of _ 1]; norm_num)
+proof
+  show "3 = 3" by simp
+  show "¬ (∀n. 3 = 3 + real n)"
+  proof
+    assume all_equal: "∀n. 3 = 3 + real n"
+    have "3 = 3 + real (1::nat)" using all_equal by blast
+    then show False by simp
+  qed
+qed
 
 text \<open>
 A scalar equality at one abstract pair is therefore weaker than equality of
