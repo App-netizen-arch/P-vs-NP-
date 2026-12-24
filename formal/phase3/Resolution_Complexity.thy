@@ -33,8 +33,6 @@ proof -
       using bounds by blast+
     have scaled: "2 * f n \<le> 2 * (c * (real n + 1) ^ d)"
       using f_bound by linarith
-    show "0 \<le> (2::real)" by simp
-    qed
     show "0 \<le> 2 * f n \<and> 2 * f n \<le> (2 * c) * (real n + 1) ^ d"
       using f_nonneg scaled by (simp add: mult.assoc)
   qed
