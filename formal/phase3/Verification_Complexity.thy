@@ -23,7 +23,8 @@ lemma profile_equilibrium_implies_each_size_equilibrium:
 lemma pair_equilibrium_is_not_profile_equilibrium:
   "pair_costs_in_equilibrium 3 3 \<and>
    \<not> profiles_in_equilibrium (\<lambda>n. 3) (\<lambda>n. 3 + real n)"
-  by (simp add: pair_costs_in_equilibrium_def profiles_in_equilibrium_def)
+  unfolding pair_costs_in_equilibrium_def profiles_in_equilibrium_def
+  by (intro conjI; rule exI[of _ 1]; norm_num)
 
 text \<open>
 A scalar equality at one abstract pair is therefore weaker than equality of
