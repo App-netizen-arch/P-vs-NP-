@@ -1,12 +1,100 @@
 theory Complexity_Sums
-  imports Main
+  imports Verification_Complexity
 begin
 
-(*
-  Placeholder theory in the initial scaffold.
-  No source theorem has yet been formalized or proved here.
-  Replace this comment only after inspecting the corresponding source
-  statement and recording its definitions, assumptions, and exact locator.
-*)
+text ‹
+The source's aggregate formulas use nested sums over problem and solution
+spaces. Its prose says each problem has a solution in the solution space,
+but the displayed summation does not unambiguously restrict the inner index
+to solutions that solve that problem. We formalize both readings:
+(1) the solved-pair index set, and (2) the full Cartesian product.
+›
+
+definition solved_pairs :: "'problem set ⇒ 'solution set ⇒
+    ('solution ⇒ 'problem ⇒ bool) ⇒ ('problem × 'solution) set" where
+  "solved_pairs P S solves =
+    {(T,L). T ∈ P ∧ L ∈ S ∧ solves L T}"
+
+definition resolution_aggregate :: "('problem ⇒ 'solution ⇒ real) ⇒
+    ('problem × 'solution) set ⇒ real" where
+  "resolution_aggregate Cr pairs = (∑p∈pairs. case p of (T,L) ⇒ Cr T L)"
+
+definition verification_aggregate :: "('problem ⇒ 'solution ⇒ real) ⇒
+    ('problem × 'solution) set ⇒ real" where
+  "verification_aggregate Cv pairs = (∑p∈pairs. case p of (T,L) ⇒ Cv T L)"
+
+lemma solved_pairs_subset_cartesian:
+  "solved_pairs P S solves ⊆ P × S"
+  by (auto simp: solved_pairs_def)
+
+lemma aggregate_equality_on_solved_pairs:
+  assumes finite_pairs: "finite pairs"
+    and pointwise: "⋀T L. (T,L) ∈ pairs ⟹ Cr T L = Cv T L"
+  shows "resolution_aggregate Cr pairs = verification_aggregate Cv pairs"
+  unfolding resolution_aggregate_def verification_aggregate_def
+  using finite_pairs pointwise by (rule sum.cong) (auto split: prod.splits)
+
+lemma proposition_2_4_solved_pair_reading:
+  assumes finite_pairs: "finite (solved_pairs P S solves)"
+    and pointwise:
+      "⋀T L. (T,L) ∈ solved_pairs P S solves ⟹ Cr T L = Cv T L"
+  shows "resolution_aggregate Cr (solved_pairs P S solves) =
+         verification_aggregate Cv (solved_pairs P S solves)"
+  by (rule aggregate_equality_on_solved_pairs[OF finite_pairs pointwise])
+
+section ‹Countermodel to the unrestricted Cartesian-product reading›
+
+datatype phase3_toy_problem = P3_T
+
+datatype phase3_toy_solution = P3_L0 | P3_L1
+
+fun phase3_toy_solves :: "phase3_toy_solution ⇒ phase3_toy_problem ⇒ bool" where
+  "phase3_toy_solves P3_L0 P3_T = True"
+| "phase3_toy_solves P3_L1 P3_T = False"
+
+fun phase3_toy_resolution :: "phase3_toy_problem ⇒ phase3_toy_solution ⇒ real" where
+  "phase3_toy_resolution P3_T P3_L0 = 1"
+| "phase3_toy_resolution P3_T P3_L1 = 2"
+
+fun phase3_toy_verification :: "phase3_toy_problem ⇒ phase3_toy_solution ⇒ real" where
+  "phase3_toy_verification P3_T P3_L0 = 1"
+| "phase3_toy_verification P3_T P3_L1 = 3"
+
+definition phase3_toy_solved_pairs ::
+  "(phase3_toy_problem × phase3_toy_solution) set" where
+  "phase3_toy_solved_pairs = solved_pairs UNIV UNIV phase3_toy_solves"
+
+definition phase3_toy_all_pairs ::
+  "(phase3_toy_problem × phase3_toy_solution) set" where
+  "phase3_toy_all_pairs = {(P3_T,P3_L0), (P3_T,P3_L1)}"
+
+lemma phase3_toy_solved_pair_inventory:
+  "phase3_toy_solved_pairs = {(P3_T,P3_L0)}"
+  by (auto simp: phase3_toy_solved_pairs_def solved_pairs_def)
+
+lemma phase3_toy_pairwise_equality_on_solved_pairs:
+  "∀T L. (T,L) ∈ phase3_toy_solved_pairs ⟶
+    phase3_toy_resolution T L = phase3_toy_verification T L"
+  by (auto simp: phase3_toy_solved_pair_inventory)
+
+lemma phase3_toy_solved_pair_aggregates_equal:
+  "resolution_aggregate phase3_toy_resolution phase3_toy_solved_pairs =
+   verification_aggregate phase3_toy_verification phase3_toy_solved_pairs"
+  by (simp add: resolution_aggregate_def verification_aggregate_def
+      phase3_toy_solved_pair_inventory)
+
+lemma phase3_toy_cartesian_aggregates_differ:
+  "resolution_aggregate phase3_toy_resolution phase3_toy_all_pairs ≠
+   verification_aggregate phase3_toy_verification phase3_toy_all_pairs"
+  by (simp add: resolution_aggregate_def verification_aggregate_def
+      phase3_toy_all_pairs_def)
+
+lemma proposition_2_4_requires_matching_index_set:
+  "phase3_toy_pairwise_equality_on_solved_pairs ∧
+   phase3_toy_solved_pair_aggregates_equal ∧
+   phase3_toy_cartesian_aggregates_differ"
+  by (simp add: phase3_toy_pairwise_equality_on_solved_pairs
+      phase3_toy_solved_pair_aggregates_equal
+      phase3_toy_cartesian_aggregates_differ)
 
 end
