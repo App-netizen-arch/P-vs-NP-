@@ -42,9 +42,10 @@ If `total = component + remainder`, non-negativity gives only `component ≤ tot
 The statement uses `Q ≤ T` and `L ≤ U`, not proper relations. If both relations are reflexive, choosing `Q=T` and `L=U` makes the conclusion immediate from the assumed parent equilibrium, provided the supplied solution is a subsolution of itself. The nontrivial reading in the proof appears to require a proper indexed subproblem/subsolution, but strictness is not stated in the proposition.
 
 For this proper-indexed reading, the cross-index condition does not force a diagonal equality. Set
-[
-a_i=2^{-(i+1)},qquad b_j=2,3^{-(j+1)}quad(i,j\geq 0).
-]
+\[
+a_i = 2^{-(i+1)}, \qquad b_j = 2\cdot 3^{-(j+1)}
+\quad (i,j\geq 0).
+\]
 Both positive series sum to one. Equality of any terms would imply
 [
 3^{j+1}=2^{i+2},
