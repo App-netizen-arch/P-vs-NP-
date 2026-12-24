@@ -182,7 +182,7 @@ qed
 
 text \<open>
 Theorem 2.5's displayed proof uses the identity
-Σ_{i\<ge>2} Cr(T_i,K_i) = Cr(T_1,K_1). The order-theoretic definition of
+\<Sum>_{i\<ge>2} Cr(T_i,K_i) = Cr(T_1,K_1). The order-theoretic definition of
 regularity in Phase 2 does not itself imply this cost identity. The lemma
 above is therefore explicitly conditional on the source's unproved tail
 identity and on an input-size-indexed runtime profile.
