@@ -32,7 +32,10 @@ proof -
     have f_nonneg: "0 \<le> f n" and f_bound: "f n \<le> c * (real n + 1) ^ d"
       using bounds by blast+
     have scaled: "2 * f n \<le> 2 * (c * (real n + 1) ^ d)"
-      using f_bound by linarith
+    proof (rule mult_left_mono)
+      show "f n \<le> c * (real n + 1) ^ d" by (rule f_bound)
+      show "0 \<le> (2::real)" by simp
+    qed
     show "0 \<le> 2 * f n \<and> 2 * f n \<le> (2 * c) * (real n + 1) ^ d"
       using f_nonneg scaled by (simp add: mult.assoc)
   qed
