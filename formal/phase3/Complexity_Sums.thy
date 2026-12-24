@@ -52,21 +52,26 @@ lemma proposition_2_4_solved_pair_reading:
 
 section \<open>Countermodel to the unrestricted Cartesian-product reading\<close>
 
-datatype phase3_toy_problem = P3_T
+datatype phase3_toy_problem = P3_A | P3_B
 
 datatype phase3_toy_solution = P3_L0 | P3_L1
 
 fun phase3_toy_solves :: "phase3_toy_solution \<Rightarrow> phase3_toy_problem \<Rightarrow> bool" where
-  "phase3_toy_solves P3_L0 P3_T = True"
-| "phase3_toy_solves P3_L1 P3_T = False"
+  "phase3_toy_solves P3_L0 P3_A = True"
+| "phase3_toy_solves P3_L1 P3_B = True"
+| "phase3_toy_solves _ _ = False"
 
 fun phase3_toy_resolution :: "phase3_toy_problem \<Rightarrow> phase3_toy_solution \<Rightarrow> real" where
-  "phase3_toy_resolution P3_T P3_L0 = 1"
-| "phase3_toy_resolution P3_T P3_L1 = 2"
+  "phase3_toy_resolution P3_A P3_L0 = 1"
+| "phase3_toy_resolution P3_A P3_L1 = 2"
+| "phase3_toy_resolution P3_B P3_L0 = 4"
+| "phase3_toy_resolution P3_B P3_L1 = 1"
 
 fun phase3_toy_verification :: "phase3_toy_problem \<Rightarrow> phase3_toy_solution \<Rightarrow> real" where
-  "phase3_toy_verification P3_T P3_L0 = 1"
-| "phase3_toy_verification P3_T P3_L1 = 3"
+  "phase3_toy_verification P3_A P3_L0 = 1"
+| "phase3_toy_verification P3_A P3_L1 = 3"
+| "phase3_toy_verification P3_B P3_L0 = 5"
+| "phase3_toy_verification P3_B P3_L1 = 1"
 
 definition phase3_toy_solved_pairs ::
   "(phase3_toy_problem \<times> phase3_toy_solution) set" where
@@ -77,18 +82,21 @@ definition phase3_toy_all_pairs ::
   "phase3_toy_all_pairs =
     {(P3_A,P3_L0), (P3_A,P3_L1), (P3_B,P3_L0), (P3_B,P3_L1)}"
 
+lemma phase3_toy_every_problem_has_a_solution:
+  "\<forall>T. \<exists>L. phase3_toy_solves L T"
+  by (cases; simp)
+
+lemma phase3_toy_every_solution_solves_a_problem:
+  "\<forall>L. \<exists>T. phase3_toy_solves L T"
+  by (cases; simp)
+
 lemma phase3_toy_solved_pair_inventory:
   "phase3_toy_solved_pairs = {(P3_A,P3_L0), (P3_B,P3_L1)}"
-proof (unfold phase3_toy_solved_pairs_def solved_pairs_def, rule set_eqI)
+proof (rule set_eqI)
   fix p
-  show "p ∈ {(T,L). T ∈ UNIV ∧ L ∈ UNIV ∧ phase3_toy_solves L T}
-       ⟷ p ∈ {(P3_T,P3_L0)}"
-  proof (cases p)
-    fix T L
-    show "((T,L) ∈ {(T,L). T ∈ UNIV ∧ L ∈ UNIV ∧ phase3_toy_solves L T})
-       ⟷ (T,L) ∈ {(P3_T,P3_L0)}"
-      by (cases T; cases L; simp)
-  qed
+  obtain T L where p_eq: "p = (T,L)" by (cases p)
+  show "p \<in> phase3_toy_solved_pairs \<longleftrightarrow> p \<in> {(P3_A,P3_L0), (P3_B,P3_L1)}"
+    by (subst p_eq; cases T; cases L; simp add: phase3_toy_solved_pairs_def solved_pairs_def)
 qed
 
 lemma phase3_toy_pairwise_equality_on_solved_pairs:
