@@ -58,8 +58,8 @@ lemma positive_summable_terms_strictly_below_total:
   assumes summable_f: "summable f"
     and positive: "\<And>n. 0 < f n"
   shows "\<forall>i::nat. f i < suminf f"
-proof
-  fix i
+proof (rule allI)
+  fix i :: nat
   have nonnegative: "\<And>n. 0 \<le> f n"
   proof -
     fix n
