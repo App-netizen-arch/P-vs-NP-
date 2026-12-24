@@ -2,13 +2,13 @@ theory Equilibrium
   imports Complexity_Sums
 begin
 
-text ‹
+text \\<open>
 This theory audits the algebraic steps used in the source's Propositions 2.1,
 2.2, 2.3, Theorems 2.5, 2.7, 2.8, and Corollary 2.1. Every decomposition or
 uniform bound not supplied by the source is stated as a separate assumption.
-›
+\\<close>
 
-section ‹Proposition 2.1: component costs in a finite sum›
+section \\<open>Proposition 2.1: component costs in a finite sum\\<close>
 
 lemma component_below_total_if_remainder_positive:
   fixes component remainder total :: real
@@ -30,7 +30,7 @@ lemma finite_sum_equal_if_terms_equal:
   shows "(∑i∈I. cr i) = (∑i∈I. cv i)"
   using finite_index pointwise by (rule sum.cong) auto
 
-section ‹Positive integer step costs cannot have a finite infinite sum›
+section \\<open>Positive integer step costs cannot have a finite infinite sum\\<close>
 
 lemma positive_step_prefix_sum_lower_bound:
   fixes c :: "nat ⇒ nat"
@@ -53,16 +53,16 @@ proof
   then show "∃n. B < (∑i<n. c i)" by (intro exI[of _ "Suc B"]) simp
 qed
 
-section ‹Proposition 2.2: the proper-subproblem reading›
+section \\<open>Proposition 2.2: the proper-subproblem reading\\<close>
 
-text ‹
+text \\<open>
 The next real-valued cost sequences are a countable countermodel to the
 proper-subproblem conclusion of Proposition 2.2. Both positive series sum
 to one. Every resolution term differs from every verification term, so the
 cross-index hypothesis holds (in a stronger form) but no indexed proper
 subproblem is in equilibrium. These are abstract real costs, not integer
 machine-step counts.
-›
+\\<close>
 
 definition p22_resolution_cost :: "nat ⇒ real" where
   "p22_resolution_cost i = (1/2::real) ^ Suc i"
@@ -133,14 +133,14 @@ lemma proposition_2_2_proper_subproblem_countermodel:
   using p22_parent_costs_are_equal p22_cross_index_costs_are_all_unequal
     p22_no_proper_pair_is_in_equilibrium by blast
 
-text ‹
+text \\<open>
 The source statement uses Q ≤ T and L ≤ U, not Q < T and L < U. If both
 relations are reflexive and U solves T, the literal statement is immediate
 by choosing Q=T and L=U. The nontrivial reading used in the proof is that a
 proper indexed subproblem/subsolution is found. The countermodel above
 addresses that nontrivial reading; the missing subsolution relation remains
 a source-semantic obligation.
-›
+\\<close>
 
 lemma proposition_2_2_literal_reflexive_reading:
   assumes subproblem_refl: "subproblem T T"
@@ -150,7 +150,7 @@ lemma proposition_2_2_literal_reflexive_reading:
   shows "∃Q L. subproblem Q T ∧ subsolution L U ∧ solves L Q ∧ Cr Q L = Cv Q L"
   using subproblem_refl subsolution_refl solves parent_equilibrium by blast
 
-section ‹Proposition 2.3: bottom-up equilibrium transfer›
+section \\<open>Proposition 2.3: bottom-up equilibrium transfer\\<close>
 
 lemma finite_proposition_2_3:
   assumes finite_subproblems: "finite I"
@@ -167,7 +167,7 @@ proof -
       base_equilibrium sums_equal by simp
 qed
 
-section ‹Theorem 2.5: polynomial transfer›
+section \\<open>Theorem 2.5: polynomial transfer\\<close>
 
 lemma theorem_2_5_profile_transfer_under_tail_equality:
   assumes head_poly: "polynomial_time_profile head"
@@ -180,15 +180,15 @@ proof -
   show ?thesis using doubled tail_equals_head parent_decomposition by simp
 qed
 
-text ‹
+text \\<open>
 Theorem 2.5's displayed proof uses the identity
 Σ_{i≥2} Cr(T_i,K_i) = Cr(T_1,K_1). The order-theoretic definition of
 regularity in Phase 2 does not itself imply this cost identity. The lemma
 above is therefore explicitly conditional on the source's unproved tail
 identity and on an input-size-indexed runtime profile.
-›
+\\<close>
 
-section ‹Theorem 2.7: positive integer execution costs›
+section \\<open>Theorem 2.7: positive integer execution costs\\<close>
 
 lemma finite_total_incompatible_with_infinitely_many_positive_step_costs:
   fixes c :: "nat ⇒ nat"
@@ -196,7 +196,7 @@ lemma finite_total_incompatible_with_infinitely_many_positive_step_costs:
   shows "¬ (∃B. ∀n. (∑i<n. c i) ≤ B)"
   using positive_step_prefix_sums_unbounded[OF positive] by auto
 
-text ‹
+text \\<open>
 For genuine step counts, every terminating non-empty execution has a
 positive integer cost. Infinitely many separately executed proper
 subproblems then force unbounded partial sums. This gives a precise route
@@ -204,9 +204,9 @@ to an infinite total, but it requires a decomposition of the parent runtime
 into those executions and an infinite family of distinct required subproblems.
 The source instead argues that real-valued costs tend to zero and calls that
 incompatible with solvability; no positive lower bound is stated there.
-›
+\\<close>
 
-section ‹Theorem 2.8 and Corollary 2.1: extension under additive decomposition›
+section \\<open>Theorem 2.8 and Corollary 2.1: extension under additive decomposition\\<close>
 
 lemma one_step_equilibrium_extension:
   assumes child_equilibrium: "child_r = child_v"
