@@ -162,7 +162,12 @@ proof
         p22_verification_cost_def field_simps)
   have power_equality_nat:
     "(3::nat) ^ Suc j = 2 ^ Suc (Suc i)"
-    using power_equality_real by (metis of_nat_eq_iff of_nat_power)
+  proof -
+    have cast_equality:
+      "of_nat ((3::nat) ^ Suc j) = of_nat ((2::nat) ^ Suc (Suc i))"
+      using power_equality_real by (simp add: of_nat_power)
+    from cast_equality show ?thesis by (simp only: of_nat_eq_iff)
+  qed
   have odd_left: "odd ((3::nat) ^ Suc j)" by simp
   have even_right: "even (2 ^ Suc (Suc i))" by simp
   from power_equality_nat odd_left even_right show False by simp
@@ -293,6 +298,42 @@ proof
     "\<not> p22_pair_in_equilibrium (P22_Child i) (P22_ChildSolution i)"
     by (rule p22_no_proper_indexed_pair_is_in_equilibrium)
   show False using equilibrium q_eq l_eq indices_equal no_equilibrium by simp
+qed
+
+lemma p22_no_nonparent_equilibrium:
+  "\<not> (\<exists>Q L.
+      p22_subproblem Q P22_Parent \<and>
+      p22_subsolution L P22_ParentSolution \<and>
+      p22_solves L Q \<and>
+      p22_pair_in_equilibrium Q L \<and>
+      (Q \<noteq> P22_Parent \<or> L \<noteq> P22_ParentSolution))"
+proof
+  assume exists_pair:
+    "\<exists>Q L. p22_subproblem Q P22_Parent \<and>
+      p22_subsolution L P22_ParentSolution \<and>
+      p22_solves L Q \<and> p22_pair_in_equilibrium Q L \<and>
+      (Q \<noteq> P22_Parent \<or> L \<noteq> P22_ParentSolution)"
+  then obtain Q L where q_sub: "p22_subproblem Q P22_Parent"
+    and l_sub: "p22_subsolution L P22_ParentSolution"
+    and solves: "p22_solves L Q"
+    and equilibrium: "p22_pair_in_equilibrium Q L"
+    and nonparent: "Q \<noteq> P22_Parent \<or> L \<noteq> P22_ParentSolution"
+    by blast
+  show False
+  proof (cases Q)
+    case P22_Parent
+    with solves obtain L0 where "L = P22_ParentSolution"
+      by (cases L) auto
+    with equilibrium nonparent P22_Parent show False by simp
+  next
+    case (P22_Child i)
+    with solves obtain j where "L = P22_ChildSolution j" and "i = j"
+      by (cases L) auto
+    with equilibrium P22_Child show False
+      by (simp add: p22_pair_in_equilibrium_def
+          p22_resolution_pair_cost.simps p22_verification_pair_cost.simps
+          p22_cross_index_costs_are_all_unequal)
+  qed
 qed
 
 lemma p22_regular_chain_countermodel:
