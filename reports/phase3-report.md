@@ -37,7 +37,8 @@ The source does not specify a machine model, input encoding, input-size paramete
 - Separate scalar and profile equilibrium predicates.
 - Solved-pair and Cartesian-product aggregate definitions.
 - A finite model showing that equality on solved pairs does not imply equality on full Cartesian sums.
-- A countable exact-real geometric-series countermodel for the proper-indexed reading of Proposition 2.2.
+- A finite aggregate countermodel formalized in Isabelle/HOL.
+- A stronger countable exact-rational geometric-series countermodel independently checked in Python; its infinite cross-index inequality is not currently formalized in Isabelle/HOL.
 - Conditional finite-sum, integer-step, polynomial-transfer, and equilibrium-extension lemmas.
 
 ### Python
@@ -51,7 +52,7 @@ Eight new Phase 3 regression tests passed locally in the isolated working direct
 
 ## 5. Outstanding work
 
-- Compile the new Isabelle theories in the repository's Isabelle2026 environment and resolve any proof-script errors.
+- Complete the Isabelle2026 session build and resolve any remaining proof-script errors.
 - Complete a source-shaped proper-subproblem/subsolution chain for Proposition 2.2.
 - Add countable aggregate theorems with explicit summability/domain hypotheses.
 - Determine whether the tail-decomposition identities are justified by the cited regularity/topology definitions; otherwise retain them as extra hypotheses.
