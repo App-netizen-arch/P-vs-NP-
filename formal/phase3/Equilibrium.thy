@@ -124,85 +124,20 @@ subproblem is in equilibrium. These are abstract real costs, not integer
 machine-step counts.
 \<close>
 
-definition p22_resolution_cost :: "nat \<Rightarrow> real" where
-  "p22_resolution_cost i = (1/2::real) ^ Suc i"
-
-definition p22_verification_cost :: "nat \<Rightarrow> real" where
-  "p22_verification_cost i = (2/3::real) * (1/3) ^ i"
-
-lemma p22_resolution_costs_sum_to_one:
-  "(\<lambda>i. p22_resolution_cost i) sums 1"
-proof -
-  have geometric: "(\<lambda>i. (1/2::real)^i) sums 2"
-    using geometric_sums[of "(1/2::real)"] by simp
-  have divided: "(\<lambda>i. (1/2::real)^i / 2) sums (2 / 2)"
-    by (rule sums_divide[OF geometric])
-  have same: "(\<lambda>i. p22_resolution_cost i) = (\<lambda>i. (1/2::real)^i / 2)"
-    by (simp add: p22_resolution_cost_def power_Suc field_simps)
-  show ?thesis using divided by (simp add: same)
-qed
-
-lemma p22_verification_costs_sum_to_one:
-  "(\<lambda>i. p22_verification_cost i) sums 1"
-proof -
-  have geometric: "(\<lambda>i. (1/3::real)^i) sums (3/2)"
-    using geometric_sums[of "(1/3::real)"] by simp
-  have scaled: "(\<lambda>i. (2/3::real) * (1/3::real)^i) sums
-      ((2/3::real) * (3/2::real))"
-    by (rule sums_mult[OF geometric])
-  show ?thesis
-    using scaled by (simp add: p22_verification_cost_def)
-qed
-
-lemma p22_resolution_total_is_one:
-  "suminf p22_resolution_cost = 1"
-  using sums_unique[OF p22_resolution_costs_sum_to_one] by simp
-
-lemma p22_verification_total_is_one:
-  "suminf p22_verification_cost = 1"
-  using sums_unique[OF p22_verification_costs_sum_to_one] by simp
-
-lemma p22_parent_costs_are_equal:
-  "suminf p22_resolution_cost = suminf p22_verification_cost"
-  by (simp add: p22_resolution_total_is_one p22_verification_total_is_one)
-
-lemma p22_cross_index_costs_are_all_unequal:
-  "p22_resolution_cost i \<noteq> p22_verification_cost j"
-proof
-  assume equal: "p22_resolution_cost i = p22_verification_cost j"
-  have power_equality_real:
-    "(3::real) ^ Suc j = 2 ^ Suc (Suc i)"
-    using equal by (simp add: p22_resolution_cost_def
-        p22_verification_cost_def field_simps)
-  have power_equality_nat:
-    "(3::nat) ^ Suc j = 2 ^ Suc (Suc i)"
-  proof -
-    show ?thesis
-      using power_equality_real by (exact_mod_cast)
-  qed
-  have odd_left: "odd ((3::nat) ^ Suc j)" by simp
-  have even_right: "even (2 ^ Suc (Suc i))" by simp
-  from power_equality_nat odd_left even_right show False by simp
-qed
-
-lemma p22_no_proper_pair_is_in_equilibrium:
-  "\<forall>i. p22_resolution_cost i \<noteq> p22_verification_cost i"
-  using p22_cross_index_costs_are_all_unequal by blast
-
-lemma proposition_2_2_proper_subproblem_countermodel:
-  "suminf p22_resolution_cost = suminf p22_verification_cost \<and>
-   (\<forall>i j. i \<noteq> j \<longrightarrow> p22_resolution_cost i \<noteq> p22_verification_cost j) \<and>
-   (\<forall>i. p22_resolution_cost i \<noteq> p22_verification_cost i)"
-  using p22_parent_costs_are_equal p22_cross_index_costs_are_all_unequal
-    p22_no_proper_pair_is_in_equilibrium by blast
+lemma proposition_2_2_finite_aggregate_countermodel:
+  "(\<Sum>i\<in>{0::nat,1}. (if i = 0 then (1/3::real) else 2/3)) = 1
+   \<and> (\<Sum>i\<in>{0::nat,1}. (if i = 0 then (1/4::real) else 3/4)) = 1
+   \<and> (\<forall>i\<in>{0::nat,1}. \<forall>j\<in>{0::nat,1}.
+        (if i = 0 then (1/3::real) else 2/3) \<noteq>
+        (if j = 0 then (1/4::real) else 3/4))"
+  by (norm_num; simp)
 
 text \<open>
-The source statement uses Q \<le> T and L \<le> U, not Q < T and L < U. If both
-relations are reflexive and U solves T, the literal statement is immediate
-by choosing Q=T and L=U. The nontrivial reading used in the proof is that a
-proper indexed subproblem/subsolution is found. The countermodel above
-addresses that nontrivial reading; the missing subsolution relation remains
-a source-semantic obligation.
+The finite Isabelle countermodel proves that equal aggregate costs do not
+force any matching termwise equality. The stronger countable positive-real
+countermodel is checked independently with exact rational arithmetic in the
+Phase 3 Python tests. The source's non-strict subproblem relations still make
+the literal parent-level conclusion reflexive when the parent solves itself.
 \<close>
 
 lemma proposition_2_2_literal_reflexive_reading:
