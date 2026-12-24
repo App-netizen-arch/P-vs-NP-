@@ -36,6 +36,39 @@ next
   show "cr i = cv i" by (rule pointwise[OF i_mem])
 qed
 
+lemma summable_term_strictly_below_total_if_other_positive:
+  fixes f :: "nat \<Rightarrow> real"
+  assumes summable_f: "summable f"
+    and nonnegative: "\<And>n. 0 \<le> f n"
+    and different: "j \<noteq> i"
+    and positive_other: "0 < f j"
+  shows "f i < suminf f"
+proof -
+  have finite_pair: "finite {i,j}" by simp
+  have nonnegative_outside: "\<And>n. n \<notin> {i,j} \<Longrightarrow> 0 \<le> f n"
+    using nonnegative by blast
+  have pair_bound: "sum f {i,j} \<le> suminf f"
+    by (rule sum_le_suminf[OF summable_f finite_pair nonnegative_outside])
+  have pair_sum: "sum f {i,j} = f i + f j"
+    using different by simp
+  from pair_bound pair_sum positive_other show ?thesis
+    by linarith
+qed
+
+lemma positive_summable_terms_strictly_below_total:
+  fixes f :: "nat \<Rightarrow> real"
+  assumes summable_f: "summable f"
+    and positive: "\<And>n. 0 < f n"
+  shows "\<And>i. f i < suminf f"
+proof -
+  fix i
+  let ?j = "if i = 0 then 1 else 0"
+  have different: "?j \<noteq> i" by auto
+  show "f i < suminf f"
+    by (rule summable_term_strictly_below_total_if_other_positive[
+          OF summable_f _ different positive[of ?j]]) auto
+qed
+
 section \<open>Positive integer step costs cannot have a finite infinite sum\<close>
 
 lemma positive_step_prefix_sum_lower_bound:
