@@ -111,7 +111,8 @@ lemma phase3_toy_solved_pair_inventory:
   by (simp add: phase3_toy_solved_pairs_def)
 
 lemma phase3_toy_pairwise_equality_on_solved_pairs:
-  "\<forall>T L. (T,L) \<in> phase3_toy_solved_pairs \<longrightarrow>
+  "\<forall>T::phase3_toy_problem. \<forall>L::phase3_toy_solution.
+    (T,L) \<in> phase3_toy_solved_pairs \<longrightarrow>
     phase3_toy_resolution T L = phase3_toy_verification T L"
   by (auto simp: phase3_toy_solved_pair_inventory)
 
