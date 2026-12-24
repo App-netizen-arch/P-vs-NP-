@@ -418,6 +418,23 @@ proof -
       layers_equal by simp
 qed
 
+lemma countable_chain_equilibrium_extension:
+  fixes r_layer v_layer :: "nat \<Rightarrow> real"
+  assumes resolution_layers_summable: "summable r_layer"
+    and verification_layers_summable: "summable v_layer"
+    and base_equilibrium: "base_r = base_v"
+    and every_layer_equilibrium: "\<And>i. r_layer i = v_layer i"
+    and resolution_decomposition: "parent_r = base_r + suminf r_layer"
+    and verification_decomposition: "parent_v = base_v + suminf v_layer"
+  shows "parent_r = parent_v"
+proof -
+  have layers_equal: "suminf r_layer = suminf v_layer"
+    by (rule countable_aggregate_equality_if_terms_equal[OF every_layer_equilibrium])
+  show ?thesis
+    using base_equilibrium resolution_decomposition verification_decomposition
+      layers_equal by simp
+qed
+
 lemma corollary_2_1_profile_transfer:
   assumes parent_equilibrium: "profiles_in_equilibrium resolution verification"
     and verification_poly: "polynomial_time_profile verification"
