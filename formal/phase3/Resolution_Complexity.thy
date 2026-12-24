@@ -26,13 +26,15 @@ proof -
   show ?thesis
     unfolding polynomial_time_profile_def
   proof (intro exI[of _ "2 * c"] exI[of _ d] conjI allI)
-    show "0 \<le> 2 * c" using c_nonneg by nlinarith
+    show "0 \<le> 2 * c" using c_nonneg by (simp add: mult_nonneg_nonneg)
   next
     fix n
     have f_nonneg: "0 \<le> f n" and f_bound: "f n \<le> c * (real n + 1) ^ d"
       using bounds by blast+
+    have scaled: "2 * f n \<le> 2 * (c * (real n + 1) ^ d)"
+      using f_bound by (rule mult_left_mono) simp
     show "0 \<le> 2 * f n \<and> 2 * f n \<le> (2 * c) * (real n + 1) ^ d"
-      using f_nonneg f_bound by nlinarith
+      using f_nonneg scaled by (simp add: mult.assoc)
   qed
 qed
 
