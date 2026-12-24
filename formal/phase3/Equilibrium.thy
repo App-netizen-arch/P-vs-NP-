@@ -57,22 +57,33 @@ lemma positive_summable_terms_strictly_below_total:
   fixes f :: "nat \<Rightarrow> real"
   assumes summable_f: "summable f"
     and positive: "\<And>n. 0 < f n"
-  shows "\<And>i. f i < suminf f"
-proof -
+  shows "\<forall>i::nat. f i < suminf f"
+proof
   fix i
-  let ?j = "(if i = 0 then (1::nat) else 0)"
   have nonnegative: "\<And>n. 0 \<le> f n"
   proof -
     fix n
     have "0 < f n" by (rule positive)
     then show "0 \<le> f n" by linarith
   qed
-  have different: "?j \<noteq> i"
-    by (cases i) simp_all
-  have positive_other: "0 < f ?j" using positive[of ?j] .
   show "f i < suminf f"
-    by (rule summable_term_strictly_below_total_if_other_positive[
-          OF summable_f nonnegative different positive_other])
+  proof (cases i)
+    case 0
+    have different: "(1::nat) \<noteq> 0" by simp
+    have positive_other: "0 < f (1::nat)" by (rule positive)
+    show ?thesis
+      using summable_term_strictly_below_total_if_other_positive[
+        where i=0 and j=1, OF summable_f nonnegative different positive_other]
+      by (simp add: 0)
+  next
+    case (Suc k)
+    have different: "(0::nat) \<noteq> Suc k" by simp
+    have positive_other: "0 < f (0::nat)" by (rule positive)
+    show ?thesis
+      using summable_term_strictly_below_total_if_other_positive[
+        where i="Suc k" and j=0, OF summable_f nonnegative different positive_other]
+      by (simp add: Suc)
+  qed
 qed
 
 section \<open>Positive integer step costs cannot have a finite infinite sum\<close>
@@ -168,7 +179,7 @@ proof
   proof -
     have cast_equality:
       "of_nat ((3::nat) ^ Suc j) = of_nat ((2::nat) ^ Suc (Suc i))"
-      by (simp only: of_nat_power; exact power_equality_real)
+      using power_equality_real by (simp add: of_nat_power)
     from cast_equality show ?thesis by simp
   qed
   have odd_left: "odd ((3::nat) ^ Suc j)" by simp
