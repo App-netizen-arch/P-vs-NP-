@@ -32,7 +32,15 @@ lemma aggregate_equality_on_solved_pairs:
     and pointwise: "\<And>T L. (T,L) \<in> pairs \<Longrightarrow> Cr T L = Cv T L"
   shows "resolution_aggregate Cr pairs = verification_aggregate Cv pairs"
   unfolding resolution_aggregate_def verification_aggregate_def
-  using finite_pairs pointwise by (rule sum.cong) (auto split: prod.splits)
+proof (rule sum.cong)
+  show "pairs = pairs" by simp
+next
+  fix p
+  assume p_mem: "p ∈ pairs"
+  obtain T L where p_eq: "p = (T,L)" by (cases p)
+  show "(case p of (T,L) ⇒ Cr T L) = (case p of (T,L) ⇒ Cv T L)"
+    using pointwise[of T L] p_mem p_eq by simp
+qed
 
 lemma proposition_2_4_solved_pair_reading:
   assumes finite_pairs: "finite (solved_pairs P S solves)"
@@ -70,7 +78,17 @@ definition phase3_toy_all_pairs ::
 
 lemma phase3_toy_solved_pair_inventory:
   "phase3_toy_solved_pairs = {(P3_T,P3_L0)}"
-  by (auto simp: phase3_toy_solved_pairs_def solved_pairs_def)
+proof (unfold phase3_toy_solved_pairs_def solved_pairs_def, rule set_eqI)
+  fix p
+  show "p ∈ {(T,L). T ∈ UNIV ∧ L ∈ UNIV ∧ phase3_toy_solves L T}
+       ⟷ p ∈ {(P3_T,P3_L0)}"
+  proof (cases p)
+    fix T L
+    show "((T,L) ∈ {(T,L). T ∈ UNIV ∧ L ∈ UNIV ∧ phase3_toy_solves L T})
+       ⟷ (T,L) ∈ {(P3_T,P3_L0)}"
+      by (cases T; cases L; simp)
+  qed
+qed
 
 lemma phase3_toy_pairwise_equality_on_solved_pairs:
   "\<forall>T L. (T,L) \<in> phase3_toy_solved_pairs \<longrightarrow>
