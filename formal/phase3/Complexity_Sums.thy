@@ -92,12 +92,8 @@ lemma phase3_toy_every_solution_solves_a_problem:
 
 lemma phase3_toy_solved_pair_inventory:
   "phase3_toy_solved_pairs = {(P3_A,P3_L0), (P3_B,P3_L1)}"
-proof (rule set_eqI)
-  fix p
-  obtain T L where p_eq: "p = (T,L)" by (cases p)
-  show "p \<in> phase3_toy_solved_pairs \<longleftrightarrow> p \<in> {(P3_A,P3_L0), (P3_B,P3_L1)}"
-    by (subst p_eq; cases T; cases L; simp add: phase3_toy_solved_pairs_def solved_pairs_def)
-qed
+  unfolding phase3_toy_solved_pairs_def solved_pairs_def
+  by (auto split: phase3_toy_problem.split phase3_toy_solution.split)
 
 lemma phase3_toy_pairwise_equality_on_solved_pairs:
   "\<forall>T L. (T,L) \<in> phase3_toy_solved_pairs \<longrightarrow>
