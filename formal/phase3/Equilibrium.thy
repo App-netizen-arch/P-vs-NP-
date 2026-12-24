@@ -323,6 +323,29 @@ proof -
       base_equilibrium sums_equal by simp
 qed
 
+lemma countable_aggregate_equality_if_terms_equal:
+  fixes cr cv :: "nat \<Rightarrow> real"
+  assumes pointwise: "\<And>i. cr i = cv i"
+  shows "suminf cr = suminf cv"
+  by (rule suminf_cong[OF pointwise])
+
+lemma countable_proposition_2_3:
+  fixes cr cv :: "nat \<Rightarrow> real"
+  assumes resolution_summable: "summable cr"
+    and verification_summable: "summable cv"
+    and pairwise_equilibrium: "\<And>i. cr i = cv i"
+    and parent_resolution_decomposition: "parent_r = base_r + suminf cr"
+    and parent_verification_decomposition: "parent_v = base_v + suminf cv"
+    and base_equilibrium: "base_r = base_v"
+  shows "parent_r = parent_v"
+proof -
+  have aggregates_equal: "suminf cr = suminf cv"
+    by (rule countable_aggregate_equality_if_terms_equal[OF pairwise_equilibrium])
+  show ?thesis
+    using parent_resolution_decomposition parent_verification_decomposition
+      base_equilibrium aggregates_equal by simp
+qed
+
 section \<open>Theorem 2.5: polynomial transfer\<close>
 
 lemma theorem_2_5_profile_transfer_under_tail_equality:
