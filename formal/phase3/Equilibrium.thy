@@ -192,7 +192,7 @@ lemma p22_no_proper_pair_is_in_equilibrium:
   using p22_cross_index_costs_are_all_unequal by blast
 
 lemma proposition_2_2_proper_subproblem_countermodel:
-  "p22_parent_costs_are_equal \<and>
+  "suminf p22_resolution_cost = suminf p22_verification_cost \<and>
    (\<forall>i j. i \<noteq> j \<longrightarrow> p22_resolution_cost i \<noteq> p22_verification_cost j) \<and>
    (\<forall>i. p22_resolution_cost i \<noteq> p22_verification_cost i)"
   using p22_parent_costs_are_equal p22_cross_index_costs_are_all_unequal
