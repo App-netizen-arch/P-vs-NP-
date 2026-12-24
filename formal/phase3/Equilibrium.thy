@@ -179,7 +179,7 @@ proof
   proof -
     have cast_equality:
       "of_nat ((3::nat) ^ Suc j) = of_nat ((2::nat) ^ Suc (Suc i))"
-      using power_equality_real by (simp add: of_nat_power)
+      by (metis of_nat_power of_nat_eq_iff power_equality_real)
     from cast_equality show ?thesis by simp
   qed
   have odd_left: "odd ((3::nat) ^ Suc j)" by simp
@@ -431,8 +431,10 @@ lemma finite_total_incompatible_with_infinitely_many_positive_step_costs:
 proof
   assume bounded: "\<exists>B. \<forall>n. (\<Sum>i<n. c i) \<le> B"
   then obtain B where bound: "\<forall>n. (\<Sum>i<n. c i) \<le> B" by blast
+  have unbounded: "\<forall>B. \<exists>n. B < (\<Sum>i<n. c i)"
+    by (rule positive_step_prefix_sums_unbounded[OF positive])
   obtain n where bigger: "B < (\<Sum>i<n. c i)"
-    using positive_step_prefix_sums_unbounded[OF positive] by blast
+    using unbounded by blast
   have upper: "(\<Sum>i<n. c i) \<le> B" using bound by blast
   from bigger upper show False by linarith
 qed
@@ -495,6 +497,7 @@ lemma corollary_2_1_profile_transfer:
     and verification_poly: "polynomial_time_profile verification"
   shows "polynomial_time_profile resolution"
   using parent_equilibrium verification_poly
-  unfolding profiles_in_equilibrium_def by simp
+  unfolding profiles_in_equilibrium_def polynomial_time_profile_def
+  by blast
 
 end
