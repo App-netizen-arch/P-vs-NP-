@@ -115,7 +115,7 @@ lemma phase3_toy_solved_pair_inventory:
 proof -
   have set_eq:
     "solved_pairs UNIV UNIV phase3_toy_solves = {(P3_A,P3_L0), (P3_B,P3_L1)}"
-  proof (unfold solved_pairs_def, rule set_eqI)
+  proof (unfold phase3_toy_solved_pairs_def solved_pairs_def, rule set_eqI)
     fix p :: "phase3_toy_problem \<times> phase3_toy_solution"
     obtain T L where p_eq: "p = (T,L)" by (cases p)
     show "p \<in> {(T,L). T \<in> UNIV \<and> L \<in> UNIV \<and> phase3_toy_solves L T}
