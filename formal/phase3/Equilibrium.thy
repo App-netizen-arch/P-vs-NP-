@@ -90,7 +90,7 @@ proof (induction n)
 next
   case (Suc n)
   have positive_n: "1 \<le> c n" by (rule positive)
-  show ?case using Suc.IH positive_n by simp
+  show ?case using Suc.IH positive_n by linarith
 qed
 
 lemma positive_step_prefix_sums_unbounded:
