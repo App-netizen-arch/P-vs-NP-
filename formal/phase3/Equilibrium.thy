@@ -42,10 +42,13 @@ lemma positive_step_prefix_sum_lower_bound:
   fixes c :: "nat \<Rightarrow> nat"
   assumes positive: "\<And>i. 1 \<le> c i"
   shows "n \<le> (\<Sum>i<n. c i)"
-proof -
-  have "(\<Sum>i<n. (1::nat)) \<le> (\<Sum>i<n. c i)"
-    by (rule sum_mono) (simp add: positive)
-  then show ?thesis by simp
+proof (induction n)
+  case 0
+  then show ?case by simp
+next
+  case (Suc n)
+  have positive_n: "1 \<le> c n" by (rule positive)
+  show ?case using Suc.IH positive_n by simp
 qed
 
 lemma positive_step_prefix_sums_unbounded:
@@ -54,9 +57,10 @@ lemma positive_step_prefix_sums_unbounded:
   shows "\<forall>B. \<exists>n. B < (\<Sum>i<n. c i)"
 proof
   fix B
-  have "Suc B \<le> (\<Sum>i<Suc B. c i)"
+  have lower: "Suc B \<le> (\<Sum>i<Suc B. c i)"
     by (rule positive_step_prefix_sum_lower_bound[OF positive])
-  then show "\<exists>n. B < (\<Sum>i<n. c i)" by (intro exI[of _ "Suc B"]) simp
+  show "\<exists>n. B < (\<Sum>i<n. c i)"
+    using lower by (intro exI[of _ "Suc B"]) simp
 qed
 
 section \<open>Proposition 2.2: the proper-subproblem reading\<close>
@@ -80,7 +84,7 @@ lemma p22_resolution_costs_sum_to_one:
   "(\<lambda>i. p22_resolution_cost i) sums 1"
 proof -
   have geometric: "(\<lambda>i. (1/2::real)^i) sums 2"
-    using geometric_sums[of "(1/2::real)"] by norm_num
+    using geometric_sums[of "(1/2::real)"] by auto
   have divided: "(\<lambda>i. (1/2::real)^i / 2) sums (2 / 2)"
     by (rule sums_divide[OF geometric])
   have same: "(\<lambda>i. p22_resolution_cost i) = (\<lambda>i. (1/2::real)^i / 2)"
@@ -92,7 +96,7 @@ lemma p22_verification_costs_sum_to_one:
   "(\<lambda>i. p22_verification_cost i) sums 1"
 proof -
   have geometric: "(\<lambda>i. (1/3::real)^i) sums (3/2)"
-    using geometric_sums[of "(1/3::real)"] by norm_num
+    using geometric_sums[of "(1/3::real)"] by auto
   have scaled: "(\<lambda>i. (2/3::real) * (1/3::real)^i) sums
       ((2/3::real) * (3/2::real))"
     by (rule sums_mult[OF geometric])
@@ -122,7 +126,7 @@ proof
         p22_verification_cost_def field_simps)
   have power_equality_nat:
     "(3::nat) ^ Suc j = 2 ^ Suc (Suc i)"
-    using power_equality_real by exact_mod_cast
+    using power_equality_real by (metis of_nat_eq_iff of_nat_power)
   have odd_left: "odd ((3::nat) ^ Suc j)" by simp
   have even_right: "even (2 ^ Suc (Suc i))" by simp
   from power_equality_nat odd_left even_right show False by simp
@@ -200,7 +204,14 @@ lemma finite_total_incompatible_with_infinitely_many_positive_step_costs:
   fixes c :: "nat \<Rightarrow> nat"
   assumes positive: "\<And>i. 1 \<le> c i"
   shows "\<not> (\<exists>B. \<forall>n. (\<Sum>i<n. c i) \<le> B)"
-  using positive_step_prefix_sums_unbounded[OF positive] by auto
+proof
+  assume bounded: "∃B. ∀n. (∑i<n. c i) ≤ B"
+  then obtain B where bound: "∀n. (∑i<n. c i) ≤ B" by blast
+  obtain n where bigger: "B < (∑i<n. c i)"
+    using positive_step_prefix_sums_unbounded[OF positive] by blast
+  have upper: "(∑i<n. c i) ≤ B" using bound by blast
+  from bigger upper show False by linarith
+qed
 
 text \<open>
 For genuine step counts, every terminating non-empty execution has a
