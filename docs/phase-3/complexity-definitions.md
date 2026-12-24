@@ -29,7 +29,7 @@ For a solved pair `(T,U)`, the source defines:
 
 The source aggregates costs over enumerated subproblems/subsolutions and uses these quantities in transfer claims. The source does not define a machine model, encoding, input-size parameter, algorithm-selection or optimality convention, or uniformity. Therefore a scalar cost for one abstract pair is not, by itself, an asymptotic polynomial-time bound.
 
-The Isabelle development separates (i) abstract non-negative pair-cost functions, (ii) size-indexed runtime profiles, and (iii) finite Python models. Phase 4 must provide the bridge from abstract problems to encoded inputs and uniform algorithms.
+The Isabelle development separates (i) abstract non-negative pair-cost functions, (ii) size-indexed runtime profiles, and (iii) finite aggregate countermodels. Python additionally checks the countable exact-rational construction using `fractions.Fraction`. Phase 4 must provide the bridge from abstract problems to encoded inputs and uniform algorithms.
 
 ## 3. Preliminary mathematical findings
 
@@ -52,7 +52,7 @@ Both positive series sum to one. Equality of any terms would imply
 ]
 an odd integer equalling an even integer. Hence all cross-index costs are unequal, parent totals are equal, and no diagonal indexed pair is in equilibrium. Isabelle formalizes the countable real-cost construction; Python checks exact rational partial sums and tails.
 
-This is an abstract real-cost countermodel. If costs must be positive integer step counts for infinitely many separately executed jobs, a finite parent total is impossible instead. These interpretations must not be conflated.
+The countable real-cost countermodel is independently checked in Python with exact rational arithmetic; Isabelle currently formalizes its finite aggregate analogue rather than the countable cross-index inequality. If costs must be positive integer step counts for infinitely many separately executed jobs, a finite parent total is impossible instead. These interpretations must not be conflated.
 
 ### P3-C — Theorem 2.5: polynomial transfer
 
@@ -82,7 +82,7 @@ Pointwise equality implies equality of sums over the same solved-pair index set.
 - `formal/phase3/Resolution_Complexity.thy`: abstract pair-cost model, size-indexed profiles, polynomial profile predicate, and polynomial doubling.
 - `formal/phase3/Verification_Complexity.thy`: separate scalar and profile equilibrium predicates.
 - `formal/phase3/Complexity_Sums.thy`: solved-pair and Cartesian-product aggregate definitions, conditional finite aggregate equality, and a finite countermodel.
-- `formal/phase3/Equilibrium.thy`: component inequalities, finite sums, geometric-series countermodel, integer step-cost lower bound, and conditional transfer lemmas.
+- `formal/phase3/Equilibrium.thy`: component inequalities, finite aggregate countermodel, integer step-cost lower bound, and conditional transfer lemmas.
 - `python/phase3/complexity_models.py`: finite cost models, exact rational sequences, and finite-sample polynomial checks.
 - `python/phase3/sum_experiments.py`: reproducible exact-arithmetic experiments.
 - `python/tests/test_phase3_complexity.py`: Phase 3 regression tests.
