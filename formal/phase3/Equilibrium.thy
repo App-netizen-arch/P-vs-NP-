@@ -266,6 +266,35 @@ lemma p22_no_proper_indexed_pair_is_in_equilibrium:
       p22_resolution_pair_cost.simps p22_verification_pair_cost.simps
       p22_cross_index_costs_are_all_unequal)
 
+lemma p22_no_proper_subproblem_equilibrium:
+  "\<not> (\<exists>Q L.
+      p22_subproblem Q P22_Parent \<and> Q \<noteq> P22_Parent \<and>
+      p22_subsolution L P22_ParentSolution \<and> L \<noteq> P22_ParentSolution \<and>
+      p22_solves L Q \<and> p22_pair_in_equilibrium Q L)"
+proof
+  assume exists_pair:
+    "\<exists>Q L. p22_subproblem Q P22_Parent \<and> Q \<noteq> P22_Parent \<and>
+      p22_subsolution L P22_ParentSolution \<and> L \<noteq> P22_ParentSolution \<and>
+      p22_solves L Q \<and> p22_pair_in_equilibrium Q L"
+  then obtain Q L where q_sub: "p22_subproblem Q P22_Parent"
+    and q_ne: "Q \<noteq> P22_Parent"
+    and l_sub: "p22_subsolution L P22_ParentSolution"
+    and l_ne: "L \<noteq> P22_ParentSolution"
+    and solves: "p22_solves L Q"
+    and equilibrium: "p22_pair_in_equilibrium Q L"
+    by blast
+  obtain i where q_eq: "Q = P22_Child i"
+    using p22_every_proper_subproblem_is_enumerated[OF q_sub q_ne] by blast
+  obtain j where l_eq: "L = P22_ChildSolution j"
+    using p22_every_proper_subsolution_is_enumerated[OF l_sub l_ne] by blast
+  have indices_equal: "i = j"
+    using solves q_eq l_eq by simp
+  have no_equilibrium:
+    "\<not> p22_pair_in_equilibrium (P22_Child i) (P22_ChildSolution i)"
+    by (rule p22_no_proper_indexed_pair_is_in_equilibrium)
+  show False using equilibrium q_eq l_eq indices_equal no_equilibrium by simp
+qed
+
 lemma p22_regular_chain_countermodel:
   "p22_pair_in_equilibrium P22_Parent P22_ParentSolution
    \<and> (\<forall>i. p22_subproblem (P22_Child (Suc i)) (P22_Child i))
