@@ -2,13 +2,13 @@ theory Resolution_Complexity
   imports Complex_Main
 begin
 
-text \\<open>
+text \<open>
 Phase 3 reconstructs the source's pair-level resolution and verification
 costs. The source calls them algorithmic times, but does not choose a machine,
 encoding, input-size parameter, or optimization convention. Accordingly,
 these are abstract non-negative real cost assignments. They are not yet
 claimed to be costs of uniform Turing-machine algorithms.
-\\<close>
+\<close>
 
 type_synonym runtime_profile = "nat ⇒ real"
 
@@ -64,11 +64,11 @@ lemma equilibrium_is_symmetric_in_costs:
 
 end
 
-text \\<open>
+text \<open>
 Polynomial time is a property of a size-indexed family, not of a single
 scalar Cr(T,L). The profile above deliberately makes the missing size
 parameter explicit. Phase 4 must connect that parameter to encoded input
 length and uniform algorithms.
-\\<close>
+\<close>
 
 end
