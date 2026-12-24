@@ -30,30 +30,19 @@ Phase 1 deliberately leaves \(P_Y(X)\) and \(S_Y(X)\) as abstract set-valued ope
 
 ## Phase 2 — Foundational structural claims
 
-**Status:** complete for the declared abstract-semantic audit scope on `phase-2/independent-foundational-audit`, tracked by PR #6. The Phase 2 formal and Python implementation audited here is unchanged from `6638b6c7586636cd2d659afaccb7efe4021071a4`. The documentation/verification-record checkpoint `dc636caabdc81078ba9585db345824d25dac4d46` was checked by the latest completed pull-request workflow [#408](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50620367107), which passed on merge-ref `4ae7280818ce8c9f70430f8c713b56e9e3f139fe` (PR checkpoint against base `a1c78bbae5a2106ec96be6b9c553bf74feff65f6`): Python compilation, source-manifest validation, **68 repository tests**, and Isabelle2026 session `P_vs_NP_Scaffold` all passed. PR #6 remains open and unmerged. Stronger operational interpretations remain qualifications, not refutations.
+**Status:** complete for the declared abstract-semantic audit scope. The Phase 2 implementation is included in `main` through merged PR #6 (20 December 2026). Paper A, which consolidates Phases 0–2, was merged through PR #7 (23 December 2026). The recorded Phase 2 formal and Python baseline is `6638b6c7586636cd2d659afaccb7efe4021071a4`. Phase 2 establishes conditional results and finite countermodels only under its declared abstract interface. Stronger operational interpretations remain qualifications. It makes no P-versus-NP conclusion.
 
-Current scope:
-- Theorem 1.6 and its existential logical negation;
-- coverage, problem-to-solution-space bridge, and solution-space composition as distinct obligations;
-- companion countermodels strengthened by earlier Proposition 1.1, \(Solves(X,Y)\Rightarrow X\in S_Y(X)\);
-- the entropy sequence, strict nesting of its finite solution spaces, cardinality growth, and formal convergence to zero; the separate infinite-index/domain question remains for Phase 3;
-- abstract-space countermodels for Propositions 1.2 and 1.3;
-- reducibility and irreducibility, Proposition 1.4 under explicit transitivity and antisymmetry;
-- a total-order countermodel to Theorem 1.11 under both all-subproblems enumeration and the proof's proper-subproblem-chain reading (with V as upper bound);
-- mutual-providing equivalence and quotient/overlap results under explicit equivalence axioms;
-- Python finite models, exact rational entropy checks, and exhaustive enumeration of 16 tiny abstract problem-space assignments.
-
-The source-fidelity refactor preserves the Phase 1 abstract operators. The Phase 2 formal and Python implementation audited here is unchanged from `6638b6c7586636cd2d659afaccb7efe4021071a4`. The documentation/verification-record checkpoint `dc636caabdc81078ba9585db345824d25dac4d46` was checked by the latest completed pull-request workflow [#408](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50620367107), which passed on merge-ref `4ae7280818ce8c9f70430f8c713b56e9e3f139fe` (PR checkpoint against base `a1c78bbae5a2106ec96be6b9c553bf74feff65f6`): Python compilation, source-manifest validation, **68 repository tests**, and Isabelle2026 session `P_vs_NP_Scaffold` all passed. PR #6 remains open and unmerged. The formal theories and countermodels are reviewed against the source definitions. The reports distinguish non-entailment under the abstract interface from stronger operational readings. The strengthened Theorem 1.6 and Proposition 1.3 companion countermodels satisfy earlier Proposition 1.1; Proposition 1.2 is checked against it. The entropy counterexample formally proves strict nesting, strict cardinality growth, and convergence of reciprocal entropy to zero. The regression suite executes the finite-countermodel inventory script.
+Current scope includes Theorem 1.6 and its exact existential negation; separate coverage, problem-to-solution-space bridge and composition obligations; Proposition 1.1-strengthened countermodels; entropy strict nesting and convergence to zero; Propositions 1.2–1.3; Proposition 1.4 under explicit order assumptions; Theorem 1.11 under two sequence-enumeration readings; and conditional equivalence/quotient results. The Phase 2 CI baseline recorded 68 Python tests and a successful Isabelle2026 session.
 
 Detailed source analyses:
-- docs/phase-2/theorem-1-6-audit.md
-- docs/phase-2/order-and-equivalence-audit.md
+- `docs/phase-2/theorem-1-6-audit.md`
+- `docs/phase-2/order-and-equivalence-audit.md`
 
 Primary source: https://vixra.org/pdf/2412.0121v1.pdf, printed pp. 1–4.
 
 ## Phase 3 — Complexity definitions
 
-Reconstruct resolution and verification complexity, aggregate sums, equilibrium, and transfer principles. Make finiteness, convergence, codomains, and uniformity assumptions explicit.
+**Status:** in progress on branch `phase-3/complexity-foundations`. The source reconstruction covers Section 2 of viXra:2412.0121 v1, printed pp. 4–8, and the cited supporting preprint viXra:2409.0036 v1. Initial Isabelle/HOL theories and Python finite/exact-arithmetic models are being developed for pair costs, equilibrium, sums, and transfer claims. The current work distinguishes abstract pair-level costs from size-indexed runtime profiles. The key unresolved obligations are the source's cost codomain and algorithm model, the proper-subproblem interpretation of Proposition 2.2, countable convergence/decomposition laws, and uniform polynomial-time bounds. Phase 3 is not complete; no P-versus-NP result is claimed.
 
 ## Phase 4 — NP verifier bridge
 
@@ -77,4 +66,4 @@ A phase requires inspected source material, Isabelle build evidence where formal
 
 ## Current status
 
-Phase 0 is complete and merged. Phase 1 is complete as a source-boundary audit. Phase 2 is complete for the declared abstract-semantic scope on PR #6; the latest completed pull-request validation recorded here is workflow #408, with 68 Python tests and the Isabelle2026 session passing. PR #6 remains open and unmerged, and its operational-semantic limits are explicit. Phases 3–7 have not started. No result for P versus NP is claimed.
+Phase 0 is complete and merged. Phase 1 is complete as a source-boundary audit. Phase 2 is complete for its declared abstract-semantic scope and is merged into `main` through PR #6; Paper A was merged through PR #7. Phase 3 is in progress on `phase-3/complexity-foundations`. Phases 4–7 have not started. No result for P versus NP is claimed.
