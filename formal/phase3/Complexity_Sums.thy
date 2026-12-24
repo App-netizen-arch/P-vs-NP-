@@ -2,13 +2,13 @@ theory Complexity_Sums
   imports Verification_Complexity
 begin
 
-text ‹
+text \\<open>
 The source's aggregate formulas use nested sums over problem and solution
 spaces. Its prose says each problem has a solution in the solution space,
 but the displayed summation does not unambiguously restrict the inner index
 to solutions that solve that problem. We formalize both readings:
 (1) the solved-pair index set, and (2) the full Cartesian product.
-›
+\\<close>
 
 definition solved_pairs :: "'problem set ⇒ 'solution set ⇒
     ('solution ⇒ 'problem ⇒ bool) ⇒ ('problem × 'solution) set" where
@@ -42,7 +42,7 @@ lemma proposition_2_4_solved_pair_reading:
          verification_aggregate Cv (solved_pairs P S solves)"
   by (rule aggregate_equality_on_solved_pairs[OF finite_pairs pointwise])
 
-section ‹Countermodel to the unrestricted Cartesian-product reading›
+section \\<open>Countermodel to the unrestricted Cartesian-product reading\\<close>
 
 datatype phase3_toy_problem = P3_T
 
