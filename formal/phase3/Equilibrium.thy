@@ -45,14 +45,12 @@ lemma summable_term_strictly_below_total_if_other_positive:
   shows "f i < suminf f"
 proof -
   have finite_pair: "finite {i,j}" by simp
-  have nonnegative_outside: "\<And>n. n \<notin> {i,j} \<Longrightarrow> 0 \<le> f n"
-  proof -
+  have pair_bound: "sum f {i,j} \<le> suminf f"
+  proof (rule sum_le_suminf[OF summable_f finite_pair])
     fix n
-    assume "n \<notin> {i,j}"
+    assume "n \<in> - {i,j}"
     show "0 \<le> f n" by (rule nonnegative)
   qed
-  have pair_bound: "sum f {i,j} \<le> suminf f"
-    by (rule sum_le_suminf[OF summable_f finite_pair nonnegative_outside])
   have pair_sum: "sum f {i,j} = f i + f j"
     using different by simp
   from pair_bound pair_sum positive_other show ?thesis
@@ -68,7 +66,11 @@ proof -
   fix i
   let ?j = "if i = 0 then 1 else 0"
   have nonnegative: "\<And>n. 0 \<le> f n"
-    using positive by linarith
+  proof -
+    fix n
+    have "0 < f n" by (rule positive)
+    then show "0 \<le> f n" by linarith
+  qed
   have different: "?j \<noteq> i" by auto
   have positive_other: "0 < f ?j" by (rule positive)
   show "f i < suminf f"
