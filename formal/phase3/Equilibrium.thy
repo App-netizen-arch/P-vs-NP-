@@ -322,9 +322,9 @@ proof
   show False
   proof (cases Q)
     case P22_Parent
-    with solves obtain L0 where "L = P22_ParentSolution"
-      by (cases L) auto
-    with equilibrium nonparent P22_Parent show False by simp
+    have l_eq: "L = P22_ParentSolution"
+      using P22_Parent solves by (cases L) auto
+    with nonparent P22_Parent show False by simp
   next
     case (P22_Child i)
     with solves obtain j where "L = P22_ChildSolution j" and "i = j"
