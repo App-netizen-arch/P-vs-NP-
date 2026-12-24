@@ -32,7 +32,7 @@ proof (rule sum.cong)
   show "I = I" by simp
 next
   fix i
-  assume i_mem: "i ∈ I"
+  assume i_mem: "i \<in> I"
   show "cr i = cv i" by (rule pointwise[OF i_mem])
 qed
 
@@ -205,11 +205,11 @@ lemma finite_total_incompatible_with_infinitely_many_positive_step_costs:
   assumes positive: "\<And>i. 1 \<le> c i"
   shows "\<not> (\<exists>B. \<forall>n. (\<Sum>i<n. c i) \<le> B)"
 proof
-  assume bounded: "∃B. ∀n. (∑i<n. c i) ≤ B"
-  then obtain B where bound: "∀n. (∑i<n. c i) ≤ B" by blast
-  obtain n where bigger: "B < (∑i<n. c i)"
+  assume bounded: "\<exists>B. \<forall>n. (\<Sum>i<n. c i) \<le> B"
+  then obtain B where bound: "\<forall>n. (\<Sum>i<n. c i) \<le> B" by blast
+  obtain n where bigger: "B < (\<Sum>i<n. c i)"
     using positive_step_prefix_sums_unbounded[OF positive] by blast
-  have upper: "(∑i<n. c i) ≤ B" using bound by blast
+  have upper: "(\<Sum>i<n. c i) \<le> B" using bound by blast
   from bigger upper show False by linarith
 qed
 
