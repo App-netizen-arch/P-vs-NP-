@@ -82,48 +82,30 @@ definition phase3_toy_all_pairs ::
   "phase3_toy_all_pairs =
     {(P3_A,P3_L0), (P3_A,P3_L1), (P3_B,P3_L0), (P3_B,P3_L1)}"
 
+fun phase3_toy_solution_witness :: "phase3_toy_problem \<Rightarrow> phase3_toy_solution" where
+  "phase3_toy_solution_witness P3_A = P3_L0"
+| "phase3_toy_solution_witness P3_B = P3_L1"
+
+fun phase3_toy_problem_witness :: "phase3_toy_solution \<Rightarrow> phase3_toy_problem" where
+  "phase3_toy_problem_witness P3_L0 = P3_A"
+| "phase3_toy_problem_witness P3_L1 = P3_B"
+
 lemma phase3_toy_every_problem_has_a_solution:
-  "\<forall>T. \<exists>L. phase3_toy_solves L T"
-proof
-  fix T
-  show "\<exists>L. phase3_toy_solves L T"
-  proof (cases T)
-    case P3_A
-    then show ?thesis by (rule exI[of _ P3_L0]) (simp add: phase3_toy_solves.simps)
-  next
-    case P3_B
-    then show ?thesis by (rule exI[of _ P3_L1]) (simp add: phase3_toy_solves.simps)
-  qed
-qed
+  "\<forall>T. phase3_toy_solves (phase3_toy_solution_witness T) T"
+  by (cases T; simp add: phase3_toy_solution_witness.simps phase3_toy_solves.simps)
 
 lemma phase3_toy_every_solution_solves_a_problem:
-  "\<forall>L. \<exists>T. phase3_toy_solves L T"
-proof
-  fix L
-  show "\<exists>T. phase3_toy_solves L T"
-  proof (cases L)
-    case P3_L0
-    then show ?thesis by (rule exI[of _ P3_A]) (simp add: phase3_toy_solves.simps)
-  next
-    case P3_L1
-    then show ?thesis by (rule exI[of _ P3_B]) (simp add: phase3_toy_solves.simps)
-  qed
-qed
+  "\<forall>L. phase3_toy_solves L (phase3_toy_problem_witness L)"
+  by (cases L; simp add: phase3_toy_problem_witness.simps phase3_toy_solves.simps)
 
 lemma phase3_toy_solved_pair_inventory:
   "phase3_toy_solved_pairs = {(P3_A,P3_L0), (P3_B,P3_L1)}"
-proof -
-  have set_eq:
-    "solved_pairs UNIV UNIV phase3_toy_solves = {(P3_A,P3_L0), (P3_B,P3_L1)}"
-  proof (unfold phase3_toy_solved_pairs_def solved_pairs_def, rule set_eqI)
-    fix p :: "phase3_toy_problem \<times> phase3_toy_solution"
-    obtain T L where p_eq: "p = (T,L)" by (cases p)
-    show "p \<in> {(T,L). T \<in> UNIV \<and> L \<in> UNIV \<and> phase3_toy_solves L T}
-        \<longleftrightarrow> p \<in> {(P3_A,P3_L0), (P3_B,P3_L1)}"
-      using p_eq by (cases T; cases L; simp add: phase3_toy_solves.simps)
-  qed
-  show ?thesis
-    by (simp add: phase3_toy_solved_pairs_def set_eq)
+proof (unfold phase3_toy_solved_pairs_def solved_pairs_def, rule set_eqI)
+  fix p :: "phase3_toy_problem \<times> phase3_toy_solution"
+  obtain T L where p_eq: "p = (T,L)" by (cases p)
+  show "p \<in> {(T,L). T \<in> UNIV \<and> L \<in> UNIV \<and> phase3_toy_solves L T}
+      \<longleftrightarrow> p \<in> {(P3_A,P3_L0), (P3_B,P3_L1)}"
+    by (subst p_eq; cases T; cases L; simp add: phase3_toy_solves.simps)
 qed
 
 lemma phase3_toy_pairwise_equality_on_solved_pairs:
