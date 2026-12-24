@@ -177,10 +177,8 @@ proof
   have power_equality_nat:
     "(3::nat) ^ Suc j = 2 ^ Suc (Suc i)"
   proof -
-    have cast_equality:
-      "of_nat ((3::nat) ^ Suc j) = of_nat ((2::nat) ^ Suc (Suc i))"
-      by (metis of_nat_power of_nat_eq_iff power_equality_real)
-    from cast_equality show ?thesis by simp
+    show ?thesis
+      using power_equality_real by (exact_mod_cast)
   qed
   have odd_left: "odd ((3::nat) ^ Suc j)" by simp
   have even_right: "even (2 ^ Suc (Suc i))" by simp
@@ -431,13 +429,12 @@ lemma finite_total_incompatible_with_infinitely_many_positive_step_costs:
 proof
   assume bounded: "\<exists>B. \<forall>n. (\<Sum>i<n. c i) \<le> B"
   then obtain B where bound: "\<forall>n. (\<Sum>i<n. c i) \<le> B" by blast
-  have unbounded: "\<forall>B. \<exists>n. B < (\<Sum>i<n. c i)"
-    by (rule positive_step_prefix_sums_unbounded[OF positive])
-  obtain n where bigger: "B < (\<Sum>i<n. c i)"
-    using unbounded by blast
-  have upper: "(\<Sum>i<n. c i) \<le> B" using bound by blast
-  from bigger upper show False by linarith
+  have lower: "Suc B \<le> (\<Sum>i<Suc B. c i)"
+    by (rule positive_step_prefix_sum_lower_bound[OF positive])
+  have upper: "(\<Sum>i<Suc B. c i) \<le> B" using bound by blast
+  from lower upper show False by linarith
 qed
+
 
 text \<open>
 For genuine step counts, every terminating non-empty execution has a
@@ -496,8 +493,17 @@ lemma corollary_2_1_profile_transfer:
   assumes parent_equilibrium: "profiles_in_equilibrium resolution verification"
     and verification_poly: "polynomial_time_profile verification"
   shows "polynomial_time_profile resolution"
-  using parent_equilibrium verification_poly
-  unfolding profiles_in_equilibrium_def polynomial_time_profile_def
-  by blast
+proof -
+  obtain c d where c_nonneg: "0 \<le> c"
+    and verification_bound:
+      "\<forall>n. 0 \<le> verification n \<and>
+        verification n \<le> c * (real n + 1) ^ d"
+    using verification_poly unfolding polynomial_time_profile_def by blast
+  have equal_profiles: "\<forall>n. resolution n = verification n"
+    using parent_equilibrium unfolding profiles_in_equilibrium_def .
+  show ?thesis
+    unfolding polynomial_time_profile_def
+    using c_nonneg verification_bound equal_profiles by blast
+qed
 
 end
