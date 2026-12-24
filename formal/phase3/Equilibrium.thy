@@ -120,7 +120,7 @@ lemma p22_resolution_costs_sum_to_one:
   "(\<lambda>i. p22_resolution_cost i) sums 1"
 proof -
   have geometric: "(\<lambda>i. (1/2::real)^i) sums 2"
-    using geometric_sums[of "(1/2::real)"] by auto
+    using geometric_sums[of "(1/2::real)"] by simp
   have divided: "(\<lambda>i. (1/2::real)^i / 2) sums (2 / 2)"
     by (rule sums_divide[OF geometric])
   have same: "(\<lambda>i. p22_resolution_cost i) = (\<lambda>i. (1/2::real)^i / 2)"
@@ -132,7 +132,7 @@ lemma p22_verification_costs_sum_to_one:
   "(\<lambda>i. p22_verification_cost i) sums 1"
 proof -
   have geometric: "(\<lambda>i. (1/3::real)^i) sums (3/2)"
-    using geometric_sums[of "(1/3::real)"] by auto
+    using geometric_sums[of "(1/3::real)"] by simp
   have scaled: "(\<lambda>i. (2/3::real) * (1/3::real)^i) sums
       ((2/3::real) * (3/2::real))"
     by (rule sums_mult[OF geometric])
@@ -213,7 +213,7 @@ fun p22_subsolution :: "p22_solution \<Rightarrow> p22_solution \<Rightarrow> bo
 
 fun p22_solves :: "p22_solution \<Rightarrow> p22_problem \<Rightarrow> bool" where
   "p22_solves P22_ParentSolution P22_Parent = True"
-| "p22_solves (P22_ChildSolution i) (P22_Child i) = True"
+| "p22_solves (P22_ChildSolution i) (P22_Child j) = (i = j)"
 | "p22_solves _ _ = False"
 
 fun p22_resolution_pair_cost :: "p22_problem \<Rightarrow> p22_solution \<Rightarrow> real" where
