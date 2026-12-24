@@ -24,29 +24,43 @@ from phase3.complexity_models import (  # noqa: E402
 class PairAndAggregateTests(unittest.TestCase):
     def test_aggregate_equality_on_same_solved_pair_set(self) -> None:
         model = FiniteComplexityModel(
-            problems=frozenset({"T"}),
+            problems=frozenset({"A", "B"}),
             solutions=frozenset({"L0", "L1"}),
-            solves=frozenset({("L0", "T")}),
-            resolution={("T", "L0"): 7, ("T", "L1"): 2},
-            verification={("T", "L0"): 7, ("T", "L1"): 9},
+            solves=frozenset({("L0", "A"), ("L1", "B")}),
+            resolution={
+                ("A", "L0"): 1, ("A", "L1"): 2,
+                ("B", "L0"): 4, ("B", "L1"): 1,
+            },
+            verification={
+                ("A", "L0"): 1, ("A", "L1"): 3,
+                ("B", "L0"): 5, ("B", "L1"): 1,
+            },
         )
         self.assertTrue(model.all_solved_pairs_are_in_equilibrium())
-        self.assertEqual(model.aggregate_resolution(model.solved_pairs), 7)
-        self.assertEqual(model.aggregate_verification(model.solved_pairs), 7)
+        self.assertEqual(model.aggregate_resolution(model.solved_pairs), 2)
+        self.assertEqual(model.aggregate_verification(model.solved_pairs), 2)
         self.assertTrue(model.aggregate_equilibrium_on(model.solved_pairs))
 
     def test_cartesian_aggregate_not_implied_by_solved_pair_equality(self) -> None:
-        problems = ["T"]
+        problems = ["A", "B"]
         solutions = ["L0", "L1"]
-        solves = lambda solution, problem: (solution, problem) == ("L0", "T")
-        cr = lambda problem, solution: 1 if solution == "L0" else 2
-        cv = lambda problem, solution: 1 if solution == "L0" else 3
+        solves = lambda solution, problem: (solution, problem) in {
+            ("L0", "A"), ("L1", "B")
+        }
+        cr = lambda problem, solution: {
+            ("A", "L0"): 1, ("A", "L1"): 2,
+            ("B", "L0"): 4, ("B", "L1"): 1,
+        }[(problem, solution)]
+        cv = lambda problem, solution: {
+            ("A", "L0"): 1, ("A", "L1"): 3,
+            ("B", "L0"): 5, ("B", "L1"): 1,
+        }[(problem, solution)]
         solved_cr = aggregate_on_solved_pairs(problems, solutions, solves, cr)
         solved_cv = aggregate_on_solved_pairs(problems, solutions, solves, cv)
         all_cr = aggregate_on_cartesian_product(problems, solutions, cr)
         all_cv = aggregate_on_cartesian_product(problems, solutions, cv)
-        self.assertEqual((solved_cr, solved_cv), (1, 1))
-        self.assertEqual((all_cr, all_cv), (3, 4))
+        self.assertEqual((solved_cr, solved_cv), (2, 2))
+        self.assertEqual((all_cr, all_cv), (8, 10))
         self.assertNotEqual(all_cr, all_cv)
 
     def test_strict_component_inequality_needs_positive_remainder(self) -> None:
