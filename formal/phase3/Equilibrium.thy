@@ -196,6 +196,87 @@ lemma proposition_2_2_literal_reflexive_reading:
   shows "\<exists>Q L. subproblem Q T \<and> subsolution L U \<and> solves L Q \<and> Cr Q L = Cv Q L"
   using subproblem_refl subsolution_refl solves parent_equilibrium by blast
 
+datatype p22_problem = P22_Parent | P22_Child nat
+datatype p22_solution = P22_ParentSolution | P22_ChildSolution nat
+
+fun p22_subproblem :: "p22_problem \<Rightarrow> p22_problem \<Rightarrow> bool" where
+  "p22_subproblem P22_Parent P22_Parent = True"
+| "p22_subproblem (P22_Child i) P22_Parent = True"
+| "p22_subproblem (P22_Child j) (P22_Child i) = (i \<le> j)"
+| "p22_subproblem _ _ = False"
+
+fun p22_subsolution :: "p22_solution \<Rightarrow> p22_solution \<Rightarrow> bool" where
+  "p22_subsolution P22_ParentSolution P22_ParentSolution = True"
+| "p22_subsolution (P22_ChildSolution i) P22_ParentSolution = True"
+| "p22_subsolution (P22_ChildSolution j) (P22_ChildSolution i) = (i \<le> j)"
+| "p22_subsolution _ _ = False"
+
+fun p22_solves :: "p22_solution \<Rightarrow> p22_problem \<Rightarrow> bool" where
+  "p22_solves P22_ParentSolution P22_Parent = True"
+| "p22_solves (P22_ChildSolution i) (P22_Child i) = True"
+| "p22_solves _ _ = False"
+
+fun p22_resolution_pair_cost :: "p22_problem \<Rightarrow> p22_solution \<Rightarrow> real" where
+  "p22_resolution_pair_cost P22_Parent P22_ParentSolution = suminf p22_resolution_cost"
+| "p22_resolution_pair_cost (P22_Child i) (P22_ChildSolution j) =
+    (if i = j then p22_resolution_cost i else 0)"
+| "p22_resolution_pair_cost _ _ = 0"
+
+fun p22_verification_pair_cost :: "p22_problem \<Rightarrow> p22_solution \<Rightarrow> real" where
+  "p22_verification_pair_cost P22_Parent P22_ParentSolution = suminf p22_verification_cost"
+| "p22_verification_pair_cost (P22_Child i) (P22_ChildSolution j) =
+    (if i = j then p22_verification_cost i else 0)"
+| "p22_verification_pair_cost _ _ = 0"
+
+definition p22_pair_in_equilibrium :: "p22_problem \<Rightarrow> p22_solution \<Rightarrow> bool" where
+  "p22_pair_in_equilibrium T U \<longleftrightarrow>
+    p22_solves U T \<and> p22_resolution_pair_cost T U = p22_verification_pair_cost T U"
+
+lemma p22_child_sequence_is_descending:
+  "p22_subproblem (P22_Child (Suc i)) (P22_Child i)"
+  by simp
+
+lemma p22_subsolution_sequence_is_descending:
+  "p22_subsolution (P22_ChildSolution (Suc i)) (P22_ChildSolution i)"
+  by simp
+
+lemma p22_every_proper_subproblem_is_enumerated:
+  assumes "p22_subproblem Q P22_Parent" "Q \<noteq> P22_Parent"
+  shows "\<exists>i. Q = P22_Child i"
+  using assms by (cases Q) auto
+
+lemma p22_every_proper_subsolution_is_enumerated:
+  assumes "p22_subsolution L P22_ParentSolution" "L \<noteq> P22_ParentSolution"
+  shows "\<exists>i. L = P22_ChildSolution i"
+  using assms by (cases L) auto
+
+lemma p22_each_indexed_child_is_solved:
+  "p22_solves (P22_ChildSolution i) (P22_Child i)"
+  by simp
+
+lemma p22_parent_pair_is_in_equilibrium:
+  "p22_pair_in_equilibrium P22_Parent P22_ParentSolution"
+  by (simp add: p22_pair_in_equilibrium_def
+      p22_resolution_pair_cost.simps p22_verification_pair_cost.simps
+      p22_parent_costs_are_equal)
+
+lemma p22_no_proper_indexed_pair_is_in_equilibrium:
+  "\<not> p22_pair_in_equilibrium (P22_Child i) (P22_ChildSolution i)"
+  by (simp add: p22_pair_in_equilibrium_def
+      p22_resolution_pair_cost.simps p22_verification_pair_cost.simps
+      p22_cross_index_costs_are_all_unequal)
+
+lemma p22_regular_chain_countermodel:
+  "p22_pair_in_equilibrium P22_Parent P22_ParentSolution
+   \<and> (\<forall>i. p22_subproblem (P22_Child (Suc i)) (P22_Child i))
+   \<and> (\<forall>i. p22_subsolution (P22_ChildSolution (Suc i)) (P22_ChildSolution i))
+   \<and> (\<forall>i. p22_solves (P22_ChildSolution i) (P22_Child i))
+   \<and> (\<forall>i. \<not> p22_pair_in_equilibrium (P22_Child i) (P22_ChildSolution i))"
+  using p22_parent_pair_is_in_equilibrium p22_child_sequence_is_descending
+    p22_subsolution_sequence_is_descending p22_each_indexed_child_is_solved
+    p22_no_proper_indexed_pair_is_in_equilibrium
+  by blast
+
 section \<open>Proposition 2.3: bottom-up equilibrium transfer\<close>
 
 lemma finite_proposition_2_3:
