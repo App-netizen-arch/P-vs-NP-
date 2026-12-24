@@ -71,7 +71,8 @@ proof -
     have "0 < f n" by (rule positive)
     then show "0 \<le> f n" by linarith
   qed
-  have different: "?j \<noteq> i" by auto
+  have different: "?j \<noteq> i"
+    by (cases i) simp_all
   have positive_other: "0 < f ?j" by (rule positive)
   show "f i < suminf f"
     by (rule summable_term_strictly_below_total_if_other_positive[
