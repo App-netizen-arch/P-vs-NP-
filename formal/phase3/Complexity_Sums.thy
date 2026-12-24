@@ -74,10 +74,11 @@ definition phase3_toy_solved_pairs ::
 
 definition phase3_toy_all_pairs ::
   "(phase3_toy_problem \<times> phase3_toy_solution) set" where
-  "phase3_toy_all_pairs = {(P3_T,P3_L0), (P3_T,P3_L1)}"
+  "phase3_toy_all_pairs =
+    {(P3_A,P3_L0), (P3_A,P3_L1), (P3_B,P3_L0), (P3_B,P3_L1)}"
 
 lemma phase3_toy_solved_pair_inventory:
-  "phase3_toy_solved_pairs = {(P3_T,P3_L0)}"
+  "phase3_toy_solved_pairs = {(P3_A,P3_L0), (P3_B,P3_L1)}"
 proof (unfold phase3_toy_solved_pairs_def solved_pairs_def, rule set_eqI)
   fix p
   show "p ∈ {(T,L). T ∈ UNIV ∧ L ∈ UNIV ∧ phase3_toy_solves L T}
