@@ -36,9 +36,9 @@ proof (rule sum.cong)
   show "pairs = pairs" by simp
 next
   fix p
-  assume p_mem: "p ∈ pairs"
+  assume p_mem: "p \<in> pairs"
   obtain T L where p_eq: "p = (T,L)" by (cases p)
-  show "(case p of (T,L) ⇒ Cr T L) = (case p of (T,L) ⇒ Cv T L)"
+  show "(case p of (T,L) \<Rightarrow> Cr T L) = (case p of (T,L) \<Rightarrow> Cv T L)"
     using pointwise[of T L] p_mem p_eq by simp
 qed
 
