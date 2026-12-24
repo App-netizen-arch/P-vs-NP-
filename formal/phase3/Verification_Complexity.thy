@@ -9,11 +9,11 @@ does not identify the algorithms, their encodings, or their behavior on
 alternative solutions.
 \<close>
 
-definition pair_costs_in_equilibrium :: "real ⇒ real ⇒ bool" where
-  "pair_costs_in_equilibrium cr cv ⟷ cr = cv"
+definition pair_costs_in_equilibrium :: "real \<Rightarrow> real \<Rightarrow> bool" where
+  "pair_costs_in_equilibrium cr cv \<longleftrightarrow> cr = cv"
 
-definition profiles_in_equilibrium :: "runtime_profile ⇒ runtime_profile ⇒ bool" where
-  "profiles_in_equilibrium cr cv ⟷ (∀n. cr n = cv n)"
+definition profiles_in_equilibrium :: "runtime_profile \<Rightarrow> runtime_profile \<Rightarrow> bool" where
+  "profiles_in_equilibrium cr cv \<longleftrightarrow> (\<forall>n. cr n = cv n)"
 
 lemma profile_equilibrium_implies_each_size_equilibrium:
   assumes "profiles_in_equilibrium cr cv"
@@ -21,8 +21,8 @@ lemma profile_equilibrium_implies_each_size_equilibrium:
   using assms by (simp add: profiles_in_equilibrium_def)
 
 lemma pair_equilibrium_is_not_profile_equilibrium:
-  "pair_costs_in_equilibrium 3 3 ∧
-   ¬ profiles_in_equilibrium (λn. 3) (λn. 3 + real n)"
+  "pair_costs_in_equilibrium 3 3 \<and>
+   \<not> profiles_in_equilibrium (\<lambda>n. 3) (\<lambda>n. 3 + real n)"
   by (simp add: pair_costs_in_equilibrium_def profiles_in_equilibrium_def)
 
 text \<open>
