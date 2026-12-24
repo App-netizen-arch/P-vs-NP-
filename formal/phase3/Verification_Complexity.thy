@@ -26,9 +26,9 @@ lemma pair_equilibrium_is_not_profile_equilibrium:
   unfolding pair_costs_in_equilibrium_def profiles_in_equilibrium_def
 proof
   show "3 = 3" by simp
-  show "¬ (∀n. 3 = 3 + real n)"
+  show "\<not> (\<forall>n. 3 = 3 + real n)"
   proof
-    assume all_equal: "∀n. 3 = 3 + real n"
+    assume all_equal: "\<forall>n. 3 = 3 + real n"
     have "3 = 3 + real (1::nat)" using all_equal by blast
     then show False by simp
   qed
