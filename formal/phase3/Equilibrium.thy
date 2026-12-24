@@ -60,7 +60,7 @@ lemma positive_summable_terms_strictly_below_total:
   shows "\<And>i. f i < suminf f"
 proof -
   fix i
-  let ?j = "if i = 0 then 1 else 0"
+  let ?j :: nat = "if i = 0 then 1 else 0"
   have nonnegative: "\<And>n. 0 \<le> f n"
   proof -
     fix n
@@ -69,7 +69,7 @@ proof -
   qed
   have different: "?j \<noteq> i"
     by (cases i) simp_all
-  have positive_other: "0 < f ?j" by (rule positive)
+  have positive_other: "0 < f ?j" using positive[of ?j] .
   show "f i < suminf f"
     by (rule summable_term_strictly_below_total_if_other_positive[
           OF summable_f nonnegative different positive_other])
