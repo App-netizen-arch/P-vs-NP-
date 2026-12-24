@@ -28,7 +28,13 @@ lemma finite_sum_equal_if_terms_equal:
   assumes finite_index: "finite I"
     and pointwise: "\<And>i. i \<in> I \<Longrightarrow> cr i = cv i"
   shows "(\<Sum>i\<in>I. cr i) = (\<Sum>i\<in>I. cv i)"
-  using finite_index pointwise by (rule sum.cong) auto
+proof (rule sum.cong)
+  show "I = I" by simp
+next
+  fix i
+  assume i_mem: "i ∈ I"
+  show "cr i = cv i" by (rule pointwise[OF i_mem])
+qed
 
 section \<open>Positive integer step costs cannot have a finite infinite sum\<close>
 
