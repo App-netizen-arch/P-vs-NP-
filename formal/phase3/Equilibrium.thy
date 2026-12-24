@@ -63,10 +63,13 @@ lemma positive_summable_terms_strictly_below_total:
 proof -
   fix i
   let ?j = "if i = 0 then 1 else 0"
+  have nonnegative: "\<And>n. 0 \<le> f n"
+    using positive by linarith
   have different: "?j \<noteq> i" by auto
+  have positive_other: "0 < f ?j" by (rule positive)
   show "f i < suminf f"
     by (rule summable_term_strictly_below_total_if_other_positive[
-          OF summable_f _ different positive[of ?j]]) auto
+          OF summable_f nonnegative different positive_other])
 qed
 
 section \<open>Positive integer step costs cannot have a finite infinite sum\<close>
