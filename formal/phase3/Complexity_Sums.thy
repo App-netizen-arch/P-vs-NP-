@@ -131,7 +131,17 @@ lemma proposition_2_4_requires_matching_index_set:
   "phase3_toy_pairwise_equality_on_solved_pairs \<and>
    phase3_toy_solved_pair_aggregates_equal \<and>
    phase3_toy_cartesian_aggregates_differ"
-  by (intro conjI;
-      assumption)
+proof
+  show "phase3_toy_pairwise_equality_on_solved_pairs"
+    by (rule phase3_toy_pairwise_equality_on_solved_pairs)
+  show "phase3_toy_solved_pair_aggregates_equal \<and>
+        phase3_toy_cartesian_aggregates_differ"
+  proof
+    show "phase3_toy_solved_pair_aggregates_equal"
+      by (rule phase3_toy_solved_pair_aggregates_equal)
+    show "phase3_toy_cartesian_aggregates_differ"
+      by (rule phase3_toy_cartesian_aggregates_differ)
+  qed
+qed
 
 end
