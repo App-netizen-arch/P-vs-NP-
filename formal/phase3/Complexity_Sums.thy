@@ -84,11 +84,19 @@ definition phase3_toy_all_pairs ::
 
 lemma phase3_toy_every_problem_has_a_solution:
   "\<forall>T. \<exists>L. phase3_toy_solves L T"
-  by (cases; simp)
+proof
+  fix T
+  show "\<exists>L. phase3_toy_solves L T"
+    by (cases T) (auto simp: phase3_toy_solves.simps)
+qed
 
 lemma phase3_toy_every_solution_solves_a_problem:
   "\<forall>L. \<exists>T. phase3_toy_solves L T"
-  by (cases; simp)
+proof
+  fix L
+  show "\<exists>T. phase3_toy_solves L T"
+    by (cases L) (auto simp: phase3_toy_solves.simps)
+qed
 
 lemma phase3_toy_solved_pair_inventory:
   "phase3_toy_solved_pairs = {(P3_A,P3_L0), (P3_B,P3_L1)}"
@@ -116,8 +124,9 @@ lemma proposition_2_4_requires_matching_index_set:
   "phase3_toy_pairwise_equality_on_solved_pairs \<and>
    phase3_toy_solved_pair_aggregates_equal \<and>
    phase3_toy_cartesian_aggregates_differ"
-  by (simp add: phase3_toy_pairwise_equality_on_solved_pairs
-      phase3_toy_solved_pair_aggregates_equal
-      phase3_toy_cartesian_aggregates_differ)
+  using phase3_toy_pairwise_equality_on_solved_pairs
+    phase3_toy_solved_pair_aggregates_equal
+    phase3_toy_cartesian_aggregates_differ
+  by blast
 
 end
