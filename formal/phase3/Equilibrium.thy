@@ -60,7 +60,7 @@ lemma positive_summable_terms_strictly_below_total:
   shows "\<And>i. f i < suminf f"
 proof -
   fix i
-  let ?j :: nat = "if i = 0 then 1 else 0"
+  let ?j = "(if i = 0 then (1::nat) else 0)"
   have nonnegative: "\<And>n. 0 \<le> f n"
   proof -
     fix n
@@ -87,7 +87,7 @@ proof (induction n)
 next
   case (Suc n)
   have positive_n: "1 \<le> c n" by (rule positive)
-  show ?case using Suc.IH positive_n by linarith
+  show ?case using Suc.IH positive_n by (simp add: sum.lessThan_Suc; linarith)
 qed
 
 lemma positive_step_prefix_sums_unbounded:
@@ -168,8 +168,8 @@ proof
   proof -
     have cast_equality:
       "of_nat ((3::nat) ^ Suc j) = of_nat ((2::nat) ^ Suc (Suc i))"
-      using power_equality_real by (simp add: of_nat_power)
-    from cast_equality show ?thesis by (simp only: of_nat_eq_iff)
+      by (simp only: of_nat_power; exact power_equality_real)
+    from cast_equality show ?thesis by simp
   qed
   have odd_left: "odd ((3::nat) ^ Suc j)" by simp
   have even_right: "even (2 ^ Suc (Suc i))" by simp
