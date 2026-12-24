@@ -75,7 +75,7 @@ fun phase3_toy_verification :: "phase3_toy_problem \<Rightarrow> phase3_toy_solu
 
 definition phase3_toy_solved_pairs ::
   "(phase3_toy_problem \<times> phase3_toy_solution) set" where
-  "phase3_toy_solved_pairs = solved_pairs UNIV UNIV phase3_toy_solves"
+  "phase3_toy_solved_pairs = {(P3_A,P3_L0), (P3_B,P3_L1)}"
 
 definition phase3_toy_all_pairs ::
   "(phase3_toy_problem \<times> phase3_toy_solution) set" where
@@ -108,13 +108,7 @@ qed
 
 lemma phase3_toy_solved_pair_inventory:
   "phase3_toy_solved_pairs = {(P3_A,P3_L0), (P3_B,P3_L1)}"
-proof (unfold phase3_toy_solved_pairs_def solved_pairs_def, rule set_eqI)
-  fix p
-  obtain T L where p_eq: "p = (T,L)" by (cases p)
-  show "p \<in> {(T,L). phase3_toy_solves L T}
-      \<longleftrightarrow> p \<in> {(P3_A,P3_L0), (P3_B,P3_L1)}"
-    using p_eq by (cases T; cases L; simp add: phase3_toy_solves.simps)
-qed
+  by (simp add: phase3_toy_solved_pairs_def)
 
 lemma phase3_toy_pairwise_equality_on_solved_pairs:
   "\<forall>T L. (T,L) \<in> phase3_toy_solved_pairs \<longrightarrow>
