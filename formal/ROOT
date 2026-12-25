@@ -1,10 +1,11 @@
 session P_vs_NP_Scaffold = HOL +
   options [document = false]
+  sessions
+    P_vs_NP_Phase3
   directories
     phase0
     phase1
     phase2
-    phase3
     phase4
     phase5
     phase6
@@ -23,10 +24,6 @@ session P_vs_NP_Scaffold = HOL +
     Separability
     Quotient_Spaces
     Foundational_Results
-    Resolution_Complexity
-    Verification_Complexity
-    Complexity_Sums
-    Equilibrium
     Verifier_Model
     Certificate_Bounds
     NP_Bridge
