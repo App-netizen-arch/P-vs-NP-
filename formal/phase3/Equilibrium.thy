@@ -336,11 +336,11 @@ definition p3_prop22_verification :: "nat \<Rightarrow> real" where
 
 lemma p3_half_geometric_summable:
   "summable (\<lambda>n::nat. (1/2::real)^n)"
-  by (rule summable_geometric) norm_num
+  by (rule summable_geometric; simp)
 
 lemma p3_third_geometric_summable:
   "summable (\<lambda>n::nat. (1/3::real)^n)"
-  by (rule summable_geometric) norm_num
+  by (rule summable_geometric; simp)
 
 lemma p3_prop22_resolution_sum:
   "suminf p3_prop22_resolution = 1"
@@ -350,14 +350,14 @@ proof -
   proof -
     have "suminf (\<lambda>n::nat. (1/2::real)^n) =
         1 / (1 - (1/2::real))"
-      by (rule suminf_geometric) norm_num
-    then show ?thesis by norm_num
+      by (rule suminf_geometric; simp)
+    then show ?thesis by (simp add: field_simps)
   qed
   have "suminf p3_prop22_resolution =
       (1/2::real) * suminf (\<lambda>n::nat. (1/2::real)^n)"
     unfolding p3_prop22_resolution_def
     by (rule suminf_mult[OF p3_half_geometric_summable])
-  also have "... = 1" using geom by norm_num
+  also have "... = 1" using geom by simp
   finally show ?thesis .
 qed
 
@@ -369,14 +369,14 @@ proof -
   proof -
     have "suminf (\<lambda>n::nat. (1/3::real)^n) =
         1 / (1 - (1/3::real))"
-      by (rule suminf_geometric) norm_num
-    then show ?thesis by norm_num
+      by (rule suminf_geometric; simp)
+    then show ?thesis by (simp add: field_simps)
   qed
   have "suminf p3_prop22_verification =
       (2/3::real) * suminf (\<lambda>n::nat. (1/3::real)^n)"
     unfolding p3_prop22_verification_def
     by (rule suminf_mult[OF p3_third_geometric_summable])
-  also have "... = 1" using geom by norm_num
+  also have "... = 1" using geom by simp
   finally show ?thesis .
 qed
 
@@ -389,7 +389,7 @@ proof
     "(3::real)^(j+1) = (2::real)^(i+2)"
     using equal
     unfolding p3_prop22_resolution_def p3_prop22_verification_def
-    by (field_simp; ring)
+    by (simp add: field_simps power_add; ring)
   have nat_power_equation:
     "(3::nat)^(j+1) = (2::nat)^(i+2)"
     using real_power_equation by exact_mod_cast
@@ -404,8 +404,12 @@ qed
 theorem proposition_2_2_proper_indexed_countermodel:
   "suminf p3_prop22_resolution = suminf p3_prop22_verification
    \<and> (\<forall>i j. p3_prop22_resolution i \<noteq> p3_prop22_verification j)"
-  using p3_prop22_resolution_sum p3_prop22_verification_sum
-    p3_prop22_all_cross_terms_unequal by blast
+proof (intro conjI)
+  show "suminf p3_prop22_resolution = suminf p3_prop22_verification"
+    using p3_prop22_resolution_sum p3_prop22_verification_sum by simp
+  show "\<forall>i j. p3_prop22_resolution i \<noteq> p3_prop22_verification j"
+    by (intro allI; rule p3_prop22_all_cross_terms_unequal)
+qed
 
 
 section \<open>Regularity does not imply the tail-cost identity in Theorem 2.5\<close>
@@ -434,10 +438,15 @@ lemma p3_regular_chain_enumerates_all_proper_subproblems:
       (p3_chain_enumeration i) 0)
    \<and> (\<forall>x. p3_chain_proper_subproblem x 0
       \<longrightarrow> (\<exists>i. p3_chain_enumeration i = x))"
-proof (intro conjI allI)
+proof (intro conjI)
   show "\<forall>i. p3_chain_subproblem
       (p3_chain_enumeration (Suc i)) (p3_chain_enumeration i)"
-    by (simp add: p3_chain_subproblem_def p3_chain_enumeration_def)
+  proof
+    fix i
+    show "p3_chain_subproblem
+        (p3_chain_enumeration (Suc i)) (p3_chain_enumeration i)"
+      by (simp add: p3_chain_subproblem_def p3_chain_enumeration_def; arith)
+  qed
   show "\<forall>i. p3_chain_proper_subproblem
       (p3_chain_enumeration i) 0"
     by (simp add: p3_chain_proper_subproblem_def
@@ -452,9 +461,9 @@ proof (intro conjI allI)
       assume proper: "p3_chain_proper_subproblem x 0"
       have nonzero: "x \<noteq> 0"
         using proper by (simp add: p3_chain_proper_subproblem_def)
-      then obtain i where "x = Suc i" by (cases x) auto
-      then show "\<exists>i. p3_chain_enumeration i = x"
-        by (auto simp: p3_chain_enumeration_def)
+      then obtain i where x_eq: "x = Suc i" by (cases x) auto
+      show "\<exists>i. p3_chain_enumeration i = x"
+        using x_eq by (intro exI[of _ i]) (simp add: p3_chain_enumeration_def)
     qed
   qed
 qed
@@ -463,8 +472,27 @@ lemma p3_chain_first_is_maximal_proper_subproblem:
   "p3_chain_proper_subproblem 1 0
    \<and> (\<forall>z. p3_chain_proper_subproblem z 0 \<and> z \<noteq> 1
        \<longrightarrow> p3_chain_subproblem z 1)"
-  by (auto simp: p3_chain_proper_subproblem_def
-      p3_chain_subproblem_def; arith)
+proof (intro conjI)
+  show "p3_chain_proper_subproblem 1 0"
+    by (simp add: p3_chain_proper_subproblem_def p3_chain_subproblem_def)
+  show "\<forall>z. p3_chain_proper_subproblem z 0 \<and> z \<noteq> 1
+      \<longrightarrow> p3_chain_subproblem z 1"
+  proof
+    fix z
+    show "p3_chain_proper_subproblem z 0 \<and> z \<noteq> 1
+        \<longrightarrow> p3_chain_subproblem z 1"
+    proof
+      assume hz: "p3_chain_proper_subproblem z 0 \<and> z \<noteq> 1"
+      have z_ne_0: "z \<noteq> 0"
+        using hz by (simp add: p3_chain_proper_subproblem_def
+            p3_chain_subproblem_def)
+      have one_le_z: "1 \<le> z"
+        using z_ne_0 by arith
+      show "p3_chain_subproblem z 1"
+        using one_le_z by (simp add: p3_chain_subproblem_def)
+    qed
+  qed
+qed
 
 definition p3_chain_cost :: "nat \<Rightarrow> real" where
   "p3_chain_cost n = (1/3::real) * (1/3)^n"
@@ -485,14 +513,14 @@ proof -
   proof -
     have "suminf (\<lambda>n::nat. (1/3::real)^n) =
         1 / (1 - (1/3::real))"
-      by (rule suminf_geometric) norm_num
-    then show ?thesis by norm_num
+      by (rule suminf_geometric; simp)
+    then show ?thesis by (simp add: field_simps)
   qed
   have "suminf p3_chain_cost =
       (1/3::real) * suminf (\<lambda>n::nat. (1/3::real)^n)"
     unfolding p3_chain_cost_def
     by (rule suminf_mult[OF p3_third_geometric_summable])
-  also have "... = 1/2" using geom by norm_num
+  also have "... = 1/2" using geom by simp
   finally show ?thesis .
 qed
 
@@ -505,7 +533,7 @@ proof -
     by (rule suminf_split_head[OF p3_chain_cost_summable])
   show ?thesis
     using split p3_chain_cost_total
-    by (simp add: p3_chain_cost_def; norm_num)
+    by (simp add: p3_chain_cost_def; linarith)
 qed
 
 theorem theorem_2_5_regular_order_countermodel:
@@ -602,7 +630,7 @@ theorem theorem_2_7_vacuous_irreducibility_countermodel:
    \<and> p3_isolated_solvable P3_Isolated
    \<and> p3_isolated_resolution_steps P3_Isolated = 1
    \<and> \<not> (\<exists>y. p3_isolated_proper_subproblem y P3_Isolated)"
-  by (simp add: p3_isolated_irreducible_def
+  by (auto simp: p3_isolated_irreducible_def
       p3_isolated_solvable_def p3_isolated_resolution_steps_def
       p3_isolated_proper_subproblem_def)
 
