@@ -42,10 +42,8 @@ session P_vs_NP_Scaffold = HOL +
     Isotope_Bound_Transfer
     P_vs_NP_Argument
 
-session P_vs_NP_Phase3 = HOL +
+session P_vs_NP_Phase3 in "phase3" = HOL +
   options [document = false]
-  directories
-    phase3
   theories
     Resolution_Complexity
     Verification_Complexity
