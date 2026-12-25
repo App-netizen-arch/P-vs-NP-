@@ -130,7 +130,7 @@ lemma proposition_2_2_finite_aggregate_countermodel:
    \<and> (\<forall>i\<in>{0::nat,1}. \<forall>j\<in>{0::nat,1}.
         (if i = 0 then (1/3::real) else 2/3) \<noteq>
         (if j = 0 then (1/4::real) else 3/4))"
-  by (simp; field_simp; linarith)
+  by (simp; linarith)
 
 text \<open>
 The finite Isabelle countermodel proves that equal aggregate costs do not
