@@ -48,7 +48,9 @@ Final artifacts: docs/phase-3/complexity-definitions.md, proof-obligations/phase
 
 ## Phase 4 — NP verifier bridge
 
-**Status: in progress** on branch phase-4/np-verifier-bridge, as a separate stacked change based on phase-3/complexity-foundations. The current scope formalizes verifier soundness/completeness, polynomial certificate length and runtime, a conditional bridge from source solutions to certificates, and the missing cardinality condition in aggregate-cost reasoning. No P-versus-NP conclusion is claimed.
+**Status: initial abstract verifier-bridge scope implemented and CI-validated** on separate branch phase-4/np-verifier-bridge, PR #9 (open/draft), based on phase-3/complexity-foundations. The verifier locale, conditional source/certificate bridge, finite aggregate lemmas, and Python finite audit are checked by Isabelle2026 and Python CI. The final documentation checkpoint is being revalidated separately.
+
+Still open within Phase 4: independently formalizing the verifier/NP equivalence from a Turing-machine transition system, and proving any polynomial cardinality/aggregate bound required by the source's induced-space argument. No P-versus-NP conclusion is claimed.
 
 See docs/phase-4/np-verifier-bridge.md, proof-obligations/phase4.md, and reports/phase4-report.md.
 
@@ -70,4 +72,4 @@ A phase requires inspected source material, Isabelle build evidence where formal
 
 ## Current status
 
-Phase 0 is complete and merged. Phase 1 is complete as a source-boundary audit. Phase 2 is complete for its declared abstract-semantic scope and merged into main through PR #6; Paper A was merged through PR #7. Phase 3 is complete for its declared source-audit scope on phase-3/complexity-foundations (PR #8). Phase 4 is an in-progress, separate PR branch based on Phase 3; its verifier and source-bridge assumptions are explicit, with Isabelle and CI validation pending. Phases 5–7 remain planned. No result for P versus NP is claimed.
+Phase 0 is complete and merged. Phase 1 is complete as a source-boundary audit. Phase 2 is complete for its declared abstract-semantic scope and merged into main through PR #6; Paper A was merged through PR #7. Phase 3 is complete for its declared source-audit scope on phase-3/complexity-foundations (PR #8). Phase 4 has a validated initial verifier-bridge checkpoint on separate branch phase-4/np-verifier-bridge (PR #9, open/draft); the current documentation checkpoint is being revalidated. Phases 5–7 remain planned. No result for P versus NP is claimed.

@@ -1,45 +1,78 @@
-# Phase 4 — Initial verifier-bridge report
+# Phase 4 — NP verifier bridge report
 
-**Status: implementation and verification in progress.** This report records the first source audit and formal/Python models. It is not a Phase 4 completion claim.
+**Status: initial abstract verifier-bridge scope implemented and CI-validated; Phase 4 remains in progress.**
 
-## Scope and source review
+## 1. Scope and source review
 
-The primary target is *A Progress on the P vs NP Problem*, viXra:2412.0121 v1, Section 5.1, printed p. 12. The source argues from an NP instance and its polynomial-time verifier to polynomial verification cost for every pair in its induced problem/solution spaces, then infers finiteness of the solution-space index and proceeds to a bounded-map argument.
+The primary target is *A Progress on the P vs NP Problem*, viXra:2412.0121 v1, Section 5.1, printed p. 12. The source argues from an NP instance and a polynomial-time-verifiable solution to polynomial verification cost for every pair in induced problem/solution spaces, then infers finiteness of a solution-space index and proceeds to a bounded-map argument.
 
-The standard verifier characterization is taken as the conventional definition/theorem described in Harvard CS125, Fall 2016, Lecture 13, pp. 13-1 to 13-5. The source manuscript's abstract notion of a solution is not automatically a finite-string certificate.
+The conventional verifier characterization says that every yes-instance has at least one polynomially bounded certificate accepted by a deterministic polynomial-time verifier, while no-instance inputs have no accepted certificate. The source manuscript's abstract notion of a solution is not automatically a finite-string certificate.
 
-## Formal model
+## 2. Formal model
 
-The Isabelle development separates:
-- soundness (accepted certificates imply language membership);
-- completeness (yes-instances have an accepted certificate);
-- polynomial certificate length;
-- polynomial verifier runtime measured against encoded input length;
-- a conditional bridge from source solutions to encoded certificates;
-- an explicit assumption identifying the source's abstract verification cost with verifier steps.
+The Isabelle theories formalize:
+- a polynomial majorant \(c(n+1)^d\);
+- verifier soundness and completeness;
+- polynomial certificate length and a polynomial runtime cost function;
+- the bounded-certificate characterization within a verifier locale;
+- a conditional bridge from abstract source solutions to encoded certificates;
+- an explicit assumption identifying source verification cost with verifier steps;
+- finite aggregate-cost inequalities, including the cardinality factor and the conditional bound from a finite aggregate identity to each member.
 
-The source bridge proves the bounded-certificate characterization and runtime bounds only under those additional assumptions. They are not consequences of the abstract solves relation alone.
+The verifier predicate is a HOL function on finite strings. Runtime is a separate natural-number function. The current development does not implement a Turing machine or prove that an arbitrary predicate/cost pair is computable within its declared bound. Thus the formalized result is an abstract verifier specification plus conditional representation bridge, not an independent machine-level proof of the standard verifier/NP equivalence.
 
-## Aggregate-cost finding
+## 3. Source bridge conditions
 
-For a finite certificate family W with each verifier cost at most B, the formal aggregate bound is sum(cost,w in W) <= card(W)*B. Therefore a polynomial per-certificate bound does not alone imply a polynomial aggregate bound. The Python model counts all binary certificates of length at most n as 2^(n+1)-1 and demonstrates the cardinality multiplier exactly.
+The source bridge is intentionally conditional. It assumes:
+1. encoded-language membership agrees with source solvability;
+2. accepted certificates for encoded source problems correspond to source solutions (with exact equality to the source solution's encoding);
+3. every solvable source problem has at least one bounded accepted encoded source witness;
+4. verifier runtime is polynomial for every certificate within the declared certificate bound;
+5. source pair verification cost equals the corresponding verifier step count.
 
-This is a missing-hypothesis finding, not an asymptotic separation theorem. The repository has not yet formalized a Turing machine or re-proved the standard verifier/NP equivalence.
+The bounded-witness condition is existential. It does not assert that every abstract source solution has polynomial length. The paper does not supply these encodings, verifier data, uniformity, or cost-identification assumptions.
 
-## Artifacts
+## 4. Aggregate-cost finding
 
-- formal/phase4/Certificate_Bounds.thy
-- formal/phase4/Verifier_Model.thy
-- formal/phase4/NP_Bridge.thy
-- python/phase4/verifier_models.py
-- python/tests/test_phase4_verifier.py
-- docs/phase-4/np-verifier-bridge.md
-- proof-obligations/phase4.md
+For a finite family W with each individual natural-number verifier cost at most B, the formal upper bound is:
 
-## Validation commands
+    sum(cost(w) for w in W) <= card(W) * B
 
-    python -m compileall -q python
-    python -m unittest discover -s python/tests -v
-    isabelle build -D formal P_vs_NP_Phase3 P_vs_NP_Scaffold
+If W is finite, an individual w belongs to W, the sum of nonnegative costs equals a parent cost, and that parent cost is at most B, Isabelle also proves cost(w) ≤ B. These premises must be supplied: the formalization does not prove that the source's induced index set is finite or that its aggregate identity holds.
 
-The Isabelle result, complete test count, CI workflow ID, and final commit will be recorded only after a successful run on the final PR head. No P = NP or P != NP result is claimed.
+For binary certificates of length at most n, the exact number of candidates is \(2^{n+1}-1\). The Python model counts an illustrative n+1 step cost per candidate, yielding \((2^{n+1}-1)(n+1)\) total abstract steps. This is not a formal asymptotic lower-bound proof, but it demonstrates the cardinality multiplier.
+
+Therefore individual polynomial verification does not by itself establish polynomial aggregate work over all certificates or induced pairs.
+
+## 5. Validation results
+
+The validation checkpoint was commit \`832e083b3fcbce1fcd987a4dd48f40fba63713df\`.
+
+- Python: **87 tests passed**.
+- Python compilation: passed.
+- Phase 0 source-manifest validation: passed.
+- Isabelle2026: \`P_vs_NP_Phase3\` finished successfully.
+- Isabelle2026: \`P_vs_NP_Scaffold\` finished successfully, including Phase 4 theories \`Certificate_Bounds\`, \`Verifier_Model\`, and \`NP_Bridge\`.
+- Push workflow #609: https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/51744775285
+- Pull-request workflow #610: https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/51744781346
+
+This report is updated on a documentation-only checkpoint. The final PR head must also pass the same jobs before its evidence is considered current.
+
+## 6. Open obligations and limitations
+
+- The standard verifier/NP equivalence has not been independently formalized from a Turing-machine transition system.
+- A polynomial bound on the cardinality of the source-induced problem/solution/certificate index set has not been proved.
+- The source-to-certificate encoding, exact representation, polynomial witness-size bound, and cost-identification assumptions are additional bridge hypotheses.
+- No P = NP or P ≠ NP conclusion follows from this phase.
+
+## 7. Artifacts
+
+- \`formal/phase4/Certificate_Bounds.thy\`
+- \`formal/phase4/Verifier_Model.thy\`
+- \`formal/phase4/NP_Bridge.thy\`
+- \`python/phase4/verifier_models.py\`
+- \`python/tests/test_phase4_verifier.py\`
+- \`docs/phase-4/np-verifier-bridge.md\`
+- \`proof-obligations/phase4.md\`
+
+PR #9 is an open draft on a separate Phase 4 branch. It is stacked on the Phase 3 branch to keep the Phase 4 change isolated from PR #8. No merge is claimed.

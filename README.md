@@ -7,8 +7,8 @@ This repository is a research workspace for a source-faithful reconstruction and
 - **Phase 0:** complete and merged into main, including source records, provenance checks, and CI evidence.
 - **Phase 1:** complete as a source-faithful semantic model and boundary audit. Problems and solutions are distinct types; induced problem and solution spaces remain abstract set-valued operators.
 - **Phase 2:** complete for its declared abstract-semantic scope and merged through PR #6. Paper A, which consolidates Phases 0–2, was merged through PR #7. Phase 2 establishes conditional results and finite countermodels only under its declared abstract interface.
-- **Phase 3:** complete for the declared source-audit scope on branch phase-3/complexity-foundations (PR #8, open/draft at the time of the Phase 4 work). Its results include conditional transfer lemmas and formalized countermodels for unsupported proof steps.
-- **Phase 4:** implementation underway on a separate branch, phase-4/np-verifier-bridge. It formalizes standard verifier conditions and the conditional bridge from source solutions to encoded certificates. See docs/phase-4/np-verifier-bridge.md.
+- **Phase 3:** complete for the declared source-audit scope on branch \`phase-3/complexity-foundations\` (PR #8, separate from Phase 4).
+- **Phase 4:** the initial NP-verifier bridge is implemented and validated on separate branch \`phase-4/np-verifier-bridge\`, tracked by draft PR #9. The PR is stacked on the Phase 3 branch to keep its diff isolated; it does not modify PR #8. The standard verifier conditions, conditional source/certificate bridge, finite aggregate lemmas, Python finite audit, and Isabelle build are recorded in the Phase 4 report. Phase 4 remains in progress because a Turing-machine formalization of the verifier/NP equivalence and a bound on the relevant aggregate index set are still open obligations.
 
 **Mathematical status:** the manuscript's P=NP conclusion is an author claim, not an established result of this repository. No P-versus-NP theorem is claimed proved.
 
@@ -20,6 +20,7 @@ This repository is a research workspace for a source-faithful reconstruction and
 - Keep repairs and stronger assumptions separate from source statements.
 - Use Isabelle/HOL for formalization and Python for finite countermodels and executable checks.
 - Never represent finite experiments as proof of general or asymptotic claims.
+- Report negative findings and limitations explicitly.
 
 ## Planned phases
 
