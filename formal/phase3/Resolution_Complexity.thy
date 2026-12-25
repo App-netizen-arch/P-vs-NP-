@@ -36,8 +36,15 @@ proof -
       show "f n \<le> c * (real n + 1) ^ d" by (rule f_bound)
       show "0 \<le> (2::real)" by simp
     qed
+    have scaled_bound:
+      "2 * f n \<le> (2 * c) * (real n + 1) ^ d"
+      using scaled by (simp add: mult.assoc)
     show "0 \<le> 2 * f n \<and> 2 * f n \<le> (2 * c) * (real n + 1) ^ d"
-      using f_nonneg scaled by (simp add: mult.assoc)
+    proof
+      show "0 \<le> 2 * f n" using f_nonneg by simp
+      show "2 * f n \<le> (2 * c) * (real n + 1) ^ d"
+        by (rule scaled_bound)
+    qed
   qed
 qed
 
