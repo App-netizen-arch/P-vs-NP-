@@ -1,5 +1,5 @@
 theory NP_Bridge
-  imports Decision_Language_Bridge Verifier_Model
+  imports Complex_Main Decision_Language_Bridge Verifier_Model
 begin
 
 text \<open>

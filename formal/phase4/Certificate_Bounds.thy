@@ -72,8 +72,14 @@ lemma finite_aggregate_term_le_parent_bound:
     and aggregate_identity: "(\<Sum>v\<in>W. cost v) = parent_cost"
     and parent_bound: "parent_cost \<le> B"
   shows "cost w \<le> B"
-  using finite_aggregate_term_le_sum[OF finite_W member_W]
-    aggregate_identity parent_bound
-  by linarith
+proof -
+  have term_le_parent:
+    "cost w \<le> parent_cost"
+    using finite_aggregate_term_le_sum[OF finite_W member_W]
+      aggregate_identity
+    by simp
+  show ?thesis
+    by (rule order_trans[OF term_le_parent parent_bound])
+qed
 
 end
