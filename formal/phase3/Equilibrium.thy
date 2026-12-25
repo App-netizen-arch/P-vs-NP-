@@ -389,7 +389,7 @@ proof
     "(3::real)^(j+1) = (2::real)^(i+2)"
     using equal
     unfolding p3_prop22_resolution_def p3_prop22_verification_def
-    by (simp add: field_simps power_add; ring)
+    by (simp add: field_simps power_add)
   have nat_power_equation:
     "(3::nat)^(j+1) = (2::nat)^(i+2)"
     using real_power_equation by exact_mod_cast
@@ -543,7 +543,9 @@ theorem theorem_2_5_regular_order_countermodel:
       (p3_chain_enumeration i) 0)
    \<and> (\<forall>x. p3_chain_proper_subproblem x 0
       \<longrightarrow> (\<exists>i. p3_chain_enumeration i = x))
-   \<and> p3_chain_first_is_maximal_proper_subproblem
+   \<and> (p3_chain_proper_subproblem 1 0
+       \<and> (\<forall>z. p3_chain_proper_subproblem z 0 \<and> z \<noteq> 1
+           \<longrightarrow> p3_chain_subproblem z 1))
    \<and> summable p3_chain_cost
    \<and> suminf (\<lambda>n. p3_chain_cost (Suc n)) \<noteq> p3_chain_cost 0"
 proof -
@@ -582,7 +584,9 @@ proof -
     show "\<forall>x. p3_chain_proper_subproblem x 0
         \<longrightarrow> (\<exists>i. p3_chain_enumeration i = x)"
       by (rule chain_c)
-    show "p3_chain_first_is_maximal_proper_subproblem"
+    show "p3_chain_proper_subproblem 1 0
+        \<and> (\<forall>z. p3_chain_proper_subproblem z 0 \<and> z \<noteq> 1
+            \<longrightarrow> p3_chain_subproblem z 1)"
       by (rule p3_chain_first_is_maximal_proper_subproblem)
     show "summable p3_chain_cost"
       by (rule p3_chain_cost_summable)
@@ -630,9 +634,28 @@ theorem theorem_2_7_vacuous_irreducibility_countermodel:
    \<and> p3_isolated_solvable P3_Isolated
    \<and> p3_isolated_resolution_steps P3_Isolated = 1
    \<and> \<not> (\<exists>y. p3_isolated_proper_subproblem y P3_Isolated)"
-  by (auto simp: p3_isolated_irreducible_def
-      p3_isolated_solvable_def p3_isolated_resolution_steps_def
-      p3_isolated_proper_subproblem_def)
+proof (intro conjI)
+  show "p3_isolated_irreducible P3_Isolated"
+    unfolding p3_isolated_irreducible_def
+  proof (intro allI impI)
+    fix y
+    assume hy: "p3_isolated_proper_subproblem y P3_Isolated"
+    show "\<exists>z. p3_isolated_proper_subproblem z y"
+      using hy by (cases y; simp add: p3_isolated_proper_subproblem_def)
+  qed
+  show "p3_isolated_solvable P3_Isolated"
+    by (simp add: p3_isolated_solvable_def)
+  show "p3_isolated_resolution_steps P3_Isolated = 1"
+    by (simp add: p3_isolated_resolution_steps_def)
+  show "\<not> (\<exists>y. p3_isolated_proper_subproblem y P3_Isolated)"
+  proof
+    assume ex: "\<exists>y. p3_isolated_proper_subproblem y P3_Isolated"
+    then obtain y where hy: "p3_isolated_proper_subproblem y P3_Isolated"
+      by blast
+    show False
+      using hy by (cases y; simp add: p3_isolated_proper_subproblem_def)
+  qed
+qed
 
 lemma distinct_integer_step_jobs_have_unbounded_prefix_cost:
   fixes jobs :: "nat \<Rightarrow> 'a" and steps :: "'a \<Rightarrow> nat"
