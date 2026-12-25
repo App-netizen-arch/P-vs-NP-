@@ -19,7 +19,7 @@
 | P3-08 | Theorem 2.8 | One-step, finite-chain, and countable-chain equilibrium extension proved under matching additive decompositions. Structural order alone does not supply these numerical hypotheses. | Equilibrium.thy |
 | P3-09 | Corollary 2.1 | Polynomial transfer proved for equal profiles on every size. Scalar pair equilibrium is not a profile-level premise. | Equilibrium.thy |
 | P3-10 | Definition 2.10 / Proposition 2.4 | Both solved-pair and Cartesian readings formalized. Finite countermodel refutes the unrestricted Cartesian implication. | Complexity_Sums.thy, Python tests |
-| P3-11 | Reproducibility | Python compilation, source-manifest validation, full repository Python suite, Phase 3 Isabelle session, and repository scaffold must pass on the final commit. | GitHub Actions run linked in final report |
+| P3-11 | Reproducibility | **Passed on code commit `a789e7760cd5917bd792c039622dde036be06475`:** Python compilation and source-manifest validation passed; 78/78 repository tests passed; Isabelle2026 Phase 3 and repository scaffold sessions passed. Both push workflow #596 and PR workflow #597 succeeded. | [Push run #596](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/51736578536); [PR run #597](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/51736583848) |
 | P3-12 | Report and roadmap | Final source crosswalk, exact assumptions, result classifications, artifact map, and completion boundary recorded. | This ledger, complexity-definitions.md, phase3-report.md, roadmap |
 
 ## Semantic boundary
@@ -34,6 +34,6 @@ The primary source does not define a machine model, input encoding, input-size p
 - Every Phase 3 source claim classified.
 - The Proposition 2.2, Theorem 2.5 inference, and Theorem 2.7 definitional gaps have exact countermodels.
 - Conditional aggregate and equilibrium-transfer lemmas have explicit hypotheses.
-- Python and Isabelle validation pass on the same final commit.
+- Python and Isabelle validation pass on the same code commit; the subsequent report/ledger-only commit is revalidated separately.
 - Report, ledger, and roadmap agree on status.
 - No P-versus-NP conclusion is claimed.

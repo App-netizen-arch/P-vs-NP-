@@ -80,18 +80,36 @@ The displayed nested sums are ambiguous between a full Cartesian product and onl
 - proof-obligations/phase3.md
 - docs/phase-3/complexity-definitions.md
 
-## 4. Reproducibility
+## 4. Validation and reproducibility
 
-From the repository root, run:
+**Validated code commit:** `a789e7760cd5917bd792c039622dde036be06475`.
 
-- python -m compileall -q python
-- python python/validate_source_manifest.py sources/source-manifest.json
-- python -m unittest discover -s python/tests -v
-- python python/phase3/sum_experiments.py
-- isabelle build -D formal P_vs_NP_Phase3
-- isabelle build -D formal P_vs_NP_Scaffold
+Both independent GitHub Actions triggers completed successfully on this exact commit:
 
-The Phase 3 completion commit must have both the Python and Isabelle GitHub Actions jobs passing. The final report must record the exact commit SHA and run URL after CI completes.
+- **Push workflow #596:** [successful run](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/51736578536).
+- **Pull-request workflow #597:** [successful run](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/51736583848).
+
+Each workflow completed both required jobs:
+
+| Check | Result | Evidence |
+|---|---|---|
+| Python compilation and source manifest | Passed | Both workflows |
+| Full repository Python suite | **78/78 passed** | Both workflows |
+| Isabelle2026 `P_vs_NP_Phase3` session | Passed | Both workflows |
+| Isabelle2026 `P_vs_NP_Scaffold` session | Passed | Both workflows |
+
+The 78-test run includes the added regressions for the Theorem 2.5 tail-cost countermodel and Theorem 2.7 vacuous-irreducibility countermodel. The Isabelle logs show both sessions finished successfully. No failed, cancelled, or skipped required job remains on the validated commit.
+
+Reproduce from the repository root:
+
+- `python -m compileall -q python`
+- `python python/validate_source_manifest.py sources/source-manifest.json`
+- `python -m unittest discover -s python/tests -v`
+- `python python/phase3/sum_experiments.py`
+- `isabelle build -D formal P_vs_NP_Phase3`
+- `isabelle build -D formal P_vs_NP_Scaffold`
+
+The report/ledger update that follows this validated code commit is documentation-only; the final branch head will receive its own CI run as well.
 
 ## 5. Conclusion and boundary
 
