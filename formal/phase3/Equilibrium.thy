@@ -130,7 +130,7 @@ lemma proposition_2_2_finite_aggregate_countermodel:
    \<and> (\<forall>i\<in>{0::nat,1}. \<forall>j\<in>{0::nat,1}.
         (if i = 0 then (1/3::real) else 2/3) \<noteq>
         (if j = 0 then (1/4::real) else 3/4))"
-  by (norm_num; simp)
+  by (simp; field_simp; linarith)
 
 text \<open>
 The finite Isabelle countermodel proves that equal aggregate costs do not
@@ -292,19 +292,28 @@ proof -
     using parent_equilibrium unfolding profiles_in_equilibrium_def .
   show ?thesis
     unfolding polynomial_time_profile_def
-  proof (intro exI[of _ c] exI[of _ d] conjI allI)
+  proof (rule exI[of _ c], rule exI[of _ d], rule conjI)
     show "0 \<le> c" by (rule c_nonneg)
   next
-    fix n
-    have equal_at_n: "resolution n = verification n"
-      using equal_profiles by (rule spec)
-    have verification_at_n:
-      "0 \<le> verification n \<and>
-        verification n \<le> c * (real n + 1) ^ d"
-      using verification_bound by (rule spec)
-    show "0 \<le> resolution n \<and>
+    show "\<forall>n. 0 \<le> resolution n \<and>
       resolution n \<le> c * (real n + 1) ^ d"
-      using equal_at_n verification_at_n by simp
+    proof
+      fix n
+      have equal_at_n: "resolution n = verification n"
+        using equal_profiles by (rule spec)
+      have verification_at_n:
+        "0 \<le> verification n \<and>
+          verification n \<le> c * (real n + 1) ^ d"
+        using verification_bound by (rule spec)
+      show "0 \<le> resolution n \<and>
+        resolution n \<le> c * (real n + 1) ^ d"
+      proof
+        show "0 \<le> resolution n"
+          using equal_at_n verification_at_n by simp
+        show "resolution n \<le> c * (real n + 1) ^ d"
+          using equal_at_n verification_at_n by simp
+      qed
+    qed
   qed
 qed
 
