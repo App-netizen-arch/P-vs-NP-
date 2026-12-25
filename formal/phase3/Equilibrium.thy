@@ -590,10 +590,11 @@ proof -
     show "\<forall>x. p3_chain_proper_subproblem x 0
         \<longrightarrow> (\<exists>i. p3_chain_enumeration i = x)"
       by (rule chain_c)
-    show "p3_chain_proper_subproblem 1 0
-        \<and> (\<forall>z. p3_chain_proper_subproblem z 0 \<and> z \<noteq> 1
-            \<longrightarrow> p3_chain_subproblem z 1)"
-      by (fact p3_chain_first_is_maximal_proper_subproblem)
+    show "p3_chain_proper_subproblem 1 0"
+      by (rule conjunct1[OF p3_chain_first_is_maximal_proper_subproblem])
+    show "\<forall>z. p3_chain_proper_subproblem z 0 \<and> z \<noteq> 1
+        \<longrightarrow> p3_chain_subproblem z 1"
+      by (rule conjunct2[OF p3_chain_first_is_maximal_proper_subproblem])
     show "summable p3_chain_cost"
       by (rule p3_chain_cost_summable)
     show "suminf (\<lambda>n. p3_chain_cost (Suc n)) \<noteq> p3_chain_cost 0"
