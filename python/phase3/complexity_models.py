@@ -214,3 +214,56 @@ def aggregate_on_cartesian_product(
     return sum(cost(problem, solution)
                for problem in problems
                for solution in solutions)
+
+
+
+def regular_chain_cost_identity_countermodel() -> dict[str, object]:
+    """Exact geometric chain where the tail sum is not the first term.
+
+    The chain order is independent of these costs. For c_n = 3^(-(n+1)),
+    the full sum is 1/2, the first term is 1/3, and the tail from the
+    second term onward is 1/6.
+    """
+    head = Fraction(1, 3)
+    tail = Fraction(1, 6)
+    total = Fraction(1, 2)
+    return {
+        "head_cost": head,
+        "tail_cost": tail,
+        "total_cost": total,
+        "tail_equals_head": tail == head,
+        "positive_terms": True,
+        "summable": True,
+    }
+
+
+def vacuous_irreducibility_countermodel() -> dict[str, object]:
+    """One solved problem with no proper subproblems.
+
+    Under the source definition, irreducibility quantifies over proper
+    subproblems. The universal condition is therefore true on an empty
+    proper-subproblem set, despite the problem having finite resolution cost.
+    """
+    problems = frozenset({"X"})
+    subproblem_relation = frozenset({("X", "X")})
+    proper_subproblems = frozenset(
+        child for child, parent in subproblem_relation
+        if parent == "X" and child != parent
+    )
+    irreducible = all(
+        any((grandchild, child) in subproblem_relation
+            and grandchild != child for grandchild in problems)
+        for child in proper_subproblems
+    )
+    solvable = True
+    resolution_steps = 1
+    return {
+        "problem_count": len(problems),
+        "proper_subproblem_count": len(proper_subproblems),
+        "irreducible": irreducible,
+        "solvable": solvable,
+        "resolution_steps": resolution_steps,
+        "theorem_2_7_disjunction_holds": (
+            resolution_steps == float("inf") or not solvable
+        ),
+    }

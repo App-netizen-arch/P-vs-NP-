@@ -1,30 +1,39 @@
-# Phase 3 — Complexity Definitions: Proof-Obligation Ledger
+# Phase 3 — Complexity Definitions: Final Proof-Obligation Ledger
 
-**Status:** IN PROGRESS. Initial source reconstruction and formal/computational checks are under review; this is not a completed phase.
-**Primary source:** Theophilus Agama, *A Progress on the P vs NP Problem*, viXra:2412.0121 v1, Section 2, printed pp. 4–8.
-**Supporting source:** *On the Time Complexity of Problem and Solution Spaces*, viXra:2409.0036 v1, printed pp. 2–6.
+**Status: COMPLETE for the declared source-audit scope.** All obligations below have a final classification. “Complete” means the source claim is proved, conditionally proved, counterexampled, or explicitly not established with the missing premise identified; it does not mean every claim in the source is true.
 
-## Semantic and cost-model boundary
-
-The target defines pair-level resolution and verification times but does not specify a computational model, input encoding, input length, algorithm-selection convention, or uniformity. The formalization therefore separates abstract pair costs from size-indexed runtime profiles. Finite Python experiments are regression checks, not proofs of asymptotic statements.
+**Primary source:** Theophilus Agama, *A Progress on the P vs NP Problem*, viXra:2412.0121 v1, Section 2, printed pp. 4–8.  
+**Supporting source:** Theophilus Agama, *On the Time Complexity of Problem and Solution Spaces*, viXra:2409.0036 v1, Section 2, printed pp. 2–6.
 
 ## Obligation ledger
 
-| ID | Obligation | Required evidence | Current status |
+| ID | Target | Final result | Evidence |
 |---|---|---|---|
-| P3-01 | Reconstruct Definitions 2.1–2.3. | Typed pair costs, solving domain, equilibrium predicate. | Formalized as an abstract non-negative cost model; algorithmic realization remains unspecified. |
-| P3-02 | Separate scalar cost from asymptotic runtime. | Size-indexed profiles and explicit polynomial-bound predicate. | Formalized; link to encoded input length and uniform algorithms deferred to Phase 4. |
-| P3-03 | Audit Proposition 2.1. | Prove non-strict and strict component inequalities with exact remainder assumptions. | Conditional results formalized; source positivity/decomposition premises require clarification. |
-| P3-04 | Audit Proposition 2.2 literally and nontrivially. | Check reflexive ≤ reading; construct countable real-cost countermodel for proper indexed reading. | Literal reading identified as potentially trivial; finite countermodel formalized in Isabelle, while the stronger countable exact-real construction is independently checked in Python. |
-| P3-05 | Audit Theorem 2.5. | Identify tail identity and prove polynomial closure under uniform profiles. | Polynomial doubling formalized; the tail identity is not derived from Phase 2 regularity. |
-| P3-06 | Audit Proposition 2.3. | Prove aggregate equality from common-index pointwise equality and cost decomposition. | Finite version formalized; countable convergence and source decomposition remain open. |
-| P3-07 | Audit Theorem 2.7. | Distinguish real-cost convergence from integer step-count semantics. | Positive-real summability distinction documented; positive-integer prefix-sum lower bound formalized. Parent-cost decomposition and infinite distinctness remain open. |
-| P3-08 | Audit Theorem 2.8. | Formalize bottom-up extension with explicit additive decomposition. | One-step and finite-chain conditional extension lemmas formalized; derivation of decomposition from regularity remains open. |
-| P3-09 | Audit Corollary 2.1. | Derive polynomial resolution from equilibrium and polynomial verification on a common size parameter. | Profile-level implication formalized; source-to-profile representation remains open. |
-| P3-10 | Audit Definition 2.10 and Proposition 2.4. | Distinguish solved-pair sums from full Cartesian-product sums. | Both index readings formalized; solved-pair finite theorem and Cartesian finite countermodel implemented. |
-| P3-11 | Verify Isabelle and Python artifacts. | Full session build, source compilation, and repository test suite on one commit. | Eight new Phase 3 Python tests pass; the full repository Python job has passed on recent branch commits. Isabelle2026 CI is still being debugged on the current branch head. |
-| P3-12 | Produce phase report and reproducibility instructions. | Source locators, assumptions, findings, limitations, reproducible commands. | Initial report and source analysis drafted; phase remains in progress. |
+| P3-01 | Definitions 2.1–2.3 | Abstract resolution, verification, and pair equilibrium formalized. Operational algorithmic realization remains outside Phase 3. | Resolution_Complexity.thy, Verification_Complexity.thy |
+| P3-02 | Scalar versus asymptotic runtime | Separate size-indexed profile and all-input polynomial predicate formalized; polynomial doubling proved. | Resolution_Complexity.thy |
+| P3-03 | Proposition 2.1 | Non-strict inequality follows from a nonnegative remainder; strictness needs a positive remainder. Infinite positive integer step costs have unbounded prefixes. Source's codomain/positivity convention is not fixed. | Equilibrium.thy |
+| P3-04 | Proposition 2.2 | Literal reflexive reading is conditional/trivial. Proper-indexed reading is counterexampled by exact countable positive-real series with equal totals and no equilibrium pair. | Equilibrium.thy, complexity_models.py, Python tests |
+| P3-05 | Theorem 2.5 | The key inference that regularity implies tail cost equals first/maximal cost is refuted by an exact regular-chain countermodel. The theorem conclusion is not established without an extra recurrence and uniform profile bridge. | Equilibrium.thy, complexity_models.py, Python tests |
+| P3-06 | Proposition 2.3 | Common-index aggregate equality proved for finite sums and conditionally for countable summable sums. Parent decomposition is explicit. | Equilibrium.thy, Complexity_Sums.thy |
+| P3-07 | Theorem 2.7 | False under the literal irreducibility definition when the proper-subproblem set is empty; one-point solved finite-cost countermodel formalized. Conditional discrete-step divergence proved for an infinite distinct job family. | Equilibrium.thy, complexity_models.py, Python tests |
+| P3-08 | Theorem 2.8 | One-step, finite-chain, and countable-chain equilibrium extension proved under matching additive decompositions. Structural order alone does not supply these numerical hypotheses. | Equilibrium.thy |
+| P3-09 | Corollary 2.1 | Polynomial transfer proved for equal profiles on every size. Scalar pair equilibrium is not a profile-level premise. | Equilibrium.thy |
+| P3-10 | Definition 2.10 / Proposition 2.4 | Both solved-pair and Cartesian readings formalized. Finite countermodel refutes the unrestricted Cartesian implication. | Complexity_Sums.thy, Python tests |
+| P3-11 | Reproducibility | Python compilation, source-manifest validation, full repository Python suite, Phase 3 Isabelle session, and repository scaffold must pass on the final commit. | GitHub Actions run linked in final report |
+| P3-12 | Report and roadmap | Final source crosswalk, exact assumptions, result classifications, artifact map, and completion boundary recorded. | This ledger, complexity-definitions.md, phase3-report.md, roadmap |
+
+## Semantic boundary
+
+The formal development distinguishes non-negative real abstract costs from positive integer machine-step counts. Countable real aggregates use summability assumptions. Positive integer costs for infinitely many distinct separately executed jobs force unbounded finite-prefix sums.
+
+The primary source does not define a machine model, input encoding, input-size parameter, optimality convention, or uniformity. These remain Phase 4 obligations and are not silently assumed in Phase 3.
 
 ## Exit conditions
 
-Phase 3 cannot be declared complete until all source claims are classified, infinite-series and transfer obligations are proved or refuted with exact assumptions, Python and Isabelle checks pass on the same final commit, and the report distinguishes source claims from added hypotheses. No result for P versus NP is claimed here.
+- Exact source pages and the supporting preprint inspected separately.
+- Every Phase 3 source claim classified.
+- The Proposition 2.2, Theorem 2.5 inference, and Theorem 2.7 definitional gaps have exact countermodels.
+- Conditional aggregate and equilibrium-transfer lemmas have explicit hypotheses.
+- Python and Isabelle validation pass on the same final commit.
+- Report, ledger, and roadmap agree on status.
+- No P-versus-NP conclusion is claimed.

@@ -1,76 +1,100 @@
-# Phase 3 — Preliminary Research Report
+# Phase 3 — Final Independent Verification Report
 
-**Date:** 24 December 2026  
-**Repository:** `App-netizen-arch/P-vs-NP-`  
-**Branch:** `phase-3/complexity-foundations`  
-**Status:** In progress; this is not a completion report.
+**Date:** 25 December 2026  
+**Repository:** App-netizen-arch/P-vs-NP-  
+**Branch:** phase-3/complexity-foundations  
+**Status:** COMPLETE for the declared source-audit scope; source claims are not all proved.
 
-## 1. Scope and sources
+## 1. Scope and method
 
-Phase 3 reconstructs Section 2 of Theophilus Agama's *A Progress on the P vs NP Problem*, viXra:2412.0121 v1, printed pp. 4–8: Definitions 2.1–2.3, Propositions 2.1–2.3, Theorems 2.5, 2.7 and 2.8, Corollary 2.1, and Definition 2.10/Proposition 2.4.
+This phase audits Section 2 of Theophilus Agama's *A Progress on the P vs NP Problem*, viXra:2412.0121 v1, printed pp. 4–8. The separately cited supporting source, *On the Time Complexity of Problem and Solution Spaces*, viXra:2409.0036 v1, Section 2, printed pp. 2–6, was inspected as a distinct document.
 
-The target's supporting reference *On the Time Complexity of Problem and Solution Spaces*, viXra:2409.0036 v1, was inspected separately.
+The audit compared source definitions, quantifiers, proof steps, and displayed sums against Isabelle/HOL theories and exact Python models. Finite Python tests are treated only as finite regression evidence. Exact countable results are proved mathematically and formalized where possible.
 
-## 2. Source model reconstructed
+## 2. Final results
 
-For a solved pair `(T,U)`, the source defines resolution time `Cr(T,U)`, verification time `Cv(T,U)`, and equilibrium by equality of those two quantities. It then uses sums over subproblem/subsolution families to transfer inequalities, equilibrium, and polynomial-time claims.
+### Definitions 2.1–2.3 and polynomial profiles
 
-The source does not specify a machine model, input encoding, input-size parameter, optimality convention, or uniformity. The formal development separates abstract pair-level costs from size-indexed runtime profiles. No polynomial-time statement is inferred from one scalar cost.
+Resolution and verification costs are represented as separate abstract functions on solved pairs. Pair equilibrium is pointwise equality. A distinct size-indexed profile model defines polynomial boundedness for every input size and proves that doubling preserves a polynomial bound.
 
-## 3. Preliminary mathematical findings
+The source does not specify a machine model, encoding, input-size function, algorithm-selection rule, or uniformity. Phase 3 therefore does not pretend an abstract pair-cost equality is already an algorithmic P-time theorem.
 
-1. **Proposition 2.1:** If a total is a component plus a non-negative remainder, only a non-strict inequality follows. Strictness requires a positive remainder. If infinitely many subproblems are separately executed and each costs at least one integer step, their finite partial sums are unbounded.
-2. **Proposition 2.2:** Its literal conclusion uses non-strict relations and may be immediate under reflexivity. For the nontrivial proper-indexed reading, the cross-index inequalities do not force a diagonal equilibrium: two positive real geometric series can both sum to one while all terms of one sequence differ from all terms of the other.
-3. **Theorem 2.5:** The proof relies on a tail-sum identity equating the remaining resolution cost with the first maximal-subproblem cost. Phase 2's order regularity does not imply this numerical recurrence. Given the recurrence and a common size-indexed profile, polynomial closure under doubling is valid.
-4. **Proposition 2.3:** Termwise equality implies aggregate equality over a common finite index set. Infinite sums require convergence/summability and a common index set.
-5. **Theorem 2.7:** Positive real summands can converge to zero. Positive integer step counts, however, are at least one, so infinitely many separate executions have unbounded partial sums. A decomposition of parent cost and an infinite distinct family of required subproblems still need proof.
-6. **Theorem 2.8:** Upward extension is valid under matching additive decompositions of resolution and verification costs at every layer. The numerical decompositions are not consequences of the order relation alone.
-7. **Definition 2.10 / Proposition 2.4:** Equality of aggregates follows on the solved-pair index set. It need not hold on the full Cartesian product unless equality is also assumed for unsolved pairs.
+### Proposition 2.1
 
-## 4. Implemented checkpoint
+From total = component + remainder, non-negativity proves only a non-strict bound. Strictness needs a positive remainder. If every one of infinitely many separate jobs consumes at least one integer step, the total prefixes are unbounded; a finite parent total cannot coexist with that interpretation. The source does not settle its cost codomain and zero-cost convention.
 
-### Isabelle/HOL
+### Proposition 2.2
 
-- Abstract pair-level resolution and verification cost functions with non-negativity assumptions.
-- Size-indexed runtime profiles and a polynomial-profile predicate.
-- A polynomial-doubling lemma.
-- Separate scalar and profile equilibrium predicates.
-- Solved-pair and Cartesian-product aggregate definitions.
-- A finite model showing that equality on solved pairs does not imply equality on full Cartesian sums.
-- A finite aggregate countermodel formalized in Isabelle/HOL.
-- A stronger countable exact-rational geometric-series countermodel independently checked in Python; its infinite cross-index inequality is not currently formalized in Isabelle/HOL.
-- Conditional finite-sum, integer-step, polynomial-transfer, and equilibrium-extension lemmas.
+The literal statement uses non-strict subproblem/subsolution relations, so its existential conclusion may be immediate under reflexivity. The proof's proper-indexed-chain reading is different.
 
-### Python
+Isabelle formalizes the exact countable sequences:
 
-- A finite cost model and separate solved-pair and Cartesian-product aggregates.
-- Exact `Fraction` sequences for the geometric construction.
-- A two-component algebraic witness for the diagonal-equilibrium inference.
-- Checks for positive integer prefix-cost lower bounds and finite-sample polynomial bounds.
+\[
+a_i=\frac12\left(\frac12\right)^i,\qquad
+b_j=\frac23\left(\frac13\right)^j.
+\]
 
-Eight new Phase 3 regression tests passed locally in the isolated working directory. This is not yet the repository CI result.
+Both sums are one. Equality of any terms would imply 3^(j+1)=2^(i+2), impossible by parity. Thus all cross-index costs differ, while there is no equilibrium pair. This is a countermodel to the proper-indexed inference under positive real costs, not under integer machine-step semantics.
 
-## 5. Outstanding work
+### Theorem 2.5
 
-- Complete the Isabelle2026 session build and resolve any remaining proof-script errors.
-- Complete a source-shaped proper-subproblem/subsolution chain for Proposition 2.2.
-- Add countable aggregate theorems with explicit summability/domain hypotheses.
-- Determine whether the tail-decomposition identities are justified by the cited regularity/topology definitions; otherwise retain them as extra hypotheses.
-- Inspect remaining details of the extension and polynomial-transfer arguments.
-- Run all Phase 0–3 checks on the same final commit and update the roadmap with the verified outcome.
+The source claims that regularity gives the tail identity:
 
-## 6. Reproduction
+\[
+\sum_{i\geq2} C_r(T_i,K_i)=C_r(T_1,K_1).
+\]
 
-From the repository root:
+The source's regularity definition specifies an ordering/enumeration, not a numeric recurrence. Isabelle now provides a regular chain enumerating every proper subproblem, with maximal first element, and the exact geometric cost sequence c_n=3^(-(n+1)). The total is 1/2, the first term is 1/3, and the tail is 1/6. Therefore the “by regularity” identity does not follow from regularity alone.
 
-```bash
-python -m compileall -q python
-python python/validate_source_manifest.py sources/source-manifest.json
-python -m unittest discover -s python/tests -v
-isabelle build -D formal P_vs_NP_Scaffold
-python python/phase3/sum_experiments.py
-```
+This refutes the proof step. It does not establish that every strengthened theorem statement is false. Polynomial transfer still requires the recurrence and a uniform size-indexed runtime profile.
 
-## 7. Current conclusion
+### Proposition 2.3
 
-Phase 3 has begun with a source-specific cost model and several substantive conditional results and countermodels. It is not complete. Nothing here establishes or refutes `P = NP`.
+Termwise equality gives equal aggregates over the same finite index set. The countable statement is valid with matching index sets, summability, and parent-cost decompositions. These premises are separate in the formal proof.
+
+### Theorem 2.7
+
+Under the source's literal definition, irreducible means every proper subproblem has a proper subproblem. With no proper subproblems, this is vacuously true. Isabelle formalizes the one-element model: the problem is solvable, has no proper subproblem, and has finite resolution cost 1. Thus Theorem 2.7 needs at least a nonempty proper-subproblem premise and further operational assumptions.
+
+Under the stronger discrete interpretation—infinitely many distinct subproblems, each separately requiring at least one machine step, all included in parent cost—the integer prefix sums are unbounded. The corresponding conditional theorem is proved.
+
+### Theorem 2.8 and Corollary 2.1
+
+Equilibrium extension is proved for one step, finite chains, and countable summable chains, provided both resolution and verification costs have matching additive decompositions and each layer is in equilibrium. Profile-level polynomial transfer is also proved for equality at every input size.
+
+The source does not derive all such numerical decomposition and uniformity assumptions from order-theoretic regularity alone. The formalization keeps them visible.
+
+### Definition 2.10 and Proposition 2.4
+
+The displayed nested sums are ambiguous between a full Cartesian product and only pairs where the solution solves the problem. Both readings are formalized. The two-problem/two-solution countermodel gives solved-pair aggregates 2 and 2 but Cartesian aggregates 8 and 10. Solved-pair equality therefore does not imply equality over the full Cartesian product.
+
+## 3. Artifact inventory
+
+- formal/phase3/Resolution_Complexity.thy
+- formal/phase3/Verification_Complexity.thy
+- formal/phase3/Complexity_Sums.thy
+- formal/phase3/Equilibrium.thy
+- python/phase3/complexity_models.py
+- python/phase3/sum_experiments.py
+- python/tests/test_phase3_complexity.py
+- proof-obligations/phase3.md
+- docs/phase-3/complexity-definitions.md
+
+## 4. Reproducibility
+
+From the repository root, run:
+
+- python -m compileall -q python
+- python python/validate_source_manifest.py sources/source-manifest.json
+- python -m unittest discover -s python/tests -v
+- python python/phase3/sum_experiments.py
+- isabelle build -D formal P_vs_NP_Phase3
+- isabelle build -D formal P_vs_NP_Scaffold
+
+The Phase 3 completion commit must have both the Python and Isabelle GitHub Actions jobs passing. The final report must record the exact commit SHA and run URL after CI completes.
+
+## 5. Conclusion and boundary
+
+Phase 3 is complete as a source-bound mathematical audit: definitions are reconstructed, each target claim is classified, invalid inferences have exact countermodels, and conditional results carry explicit hypotheses.
+
+It does not supply the missing machine model, encoding, verifier implementation, polynomial certificate bounds, or uniformity bridge. Those remain Phase 4. Nothing in Phase 3 proves or disproves P=NP.

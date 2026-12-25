@@ -317,4 +317,274 @@ proof -
   qed
 qed
 
+
+
+section \<open>Countable exact countermodel for Proposition 2.2\<close>
+
+text \<open>
+The source's hypothesis excludes equality only across different indices:
+Cr(T_i,U_i) \<noteq> Cv(T_j,U_j) when i \<noteq> j. The following real-cost
+sequences satisfy a stronger condition: every resolution term differs from
+every verification term, while both countable sums are exactly one.
+\<close>
+
+definition p3_prop22_resolution :: "nat \<Rightarrow> real" where
+  "p3_prop22_resolution n = (1/2::real) * (1/2)^n"
+
+definition p3_prop22_verification :: "nat \<Rightarrow> real" where
+  "p3_prop22_verification n = (2/3::real) * (1/3)^n"
+
+lemma p3_half_geometric_summable:
+  "summable (\<lambda>n::nat. (1/2::real)^n)"
+  by (rule summable_geometric) norm_num
+
+lemma p3_third_geometric_summable:
+  "summable (\<lambda>n::nat. (1/3::real)^n)"
+  by (rule summable_geometric) norm_num
+
+lemma p3_prop22_resolution_sum:
+  "suminf p3_prop22_resolution = 1"
+proof -
+  have geom:
+    "suminf (\<lambda>n::nat. (1/2::real)^n) = (2::real)"
+  proof -
+    have "suminf (\<lambda>n::nat. (1/2::real)^n) =
+        1 / (1 - (1/2::real))"
+      by (rule suminf_geometric) norm_num
+    then show ?thesis by norm_num
+  qed
+  have "suminf p3_prop22_resolution =
+      (1/2::real) * suminf (\<lambda>n::nat. (1/2::real)^n)"
+    unfolding p3_prop22_resolution_def
+    by (rule suminf_mult[OF p3_half_geometric_summable])
+  also have "... = 1" using geom by norm_num
+  finally show ?thesis .
+qed
+
+lemma p3_prop22_verification_sum:
+  "suminf p3_prop22_verification = 1"
+proof -
+  have geom:
+    "suminf (\<lambda>n::nat. (1/3::real)^n) = (3/2::real)"
+  proof -
+    have "suminf (\<lambda>n::nat. (1/3::real)^n) =
+        1 / (1 - (1/3::real))"
+      by (rule suminf_geometric) norm_num
+    then show ?thesis by norm_num
+  qed
+  have "suminf p3_prop22_verification =
+      (2/3::real) * suminf (\<lambda>n::nat. (1/3::real)^n)"
+    unfolding p3_prop22_verification_def
+    by (rule suminf_mult[OF p3_third_geometric_summable])
+  also have "... = 1" using geom by norm_num
+  finally show ?thesis .
+qed
+
+lemma p3_prop22_all_cross_terms_unequal:
+  "p3_prop22_resolution i \<noteq> p3_prop22_verification j"
+proof
+  assume equal:
+    "p3_prop22_resolution i = p3_prop22_verification j"
+  have real_power_equation:
+    "(3::real)^(j+1) = (2::real)^(i+2)"
+    using equal
+    unfolding p3_prop22_resolution_def p3_prop22_verification_def
+    by (field_simp; ring)
+  have nat_power_equation:
+    "(3::nat)^(j+1) = (2::nat)^(i+2)"
+    using real_power_equation by exact_mod_cast
+  have odd_three_power: "odd ((3::nat)^(j+1))"
+    by (induction j) simp_all
+  have even_two_power: "even ((2::nat)^(i+2))"
+    by simp
+  from nat_power_equation odd_three_power even_two_power
+  show False by simp
+qed
+
+theorem proposition_2_2_proper_indexed_countermodel:
+  "suminf p3_prop22_resolution = suminf p3_prop22_verification
+   \<and> (\<forall>i j. p3_prop22_resolution i \<noteq> p3_prop22_verification j)"
+  using p3_prop22_resolution_sum p3_prop22_verification_sum
+    p3_prop22_all_cross_terms_unequal by blast
+
+
+section \<open>Regularity does not imply the tail-cost identity in Theorem 2.5\<close>
+
+text \<open>
+The source's regularity condition is an ordering/enumeration condition. It
+does not constrain the numerical cost assigned to each member of the chain.
+This example has a regular chain enumerating every proper subproblem and a
+positive summable cost sequence for which the tail is not the first term.
+\<close>
+
+definition p3_chain_subproblem :: "nat \<Rightarrow> nat \<Rightarrow> bool" where
+  "p3_chain_subproblem x y \<longleftrightarrow> y \<le> x"
+
+definition p3_chain_proper_subproblem :: "nat \<Rightarrow> nat \<Rightarrow> bool" where
+  "p3_chain_proper_subproblem x y \<longleftrightarrow>
+    p3_chain_subproblem x y \<and> x \<noteq> y"
+
+definition p3_chain_enumeration :: "nat \<Rightarrow> nat" where
+  "p3_chain_enumeration n = Suc n"
+
+lemma p3_regular_chain_enumerates_all_proper_subproblems:
+  "(\<forall>i. p3_chain_subproblem
+      (p3_chain_enumeration (Suc i)) (p3_chain_enumeration i))
+   \<and> (\<forall>i. p3_chain_proper_subproblem
+      (p3_chain_enumeration i) 0)
+   \<and> (\<forall>x. p3_chain_proper_subproblem x 0
+      \<longrightarrow> (\<exists>i. p3_chain_enumeration i = x))"
+proof (intro conjI allI)
+  show "\<forall>i. p3_chain_subproblem
+      (p3_chain_enumeration (Suc i)) (p3_chain_enumeration i)"
+    by (simp add: p3_chain_subproblem_def p3_chain_enumeration_def)
+  show "\<forall>i. p3_chain_proper_subproblem
+      (p3_chain_enumeration i) 0"
+    by (simp add: p3_chain_proper_subproblem_def
+        p3_chain_subproblem_def p3_chain_enumeration_def)
+  show "\<forall>x. p3_chain_proper_subproblem x 0
+      \<longrightarrow> (\<exists>i. p3_chain_enumeration i = x)"
+  proof
+    fix x
+    show "p3_chain_proper_subproblem x 0
+        \<longrightarrow> (\<exists>i. p3_chain_enumeration i = x)"
+    proof
+      assume proper: "p3_chain_proper_subproblem x 0"
+      have nonzero: "x \<noteq> 0"
+        using proper by (simp add: p3_chain_proper_subproblem_def)
+      then obtain i where "x = Suc i" by (cases x) auto
+      then show "\<exists>i. p3_chain_enumeration i = x"
+        by (auto simp: p3_chain_enumeration_def)
+    qed
+  qed
+qed
+
+lemma p3_chain_first_is_maximal_proper_subproblem:
+  "p3_chain_proper_subproblem 1 0
+   \<and> (\<forall>z. p3_chain_proper_subproblem z 0 \<and> z \<noteq> 1
+       \<longrightarrow> p3_chain_subproblem z 1)"
+  by (auto simp: p3_chain_proper_subproblem_def
+      p3_chain_subproblem_def; arith)
+
+definition p3_chain_cost :: "nat \<Rightarrow> real" where
+  "p3_chain_cost n = (1/3::real) * (1/3)^n"
+
+lemma p3_chain_cost_summable:
+  "summable p3_chain_cost"
+proof -
+  show ?thesis
+    unfolding p3_chain_cost_def
+    by (rule summable_mult[OF p3_third_geometric_summable])
+qed
+
+lemma p3_chain_cost_total:
+  "suminf p3_chain_cost = (1/2::real)"
+proof -
+  have geom:
+    "suminf (\<lambda>n::nat. (1/3::real)^n) = (3/2::real)"
+  proof -
+    have "suminf (\<lambda>n::nat. (1/3::real)^n) =
+        1 / (1 - (1/3::real))"
+      by (rule suminf_geometric) norm_num
+    then show ?thesis by norm_num
+  qed
+  have "suminf p3_chain_cost =
+      (1/3::real) * suminf (\<lambda>n::nat. (1/3::real)^n)"
+    unfolding p3_chain_cost_def
+    by (rule suminf_mult[OF p3_third_geometric_summable])
+  also have "... = 1/2" using geom by norm_num
+  finally show ?thesis .
+qed
+
+lemma p3_chain_tail_is_not_head:
+  "suminf (\<lambda>n. p3_chain_cost (Suc n)) \<noteq> p3_chain_cost 0"
+proof -
+  have split:
+    "suminf (\<lambda>n. p3_chain_cost (Suc n)) =
+      suminf p3_chain_cost - p3_chain_cost 0"
+    by (rule suminf_split_head[OF p3_chain_cost_summable])
+  show ?thesis
+    using split p3_chain_cost_total
+    by (simp add: p3_chain_cost_def; norm_num)
+qed
+
+theorem theorem_2_5_regular_order_countermodel:
+  "(\<forall>i. p3_chain_subproblem
+      (p3_chain_enumeration (Suc i)) (p3_chain_enumeration i))
+   \<and> (\<forall>i. p3_chain_proper_subproblem
+      (p3_chain_enumeration i) 0)
+   \<and> (\<forall>x. p3_chain_proper_subproblem x 0
+      \<longrightarrow> (\<exists>i. p3_chain_enumeration i = x))
+   \<and> p3_chain_first_is_maximal_proper_subproblem
+   \<and> summable p3_chain_cost
+   \<and> suminf (\<lambda>n. p3_chain_cost (Suc n)) \<noteq> p3_chain_cost 0"
+  using p3_regular_chain_enumerates_all_proper_subproblems
+    p3_chain_first_is_maximal_proper_subproblem
+    p3_chain_cost_summable p3_chain_tail_is_not_head by blast
+
+text \<open>
+This countermodel refutes the inference "by regularity" that the tail sum
+equals the maximal-subproblem cost. It does not, by itself, refute every
+possible strengthened version of Theorem 2.5. A polynomial-time conclusion
+needs an additional cost recurrence (and a common size-indexed uniform
+runtime model); those assumptions are not consequences of the order chain.
+\<close>
+
+
+section \<open>Theorem 2.7: the stated irreducibility definition is vacuous without proper subproblems\<close>
+
+datatype p3_isolated_problem = P3_Isolated
+
+fun p3_isolated_subproblem ::
+  "p3_isolated_problem \<Rightarrow> p3_isolated_problem \<Rightarrow> bool" where
+  "p3_isolated_subproblem P3_Isolated P3_Isolated = True"
+
+definition p3_isolated_proper_subproblem ::
+  "p3_isolated_problem \<Rightarrow> p3_isolated_problem \<Rightarrow> bool" where
+  "p3_isolated_proper_subproblem y x \<longleftrightarrow>
+    p3_isolated_subproblem y x \<and> y \<noteq> x"
+
+definition p3_isolated_irreducible :: "p3_isolated_problem \<Rightarrow> bool" where
+  "p3_isolated_irreducible x \<longleftrightarrow>
+    (\<forall>y. p3_isolated_proper_subproblem y x
+      \<longrightarrow> (\<exists>z. p3_isolated_proper_subproblem z y))"
+
+definition p3_isolated_solvable :: "p3_isolated_problem \<Rightarrow> bool" where
+  "p3_isolated_solvable x \<longleftrightarrow> True"
+
+definition p3_isolated_resolution_steps ::
+  "p3_isolated_problem \<Rightarrow> nat" where
+  "p3_isolated_resolution_steps x = 1"
+
+theorem theorem_2_7_vacuous_irreducibility_countermodel:
+  "p3_isolated_irreducible P3_Isolated
+   \<and> p3_isolated_solvable P3_Isolated
+   \<and> p3_isolated_resolution_steps P3_Isolated = 1
+   \<and> \<not> (\<exists>y. p3_isolated_proper_subproblem y P3_Isolated)"
+  by (simp add: p3_isolated_irreducible_def
+      p3_isolated_solvable_def p3_isolated_resolution_steps_def
+      p3_isolated_proper_subproblem_def)
+
+lemma distinct_integer_step_jobs_have_unbounded_prefix_cost:
+  fixes jobs :: "nat \<Rightarrow> 'a" and steps :: "'a \<Rightarrow> nat"
+  assumes distinct_jobs: "inj jobs"
+    and positive_steps: "\<And>i. 1 \<le> steps (jobs i)"
+  shows "\<forall>B. \<exists>n. B < (\<Sum>i<n. steps (jobs i))"
+proof -
+  have positive_costs: "\<And>i. 1 \<le> steps (jobs i)"
+    by (rule positive_steps)
+  show ?thesis
+    by (rule positive_step_prefix_sums_unbounded[OF positive_costs])
+qed
+
+text \<open>
+Theorem 2.7 can be recovered under stronger operational premises: there must
+be an infinite sequence of distinct proper subproblems, each separately
+requiring at least one integer machine step, and parent resolution time must
+include their costs. The existing prefix-sum theorem proves unboundedness
+under exactly those cost premises. The source's irreducibility definition
+alone does not supply the initial proper subproblem or the required
+operational decomposition.
+\<close>
+
 end

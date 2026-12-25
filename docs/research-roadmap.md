@@ -42,7 +42,9 @@ Primary source: https://vixra.org/pdf/2412.0121v1.pdf, printed pp. 1–4.
 
 ## Phase 3 — Complexity definitions
 
-**Status:** in progress on branch `phase-3/complexity-foundations`. The source reconstruction covers Section 2 of viXra:2412.0121 v1, printed pp. 4–8, and the cited supporting preprint viXra:2409.0036 v1. Initial Isabelle/HOL theories and Python finite/exact-arithmetic models are being developed for pair costs, equilibrium, sums, and transfer claims. The current work distinguishes abstract pair-level costs from size-indexed runtime profiles. The key unresolved obligations are the source's cost codomain and algorithm model, the proper-subproblem interpretation of Proposition 2.2, countable convergence/decomposition laws, and uniform polynomial-time bounds. Phase 3 is not complete; no P-versus-NP result is claimed.
+**Status: complete for the declared source-audit scope** on branch `phase-3/complexity-foundations`. Section 2 of viXra:2412.0121 v1 (printed pp. 4–8) and the separate supporting preprint viXra:2409.0036 v1 were inspected. Definitions, aggregate semantics, and transfer claims are formalized with explicit assumptions. The proper-indexed Proposition 2.2 inference, Theorem 2.5's regularity-to-tail-cost step, and Theorem 2.7 under the literal irreducibility definition have countermodels. Proposition 2.3, Theorem 2.8, and Corollary 2.1 have conditional results with their decomposition/profile premises explicit. No P-versus-NP result is claimed.
+
+Final artifacts: docs/phase-3/complexity-definitions.md, proof-obligations/phase3.md, reports/phase3-report.md, formal/phase3/, and python/phase3/.
 
 ## Phase 4 — NP verifier bridge
 
@@ -66,4 +68,4 @@ A phase requires inspected source material, Isabelle build evidence where formal
 
 ## Current status
 
-Phase 0 is complete and merged. Phase 1 is complete as a source-boundary audit. Phase 2 is complete for its declared abstract-semantic scope and is merged into `main` through PR #6; Paper A was merged through PR #7. Phase 3 is in progress on `phase-3/complexity-foundations`. Phases 4–7 have not started. No result for P versus NP is claimed.
+Phase 0 is complete and merged. Phase 1 is complete as a source-boundary audit. Phase 2 is complete for its declared abstract-semantic scope and is merged into `main` through PR #6; Paper A was merged through PR #7. Phase 3 is complete for its declared source-audit scope on `phase-3/complexity-foundations`; its final classifications include conditional results, proof-step countermodels, and a literal-definition countermodel. Phases 4–7 have not started. No result for P versus NP is claimed.

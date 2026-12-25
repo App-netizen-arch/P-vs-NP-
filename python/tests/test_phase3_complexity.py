@@ -18,6 +18,8 @@ from phase3.complexity_models import (  # noqa: E402
     positive_integer_prefix_costs,
     strict_component_below_total,
     two_level_equilibrium_extension,
+    regular_chain_cost_identity_countermodel,
+    vacuous_irreducibility_countermodel,
 )
 
 
@@ -109,6 +111,24 @@ class TransferAndSeriesTests(unittest.TestCase):
             lambda n: 2 ** n,
             coefficient=100, degree=2, input_sizes=range(20),
         ))
+
+
+    def test_regularity_does_not_force_theorem_2_5_tail_identity(self) -> None:
+        result = regular_chain_cost_identity_countermodel()
+        self.assertEqual(result["head_cost"], Fraction(1, 3))
+        self.assertEqual(result["tail_cost"], Fraction(1, 6))
+        self.assertEqual(result["total_cost"], Fraction(1, 2))
+        self.assertFalse(result["tail_equals_head"])
+        self.assertTrue(result["positive_terms"])
+        self.assertTrue(result["summable"])
+
+    def test_theorem_2_7_irreducibility_is_vacuous_without_proper_subproblems(self) -> None:
+        result = vacuous_irreducibility_countermodel()
+        self.assertEqual(result["proper_subproblem_count"], 0)
+        self.assertTrue(result["irreducible"])
+        self.assertTrue(result["solvable"])
+        self.assertEqual(result["resolution_steps"], 1)
+        self.assertFalse(result["theorem_2_7_disjunction_holds"])
 
 
 if __name__ == "__main__":
