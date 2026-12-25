@@ -392,7 +392,13 @@ proof
     by (simp add: field_simps power_add)
   have nat_power_equation:
     "(3::nat)^(j+1) = (2::nat)^(i+2)"
-    using real_power_equation by exact_mod_cast
+  proof -
+    have cast_equation:
+      "(of_nat ((3::nat)^(j+1))::real) = of_nat ((2::nat)^(i+2))"
+      using real_power_equation by simp
+    from cast_equation show ?thesis
+      by (simp only: of_nat_eq_iff)
+  qed
   have odd_three_power: "odd ((3::nat)^(j+1))"
     by (induction j) simp_all
   have even_two_power: "even ((2::nat)^(i+2))"
@@ -629,33 +635,25 @@ definition p3_isolated_resolution_steps ::
   "p3_isolated_problem \<Rightarrow> nat" where
   "p3_isolated_resolution_steps x = 1"
 
+lemma p3_isolated_proper_subproblem_false [simp]:
+  "p3_isolated_proper_subproblem y P3_Isolated = False"
+  by (cases y; simp add: p3_isolated_proper_subproblem_def)
+
+lemma p3_isolated_irreducible_holds:
+  "p3_isolated_irreducible P3_Isolated"
+  unfolding p3_isolated_irreducible_def by simp
+
+lemma p3_isolated_no_proper_subproblem:
+  "\<not> (\<exists>y. p3_isolated_proper_subproblem y P3_Isolated)"
+  by simp
+
 theorem theorem_2_7_vacuous_irreducibility_countermodel:
   "p3_isolated_irreducible P3_Isolated
    \<and> p3_isolated_solvable P3_Isolated
    \<and> p3_isolated_resolution_steps P3_Isolated = 1
    \<and> \<not> (\<exists>y. p3_isolated_proper_subproblem y P3_Isolated)"
-proof (intro conjI)
-  show "p3_isolated_irreducible P3_Isolated"
-    unfolding p3_isolated_irreducible_def
-  proof (intro allI impI)
-    fix y
-    assume hy: "p3_isolated_proper_subproblem y P3_Isolated"
-    show "\<exists>z. p3_isolated_proper_subproblem z y"
-      using hy by (cases y; simp add: p3_isolated_proper_subproblem_def)
-  qed
-  show "p3_isolated_solvable P3_Isolated"
-    by (simp add: p3_isolated_solvable_def)
-  show "p3_isolated_resolution_steps P3_Isolated = 1"
-    by (simp add: p3_isolated_resolution_steps_def)
-  show "\<not> (\<exists>y. p3_isolated_proper_subproblem y P3_Isolated)"
-  proof
-    assume ex: "\<exists>y. p3_isolated_proper_subproblem y P3_Isolated"
-    then obtain y where hy: "p3_isolated_proper_subproblem y P3_Isolated"
-      by blast
-    show False
-      using hy by (cases y; simp add: p3_isolated_proper_subproblem_def)
-  qed
-qed
+  using p3_isolated_irreducible_holds p3_isolated_no_proper_subproblem
+  by (simp add: p3_isolated_solvable_def p3_isolated_resolution_steps_def)
 
 lemma distinct_integer_step_jobs_have_unbounded_prefix_cost:
   fixes jobs :: "nat \<Rightarrow> 'a" and steps :: "'a \<Rightarrow> nat"
