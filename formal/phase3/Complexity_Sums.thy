@@ -129,18 +129,28 @@ lemma phase3_toy_cartesian_aggregates_differ:
       phase3_toy_all_pairs_def)
 
 lemma proposition_2_4_requires_matching_index_set:
-  "phase3_toy_pairwise_equality_on_solved_pairs \<and>
-   phase3_toy_solved_pair_aggregates_equal \<and>
-   phase3_toy_cartesian_aggregates_differ"
+  "(\<forall>T::phase3_toy_problem. \<forall>L::phase3_toy_solution.
+      (T,L) \<in> phase3_toy_solved_pairs \<longrightarrow>
+      phase3_toy_resolution T L = phase3_toy_verification T L)
+   \<and> resolution_aggregate phase3_toy_resolution phase3_toy_solved_pairs =
+       verification_aggregate phase3_toy_verification phase3_toy_solved_pairs
+   \<and> resolution_aggregate phase3_toy_resolution phase3_toy_all_pairs \<noteq>
+       verification_aggregate phase3_toy_verification phase3_toy_all_pairs"
 proof
-  show "phase3_toy_pairwise_equality_on_solved_pairs"
+  show "\<forall>T::phase3_toy_problem. \<forall>L::phase3_toy_solution.
+      (T,L) \<in> phase3_toy_solved_pairs \<longrightarrow>
+      phase3_toy_resolution T L = phase3_toy_verification T L"
     by (rule phase3_toy_pairwise_equality_on_solved_pairs)
-  show "phase3_toy_solved_pair_aggregates_equal \<and>
-        phase3_toy_cartesian_aggregates_differ"
+  show "resolution_aggregate phase3_toy_resolution phase3_toy_solved_pairs =
+        verification_aggregate phase3_toy_verification phase3_toy_solved_pairs
+        \<and> resolution_aggregate phase3_toy_resolution phase3_toy_all_pairs \<noteq>
+        verification_aggregate phase3_toy_verification phase3_toy_all_pairs"
   proof
-    show "phase3_toy_solved_pair_aggregates_equal"
+    show "resolution_aggregate phase3_toy_resolution phase3_toy_solved_pairs =
+          verification_aggregate phase3_toy_verification phase3_toy_solved_pairs"
       by (rule phase3_toy_solved_pair_aggregates_equal)
-    show "phase3_toy_cartesian_aggregates_differ"
+    show "resolution_aggregate phase3_toy_resolution phase3_toy_all_pairs \<noteq>
+          verification_aggregate phase3_toy_verification phase3_toy_all_pairs"
       by (rule phase3_toy_cartesian_aggregates_differ)
   qed
 qed
