@@ -518,9 +518,50 @@ theorem theorem_2_5_regular_order_countermodel:
    \<and> p3_chain_first_is_maximal_proper_subproblem
    \<and> summable p3_chain_cost
    \<and> suminf (\<lambda>n. p3_chain_cost (Suc n)) \<noteq> p3_chain_cost 0"
-  using p3_regular_chain_enumerates_all_proper_subproblems
-    p3_chain_first_is_maximal_proper_subproblem
-    p3_chain_cost_summable p3_chain_tail_is_not_head by blast
+proof -
+  have chain_abc:
+    "(\<forall>i. p3_chain_subproblem
+        (p3_chain_enumeration (Suc i)) (p3_chain_enumeration i))
+     \<and> (\<forall>i. p3_chain_proper_subproblem
+        (p3_chain_enumeration i) 0)
+     \<and> (\<forall>x. p3_chain_proper_subproblem x 0
+        \<longrightarrow> (\<exists>i. p3_chain_enumeration i = x))"
+    by (rule p3_regular_chain_enumerates_all_proper_subproblems)
+  have chain_a:
+    "\<forall>i. p3_chain_subproblem
+        (p3_chain_enumeration (Suc i)) (p3_chain_enumeration i)"
+    by (rule conjunct1[OF chain_abc])
+  have chain_bc:
+    "(\<forall>i. p3_chain_proper_subproblem
+        (p3_chain_enumeration i) 0)
+     \<and> (\<forall>x. p3_chain_proper_subproblem x 0
+        \<longrightarrow> (\<exists>i. p3_chain_enumeration i = x))"
+    by (rule conjunct2[OF chain_abc])
+  have chain_b:
+    "\<forall>i. p3_chain_proper_subproblem (p3_chain_enumeration i) 0"
+    by (rule conjunct1[OF chain_bc])
+  have chain_c:
+    "\<forall>x. p3_chain_proper_subproblem x 0
+      \<longrightarrow> (\<exists>i. p3_chain_enumeration i = x)"
+    by (rule conjunct2[OF chain_bc])
+  show ?thesis
+  proof (intro conjI)
+    show "\<forall>i. p3_chain_subproblem
+        (p3_chain_enumeration (Suc i)) (p3_chain_enumeration i)"
+      by (rule chain_a)
+    show "\<forall>i. p3_chain_proper_subproblem (p3_chain_enumeration i) 0"
+      by (rule chain_b)
+    show "\<forall>x. p3_chain_proper_subproblem x 0
+        \<longrightarrow> (\<exists>i. p3_chain_enumeration i = x)"
+      by (rule chain_c)
+    show "p3_chain_first_is_maximal_proper_subproblem"
+      by (rule p3_chain_first_is_maximal_proper_subproblem)
+    show "summable p3_chain_cost"
+      by (rule p3_chain_cost_summable)
+    show "suminf (\<lambda>n. p3_chain_cost (Suc n)) \<noteq> p3_chain_cost 0"
+      by (rule p3_chain_tail_is_not_head)
+  qed
+qed
 
 text \<open>
 This countermodel refutes the inference "by regularity" that the tail sum
