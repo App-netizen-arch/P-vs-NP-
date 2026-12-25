@@ -25,25 +25,46 @@ proof -
     using p unfolding polynomial_time_profile_def by blast
   show ?thesis
     unfolding polynomial_time_profile_def
-  proof (intro exI[of _ "2 * c"] exI[of _ d] conjI allI)
-    show "0 \<le> 2 * c" using c_nonneg by (simp add: mult_nonneg_nonneg)
-  next
-    fix n
-    have f_nonneg: "0 \<le> f n" and f_bound: "f n \<le> c * (real n + 1) ^ d"
-      using bounds by blast+
-    have scaled: "2 * f n \<le> 2 * (c * (real n + 1) ^ d)"
-    proof (rule mult_left_mono)
-      show "f n \<le> c * (real n + 1) ^ d" by (rule f_bound)
-      show "0 \<le> (2::real)" by simp
-    qed
-    have scaled_bound:
-      "2 * f n \<le> (2 * c) * (real n + 1) ^ d"
-      using scaled by (simp add: mult.assoc)
-    show "0 \<le> 2 * f n \<and> 2 * f n \<le> (2 * c) * (real n + 1) ^ d"
-    proof
-      show "0 \<le> 2 * f n" using f_nonneg by simp
-      show "2 * f n \<le> (2 * c) * (real n + 1) ^ d"
-        by (rule scaled_bound)
+  proof (rule exI[where x="2 * c"])
+    show "\<exists>d. 0 \<le> 2 * c \<and>
+      (\<forall>n. 0 \<le> 2 * f n \<and>
+        2 * f n \<le> (2 * c) * (real n + 1) ^ d)"
+    proof (rule exI[where x=d])
+      show "0 \<le> 2 * c \<and>
+        (\<forall>n. 0 \<le> 2 * f n \<and>
+          2 * f n \<le> (2 * c) * (real n + 1) ^ d)"
+      proof
+        have two_nonnegative: "0 \<le> (2::real)" by simp
+        show "0 \<le> 2 * c"
+          by (rule mult_nonneg_nonneg[OF two_nonnegative c_nonneg])
+      next
+        show "\<forall>n. 0 \<le> 2 * f n \<and>
+          2 * f n \<le> (2 * c) * (real n + 1) ^ d"
+        proof
+          fix n
+          have f_nonneg: "0 \<le> f n" and f_bound:
+            "f n \<le> c * (real n + 1) ^ d"
+            using bounds by blast+
+          have scaled: "2 * f n \<le> 2 * (c * (real n + 1) ^ d)"
+          proof (rule mult_left_mono)
+            show "f n \<le> c * (real n + 1) ^ d" by (rule f_bound)
+            show "0 \<le> (2::real)" by simp
+          qed
+          have scaled_bound:
+            "2 * f n \<le> (2 * c) * (real n + 1) ^ d"
+            using scaled by (simp add: mult.assoc)
+          show "0 \<le> 2 * f n \<and>
+            2 * f n \<le> (2 * c) * (real n + 1) ^ d"
+          proof
+            have two_nonnegative: "0 \<le> (2::real)" by simp
+            show "0 \<le> 2 * f n"
+              by (rule mult_nonneg_nonneg[OF two_nonnegative f_nonneg])
+          next
+            show "2 * f n \<le> (2 * c) * (real n + 1) ^ d"
+              by (rule scaled_bound)
+          qed
+        qed
+      qed
     qed
   qed
 qed
