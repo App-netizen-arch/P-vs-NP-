@@ -292,7 +292,20 @@ proof -
     using parent_equilibrium unfolding profiles_in_equilibrium_def .
   show ?thesis
     unfolding polynomial_time_profile_def
-    using c_nonneg verification_bound equal_profiles by blast
+  proof (intro exI[of _ c] exI[of _ d] conjI allI)
+    show "0 \<le> c" by (rule c_nonneg)
+  next
+    fix n
+    have equal_at_n: "resolution n = verification n"
+      using equal_profiles by (rule spec)
+    have verification_at_n:
+      "0 \<le> verification n \<and>
+        verification n \<le> c * (real n + 1) ^ d"
+      using verification_bound by (rule spec)
+    show "0 \<le> resolution n \<and>
+      resolution n \<le> c * (real n + 1) ^ d"
+      using equal_at_n verification_at_n by simp
+  qed
 qed
 
 end
