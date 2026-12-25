@@ -4,24 +4,26 @@ begin
 
 text \<open>
 The verifier characterization is separate from the paper's abstract
-problem/solution semantics. A verifier is a deterministic Boolean function
-of an encoded input and a certificate. Its runtime is a separate natural-
+problem/solution semantics. A verifier is a deterministic Boolean relation
+on an encoded input and a certificate. Its runtime is a separate natural
 number cost function. Completeness, soundness, certificate length, and
 runtime bounds are stated independently.
 \<close>
 
 definition polynomially_verifiable_language :: "decision_language \<Rightarrow> bool" where
   "polynomially_verifiable_language L \<longleftrightarrow>
-    (\<exists>V runtime cert_c cert_d time_c time_d.
-      (\<forall>x w. V x w \<longrightarrow> x \<in> L) \<and>
-      (\<forall>x. x \<in> L \<longrightarrow>
-        (\<exists>w. V x w \<and>
-          length w \<le> polynomial_bound_nat cert_c cert_d (length x))) \<and>
-      1 \<le> time_c \<and>
-      (\<forall>x w. length w \<le>
-          polynomial_bound_nat cert_c cert_d (length x)
-        \<longrightarrow> runtime x w \<le>
-          polynomial_bound_nat time_c time_d (length x)))"
+    (\<exists>V::verifier_relation.
+      \<exists>runtime::input_instance \<Rightarrow> certificate \<Rightarrow> nat.
+      \<exists>cert_c cert_d time_c time_d.
+        (\<forall>x w. V x w \<longrightarrow> x \<in> L) \<and>
+        (\<forall>x. x \<in> L \<longrightarrow>
+          (\<exists>w. V x w \<and>
+            length w \<le> polynomial_bound_nat cert_c cert_d (length x))) \<and>
+        1 \<le> time_c \<and>
+        (\<forall>x w. length w \<le>
+            polynomial_bound_nat cert_c cert_d (length x)
+          \<longrightarrow> runtime x w \<le>
+            polynomial_bound_nat time_c time_d (length x)))"
 
 locale polynomial_verifier_spec =
   fixes language :: decision_language

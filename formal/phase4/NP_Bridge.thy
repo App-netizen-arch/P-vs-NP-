@@ -4,10 +4,10 @@ begin
 
 text \<open>
 The source paper's abstract solutions are not certificates by definition.
-The following locale states the additional encoding and cost assumptions
-needed to connect them to a conventional verifier. In particular, the
-certificate-length and runtime bounds are explicit hypotheses rather than
-consequences of the abstract solves relation.
+This locale states the additional encoding assumptions needed to connect them
+to a conventional verifier. The existence of one bounded accepted source
+witness is separated from the stronger and generally unjustified claim that
+every abstract source solution is short.
 \<close>
 
 locale source_polynomial_verifier_bridge =
@@ -23,23 +23,23 @@ locale source_polynomial_verifier_bridge =
     and certificate_degree :: nat
     and time_coefficient :: nat
     and time_degree :: nat
-  assumes solves_iff_encoded_verifier:
-      "\<And>x y. solves x y \<longleftrightarrow>
-        verifies (encode_problem y) (encode_solution x)"
-    and verifier_witness_has_source_solution:
+  assumes language_is_source_solvability:
+      "\<And>y. encode_problem y \<in> language \<longleftrightarrow> (\<exists>x. solves x y)"
+    and accepted_certificate_has_source_solution:
       "\<And>y w. verifies (encode_problem y) w \<Longrightarrow>
         (\<exists>x. solves x y \<and> encode_solution x = w)"
-    and language_is_source_solvability:
-      "\<And>y. encode_problem y \<in> language \<longleftrightarrow>
-        (\<exists>x. solves x y)"
-    and source_solution_certificate_length_bound:
-      "\<And>x y. solves x y \<Longrightarrow>
-        length (encode_solution x) \<le>
-          polynomial_bound_nat certificate_coefficient certificate_degree
-            (length (encode_problem y))"
-    and source_solution_verifier_runtime_bound:
-      "\<And>x y. solves x y \<Longrightarrow>
-        verifier_runtime (encode_problem y) (encode_solution x) \<le>
+    and solvable_problem_has_bounded_accepted_certificate:
+      "\<And>y. (\<exists>x. solves x y) \<Longrightarrow>
+        (\<exists>x. solves x y
+          \<and> verifies (encode_problem y) (encode_solution x)
+          \<and> length (encode_solution x) \<le>
+            polynomial_bound_nat certificate_coefficient certificate_degree
+              (length (encode_problem y)))"
+    and verifier_runtime_polynomial:
+      "\<And>y w. length w \<le>
+        polynomial_bound_nat certificate_coefficient certificate_degree
+          (length (encode_problem y))
+        \<Longrightarrow> verifier_runtime (encode_problem y) w \<le>
           polynomial_bound_nat time_coefficient time_degree
             (length (encode_problem y))"
     and source_cost_matches_verifier_steps:
@@ -50,35 +50,38 @@ begin
 
 lemma encoded_yes_instance_iff_bounded_certificate:
   "encode_problem y \<in> language \<longleftrightarrow>
-    (\<exists>w. verifies (encode_problem y) w \<and>
-      length w \<le>
+    (\<exists>w. verifies (encode_problem y) w
+      \<and> length w \<le>
         polynomial_bound_nat certificate_coefficient certificate_degree
           (length (encode_problem y)))"
 proof
-  assume "encode_problem y \<in> language"
-  then obtain x where x_solves: "solves x y"
-    using language_is_source_solvability by blast
-  have verifies: "verifies (encode_problem y) (encode_solution x)"
-    using solves_iff_encoded_verifier x_solves by blast
-  have length_bound:
-    "length (encode_solution x) \<le>
-      polynomial_bound_nat certificate_coefficient certificate_degree
-        (length (encode_problem y))"
-    using source_solution_certificate_length_bound x_solves by blast
-  show "\<exists>w. verifies (encode_problem y) w \<and>
-      length w \<le>
+  assume yes_instance: "encode_problem y \<in> language"
+  have solvable: "\<exists>x. solves x y"
+    using yes_instance language_is_source_solvability by blast
+  obtain x where x_solves: "solves x y"
+      and x_accepted:
+        "verifies (encode_problem y) (encode_solution x)"
+      and x_bounded:
+        "length (encode_solution x) \<le>
+          polynomial_bound_nat certificate_coefficient certificate_degree
+            (length (encode_problem y))"
+    using solvable_problem_has_bounded_accepted_certificate[OF solvable]
+    by blast
+  show "\<exists>w. verifies (encode_problem y) w
+      \<and> length w \<le>
         polynomial_bound_nat certificate_coefficient certificate_degree
           (length (encode_problem y))"
-    using verifies length_bound by blast
+    using x_accepted x_bounded by blast
 next
-  assume "\<exists>w. verifies (encode_problem y) w \<and>
-      length w \<le>
+  assume bounded_certificate:
+    "\<exists>w. verifies (encode_problem y) w
+      \<and> length w \<le>
         polynomial_bound_nat certificate_coefficient certificate_degree
           (length (encode_problem y))"
   then obtain w where accepted: "verifies (encode_problem y) w"
     by blast
-  obtain x where x_solves: "solves x y"
-    using verifier_witness_has_source_solution[OF accepted] by blast
+  obtain x where x_solves: "solves x y" and encoded: "encode_solution x = w"
+    using accepted_certificate_has_source_solution[OF accepted] by blast
   show "encode_problem y \<in> language"
     using language_is_source_solvability x_solves by blast
 qed
@@ -93,46 +96,47 @@ lemma encoded_yes_instance_has_fast_bounded_certificate:
         polynomial_bound_nat time_coefficient time_degree
           (length (encode_problem y))"
 proof -
-  obtain x where x_solves: "solves x y"
+  have solvable: "\<exists>x. solves x y"
     using yes_instance language_is_source_solvability by blast
-  have verifies: "verifies (encode_problem y) (encode_solution x)"
-    using solves_iff_encoded_verifier x_solves by blast
-  have cert_bound:
-    "length (encode_solution x) \<le>
-      polynomial_bound_nat certificate_coefficient certificate_degree
-        (length (encode_problem y))"
-    using source_solution_certificate_length_bound x_solves by blast
+  obtain x where x_solves: "solves x y"
+      and x_accepted:
+        "verifies (encode_problem y) (encode_solution x)"
+      and x_bounded:
+        "length (encode_solution x) \<le>
+          polynomial_bound_nat certificate_coefficient certificate_degree
+            (length (encode_problem y))"
+    using solvable_problem_has_bounded_accepted_certificate[OF solvable]
+    by blast
   have runtime_bound:
     "verifier_runtime (encode_problem y) (encode_solution x) \<le>
       polynomial_bound_nat time_coefficient time_degree
         (length (encode_problem y))"
-    using source_solution_verifier_runtime_bound x_solves by blast
-  show ?thesis using verifies cert_bound runtime_bound by blast
+    using verifier_runtime_polynomial[OF x_bounded] .
+  show ?thesis using x_accepted x_bounded runtime_bound by blast
 qed
 
 lemma accepted_encoded_certificate_has_source_solution:
   assumes accepted: "verifies (encode_problem y) w"
   shows "\<exists>x. solves x y \<and> encode_solution x = w"
-  using verifier_witness_has_source_solution accepted by blast
+  using accepted_certificate_has_source_solution accepted by blast
 
-lemma accepted_encoded_certificate_has_polynomial_runtime:
+lemma bounded_accepted_encoded_certificate_has_polynomial_runtime:
   assumes accepted: "verifies (encode_problem y) w"
+    and bounded:
+      "length w \<le>
+        polynomial_bound_nat certificate_coefficient certificate_degree
+          (length (encode_problem y))"
   shows "verifier_runtime (encode_problem y) w \<le>
     polynomial_bound_nat time_coefficient time_degree
       (length (encode_problem y))"
-proof -
-  obtain x where x_solves: "solves x y" and encoded: "encode_solution x = w"
-    using accepted_encoded_certificate_has_source_solution[OF accepted] by blast
-  have bound:
-    "verifier_runtime (encode_problem y) (encode_solution x) \<le>
-      polynomial_bound_nat time_coefficient time_degree
-        (length (encode_problem y))"
-    using source_solution_verifier_runtime_bound x_solves by blast
-  show ?thesis using bound encoded by simp
-qed
+  using verifier_runtime_polynomial[OF bounded] .
 
 lemma source_pair_verification_cost_is_polynomial:
   assumes solves: "solves x y"
+    and bounded:
+      "length (encode_solution x) \<le>
+        polynomial_bound_nat certificate_coefficient certificate_degree
+          (length (encode_problem y))"
   shows "source_verification_cost y x \<le>
     real (polynomial_bound_nat time_coefficient time_degree
       (length (encode_problem y)))"
@@ -141,7 +145,7 @@ proof -
     "verifier_runtime (encode_problem y) (encode_solution x) \<le>
       polynomial_bound_nat time_coefficient time_degree
         (length (encode_problem y))"
-    using source_solution_verifier_runtime_bound solves by blast
+    using verifier_runtime_polynomial[OF bounded] .
   have real_bound:
     "real (verifier_runtime (encode_problem y) (encode_solution x)) \<le>
       real (polynomial_bound_nat time_coefficient time_degree

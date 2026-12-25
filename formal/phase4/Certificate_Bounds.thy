@@ -4,8 +4,8 @@ begin
 
 text \<open>
 A polynomial bound is indexed by the length of the encoded input. The
-coefficient and degree are natural numbers; a zero coefficient is permitted
-for the special empty-certificate construction.
+coefficient and degree are natural numbers. A zero coefficient is permitted
+for the special case in which only the empty certificate is allowed.
 \<close>
 
 definition polynomial_bound_nat :: "nat \<Rightarrow> nat \<Rightarrow> nat \<Rightarrow> nat" where
@@ -28,10 +28,9 @@ lemma constant_polynomial_bound:
   by (simp add: polynomial_bound_nat_def)
 
 text \<open>
-This is the quantitative fact needed for finite aggregates: a uniform
-per-certificate bound B gives a total bound |W|*B, not B. A separate bound on
-the cardinality of W is necessary before a polynomial aggregate bound can be
-concluded.
+For a finite family W, a uniform per-certificate bound B gives an aggregate
+bound card W * B. It does not give B as an aggregate bound unless the
+cardinality contribution is separately controlled.
 \<close>
 
 lemma finite_aggregate_cost_bound:
@@ -42,16 +41,39 @@ lemma finite_aggregate_cost_bound:
   shows "(\<Sum>w\<in>W. cost w) \<le> card W * B"
 proof -
   have sum_le:
-    "(\<Sum>w\<in>W. cost w) \<le> (\<Sum>w\<in>W. (λ_. B) w)"
-  proof (rule sum_mono)
-    show "finite W" by (rule finite_W)
-  next
-    fix w
-    assume w_in: "w \<in> W"
-    show "cost w \<le> (λ_. B) w"
-      using pointwise_bound[OF w_in] by simp
-  qed
+    "(\<Sum>w\<in>W. cost w) \<le> (\<Sum>w\<in>W. B)"
+    using finite_W pointwise_bound
+    by (intro sum_mono) auto
   show ?thesis using sum_le by simp
 qed
+
+lemma finite_aggregate_term_le_sum:
+  fixes W :: "'a set"
+    and cost :: "'a \<Rightarrow> nat"
+  assumes finite_W: "finite W"
+    and member_W: "w \<in> W"
+  shows "cost w \<le> (\<Sum>v\<in>W. cost v)"
+proof -
+  have split:
+    "(\<Sum>v\<in>W. cost v) =
+      cost w + (\<Sum>v\<in>W - {w}. cost v)"
+    by (rule sum.remove[OF finite_W member_W])
+  have tail_nonnegative:
+    "0 \<le> (\<Sum>v\<in>W - {w}. cost v)"
+    by simp
+  show ?thesis using split tail_nonnegative by linarith
+qed
+
+lemma finite_aggregate_term_le_parent_bound:
+  fixes W :: "'a set"
+    and cost :: "'a \<Rightarrow> nat"
+  assumes finite_W: "finite W"
+    and member_W: "w \<in> W"
+    and aggregate_identity: "(\<Sum>v\<in>W. cost v) = parent_cost"
+    and parent_bound: "parent_cost \<le> B"
+  shows "cost w \<le> B"
+  using finite_aggregate_term_le_sum[OF finite_W member_W]
+    aggregate_identity parent_bound
+  by linarith
 
 end
