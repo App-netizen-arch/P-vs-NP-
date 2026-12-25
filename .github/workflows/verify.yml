@@ -24,9 +24,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Build Isabelle/HOL session
+      - name: Build Phase 3 Isabelle/HOL session
         run: |
           docker run --rm \
             -v "${{ github.workspace }}:/workspace" \
             makarius/isabelle:Isabelle2026 \
-            build -D /workspace/formal P_vs_NP_Scaffold
+            build -D /workspace/formal P_vs_NP_Phase3
