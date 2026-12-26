@@ -143,23 +143,27 @@ proof -
   have q_finite: "finite (UNIV :: 'q set)" by simp
   have symbol_finite: "finite (UNIV :: tm_symbol set)"
   proof -
-    have "UNIV = {TM_Blank, TM_Zero, TM_One}"
-    proof (rule set_eqI)
+    have enum_finite: "finite {TM_Blank, TM_Zero, TM_One}"
+      by simp
+    have enum_subset: "UNIV \<subseteq> {TM_Blank, TM_Zero, TM_One}"
+    proof
       fix x :: tm_symbol
-      show "x \<in> UNIV \<longleftrightarrow> x \<in> {TM_Blank, TM_Zero, TM_One}"
+      show "x \<in> {TM_Blank, TM_Zero, TM_One}"
         by (cases x) simp_all
     qed
-    then show ?thesis by simp
+    show ?thesis by (rule finite_subset[OF enum_finite enum_subset])
   qed
   have direction_finite: "finite (UNIV :: tm_direction set)"
   proof -
-    have "UNIV = {TM_Left, TM_Stay, TM_Right}"
-    proof (rule set_eqI)
+    have enum_finite: "finite {TM_Left, TM_Stay, TM_Right}"
+      by simp
+    have enum_subset: "UNIV \<subseteq> {TM_Left, TM_Stay, TM_Right}"
+    proof
       fix x :: tm_direction
-      show "x \<in> UNIV \<longleftrightarrow> x \<in> {TM_Left, TM_Stay, TM_Right}"
+      show "x \<in> {TM_Left, TM_Stay, TM_Right}"
         by (cases x) simp_all
     qed
-    then show ?thesis by simp
+    show ?thesis by (rule finite_subset[OF enum_finite enum_subset])
   qed
   have direction_pair_finite:
     "finite (UNIV :: (tm_direction \<times> tm_direction) set)"
