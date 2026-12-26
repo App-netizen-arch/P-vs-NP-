@@ -143,12 +143,22 @@ proof -
   have q_finite: "finite (UNIV :: 'q set)" by simp
   have symbol_finite: "finite (UNIV :: tm_symbol set)"
   proof -
-    have "UNIV = {TM_Blank, TM_Zero, TM_One}" by auto
+    have "UNIV = {TM_Blank, TM_Zero, TM_One}"
+    proof (rule set_eqI)
+      fix x :: tm_symbol
+      show "x \<in> UNIV \<longleftrightarrow> x \<in> {TM_Blank, TM_Zero, TM_One}"
+        by (cases x) simp_all
+    qed
     then show ?thesis by simp
   qed
   have direction_finite: "finite (UNIV :: tm_direction set)"
   proof -
-    have "UNIV = {TM_Left, TM_Stay, TM_Right}" by auto
+    have "UNIV = {TM_Left, TM_Stay, TM_Right}"
+    proof (rule set_eqI)
+      fix x :: tm_direction
+      show "x \<in> UNIV \<longleftrightarrow> x \<in> {TM_Left, TM_Stay, TM_Right}"
+        by (cases x) simp_all
+    qed
     then show ?thesis by simp
   qed
   have direction_pair_finite:
