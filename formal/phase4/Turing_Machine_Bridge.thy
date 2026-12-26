@@ -151,7 +151,7 @@ proof -
       show "x \<in> {TM_Blank, TM_Zero, TM_One}"
         by (cases x) simp_all
     qed
-    show ?thesis by (rule finite_subset[OF enum_finite enum_subset])
+    show ?thesis by (rule finite_subset[OF enum_subset enum_finite])
   qed
   have direction_finite: "finite (UNIV :: tm_direction set)"
   proof -
@@ -163,7 +163,7 @@ proof -
       show "x \<in> {TM_Left, TM_Stay, TM_Right}"
         by (cases x) simp_all
     qed
-    show ?thesis by (rule finite_subset[OF enum_finite enum_subset])
+    show ?thesis by (rule finite_subset[OF enum_subset enum_finite])
   qed
   have direction_pair_finite:
     "finite (UNIV :: (tm_direction \<times> tm_direction) set)"
