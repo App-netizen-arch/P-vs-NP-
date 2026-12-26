@@ -114,26 +114,26 @@ lemma infinite_certificate_universe:
   "infinite (UNIV :: certificate set)"
 proof
   assume finite_certificates: "finite (UNIV :: certificate set)"
-  have finite_lengths: "finite (length ` (UNIV :: certificate set))"
-    by (rule finite_imageI[OF finite_certificates])
-  have surjective_length: "surj (length :: certificate \<Rightarrow> nat)"
-  proof (rule surjI)
-    fix n :: nat
-    have replicated_length:
-      "length (replicate n (CHR ''0'') :: certificate) = n"
-      by simp
-    show "\<exists>s. length s = n"
-      using replicated_length
-      by (rule exI[where x = "(replicate n (CHR ''0'')) :: certificate"])
+  let ?f = "\<lambda>n. (replicate n (CHR ''0'')) :: certificate"
+  have range_subset: "?f ` (UNIV :: nat set) \<subseteq> (UNIV :: certificate set)"
+    by auto
+  have finite_range: "finite (?f ` (UNIV :: nat set))"
+    by (rule finite_subset[OF range_subset finite_certificates])
+  have injective_replicates: "inj ?f"
+  proof (rule injI)
+    fix m n
+    assume equal_words: "?f m = ?f n"
+    have "length (?f m) = length (?f n)"
+      using equal_words by simp
+    then show "m = n" by simp
   qed
-  have lengths_are_all_naturals:
-    "length ` (UNIV :: certificate set) = (UNIV :: nat set)"
-    using surjective_length unfolding surj_def by auto
-  have "finite (UNIV :: nat set)"
-    using finite_lengths lengths_are_all_naturals by simp
-  then show False by simp
+  have finite_naturals: "finite (UNIV :: nat set)"
+  proof (rule finite_imageD[OF finite_range])
+    show "inj_on ?f (UNIV :: nat set)"
+      using injective_replicates by (simp add: inj_on_def)
+  qed
+  from finite_naturals show False by simp
 qed
-
 theorem p4_06_source_induced_space_can_be_infinite:
   "\<not> finite (p4_cm_induced_solution_space P4_Only_Problem [])"
 proof -
