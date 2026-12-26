@@ -55,6 +55,9 @@ The Python exact-counting model uses n+1 abstract steps per candidate and return
 
 Consequently, the move in Section 5.1 from polynomial verification of an NP witness to polynomial bounds for every induced pair and a finite or polynomially controlled aggregate is not justified by the NP verifier definition alone. A precise correspondence, uniformity statement, and suitable index-set/cardinality or aggregation premise are still needed.
 
+
+The exact binary-candidate count is now also formalized in Isabelle. The recursive enumerator in `Certificate_Bounds.thy` is proved distinct and has length/cardinality (2^{n+1}-1). This theorem concerns all binary strings up to length (n), not the source's induced solution-space set; it therefore supports the aggregate-cardinality warning without pretending to prove P4-06 for the source model.
+
 ## 5. Current classification
 
 | Obligation | Classification |

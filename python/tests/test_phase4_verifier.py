@@ -89,6 +89,17 @@ class VerifierSemanticsTests(unittest.TestCase):
 
 
 class AggregateCardinalityTests(unittest.TestCase):
+
+    def test_binary_candidate_count_identity_across_sizes(self) -> None:
+        for n in range(12):
+            candidates = binary_words_up_to(n)
+            work = binary_candidate_aggregate_work(n)
+            expected = 2 ** (n + 1) - 1
+            self.assertEqual(len(candidates), expected)
+            self.assertEqual(len(set(candidates)), expected)
+            self.assertEqual(work["candidate_count"], expected)
+            self.assertEqual(work["aggregate_steps"], expected * (n + 1))
+
     def test_candidate_count_multiplies_per_certificate_cost(self) -> None:
         work = binary_candidate_aggregate_work(5)
         self.assertEqual(work["candidate_count"], 2**6 - 1)

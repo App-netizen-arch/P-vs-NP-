@@ -44,6 +44,10 @@ For binary certificates of length at most n, the exact number of candidates is \
 
 Therefore individual polynomial verification does not by itself establish polynomial aggregate work over all certificates or induced pairs.
 
+### Exact binary candidate counting
+
+The Phase 4 Isabelle theory now proves that the set of all binary strings of length at most (n) has cardinality (2^{n+1}-1). The Python regression suite checks the same identity for a range of small (n). This is an exact fact about the binary candidate universe, not a bound on the paper's abstract induced solution space.
+
 ## 5. Validation results
 
 The validation checkpoint was commit \`832e083b3fcbce1fcd987a4dd48f40fba63713df\`.

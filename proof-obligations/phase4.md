@@ -24,7 +24,7 @@
 | P4-03 | Bridge abstract \`solves\` to encoded verifier acceptance in both directions. | Conditional locale theorem proved; encoding and exact-representation premises are additional assumptions. |
 | P4-04 | Bound accepted source-encoded certificate runtime and connect pair verification cost to verifier steps. | Conditional theorems proved; certificate-length and cost-identification premises remain explicit. |
 | P4-05 | Determine whether individual polynomial verifier cost implies polynomial aggregate cost over an induced solution space. | Refuted as an automatic inference. Isabelle proves a finite sum bound with the factor \`card W\`, and a conditional term bound if the finite aggregate equals a bounded parent cost. |
-| P4-06 | Bound the number of certificates/induced solution pairs by a polynomial. | Not established. Binary candidate certificates of length ≤ n number \(2^{n+1}-1\). |
+| P4-06 | Bound the number of certificates/induced solution pairs by a polynomial. | Not established for the source-induced set. Isabelle now proves that all binary strings of length ≤ n number 2^(n+1)-1; this exact candidate-space result is a warning about cardinality, not a bound on the source-induced index set. |
 | P4-07 | Independently formalize equivalence between verifier characterization and nondeterministic polynomial-time Turing machines. | Deferred. The standard equivalence is referenced; this repository does not yet encode Turing-machine traces. |
 | P4-08 | Derive a P = NP conclusion from the Phase 4 bridge. | Not established; no such result is claimed. |
 
