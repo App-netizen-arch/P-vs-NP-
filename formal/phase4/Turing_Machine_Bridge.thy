@@ -245,6 +245,30 @@ theorem finite_state_tm_np_iff_trace_verifier:
       \<and> tm_trace_verifier_accepts M input certificate)"
   by (rule tm_np_acceptance_iff_trace_verifier_certificate)
 
+definition tm_np_poly_language ::
+  "'q tm_machine \<Rightarrow> (bool list set) \<Rightarrow> nat \<Rightarrow> nat \<Rightarrow> bool"
+where
+  "tm_np_poly_language M L c d \<longleftrightarrow>
+    (\<forall>input. input \<in> L \<longleftrightarrow>
+      tm_nondeterministically_accepts_within M input
+        (polynomial_bound_nat c d (length input)))"
+
+definition tm_trace_verifier_poly_language ::
+  "'q tm_machine \<Rightarrow> (bool list set) \<Rightarrow> nat \<Rightarrow> nat \<Rightarrow> bool"
+where
+  "tm_trace_verifier_poly_language M L c d \<longleftrightarrow>
+    (\<forall>input. input \<in> L \<longleftrightarrow>
+      (\<exists>certificate.
+        length certificate \<le> polynomial_bound_nat c d (length input)
+        \<and> tm_trace_verifier_accepts M input certificate))"
+
+theorem finite_state_polynomial_np_iff_trace_verifier_language:
+  fixes M :: "'q::finite tm_machine"
+  shows "tm_np_poly_language M L c d
+    \<longleftrightarrow> tm_trace_verifier_poly_language M L c d"
+  unfolding tm_np_poly_language_def tm_trace_verifier_poly_language_def
+  using finite_state_tm_np_iff_trace_verifier by blast
+
 text \<open>
 For every finite-state nondeterministic machine, bounded acceptance is
 equivalent to the existence of a legal transition trace accepted by the
