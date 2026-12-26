@@ -138,12 +138,30 @@ lemma tm_trace_verifier_step_is_deterministic:
   shows "c1 = c2"
   using assms by simp
 
+fun tm_trace_verifier_run ::
+  "'q tm_machine \<Rightarrow> 'q tm_configuration \<Rightarrow> 'q tm_action list
+    \<Rightarrow> 'q tm_configuration option"
+where
+  "tm_trace_verifier_run M config [] = Some config"
+| "tm_trace_verifier_run M config (action # rest) =
+    (case tm_trace_verifier_step M
+      \<lparr>trace_machine_configuration = config,
+        trace_certificate_remaining = action # rest\<rparr>
+     of None \<Rightarrow> None
+      | Some next \<Rightarrow>
+          tm_trace_verifier_run M (trace_machine_configuration next) rest)"
+
+lemma tm_trace_verifier_run_matches_action_trace:
+  "tm_trace_verifier_run M config trace = tm_run_action_trace M config trace"
+  by (induct trace arbitrary: config)
+    (auto simp: tm_trace_verifier_step_def split: option.splits)
+
 definition tm_trace_verifier_accepts ::
   "'q tm_machine \<Rightarrow> bool list \<Rightarrow> 'q tm_action list \<Rightarrow> bool"
 where
   "tm_trace_verifier_accepts M input certificate \<longleftrightarrow>
     (\<exists>final_config.
-      tm_run_action_trace M (tm_initial_configuration M input) certificate
+      tm_trace_verifier_run M (tm_initial_configuration M input) certificate
         = Some final_config
       \<and> tm_control_state final_config \<in> tm_accept_states M)"
 
@@ -165,23 +183,59 @@ theorem tm_np_acceptance_iff_trace_verifier_certificate:
       \<and> tm_trace_verifier_accepts M input certificate)"
   unfolding tm_nondeterministically_accepts_within_def
     tm_trace_verifier_accepts_def
+  using tm_trace_verifier_run_matches_action_trace
   by blast
+
+fun tm_trace_verifier_step_count ::
+  "'q tm_machine \<Rightarrow> 'q tm_configuration \<Rightarrow> 'q tm_action list \<Rightarrow> nat"
+where
+  "tm_trace_verifier_step_count M config [] = 0"
+| "tm_trace_verifier_step_count M config (action # rest) =
+    (case tm_trace_verifier_step M
+      \<lparr>trace_machine_configuration = config,
+        trace_certificate_remaining = action # rest\<rparr>
+     of None \<Rightarrow> 1
+      | Some next \<Rightarrow>
+          1 + tm_trace_verifier_step_count M (trace_machine_configuration next) rest)"
+
+lemma tm_trace_verifier_step_count_on_success:
+  assumes run_success: "tm_trace_verifier_run M config trace = Some final"
+  shows "tm_trace_verifier_step_count M config trace = length trace"
+  using run_success
+  by (induct trace arbitrary: config final)
+    (auto simp: tm_trace_verifier_run.simps tm_trace_verifier_step_count.simps
+      tm_trace_verifier_step_def split: option.splits)
 
 definition tm_trace_verifier_step_cost ::
   "'q tm_machine \<Rightarrow> bool list \<Rightarrow> 'q tm_action list \<Rightarrow> nat"
 where
-  "tm_trace_verifier_step_cost M input certificate = length certificate"
+  "tm_trace_verifier_step_cost M input certificate =
+    tm_trace_verifier_step_count M (tm_initial_configuration M input) certificate"
 
-lemma tm_trace_verifier_cost_is_linear_in_certificate:
-  "tm_trace_verifier_step_cost M input certificate = length certificate"
-  by (simp add: tm_trace_verifier_step_cost_def)
+lemma tm_trace_verifier_cost_is_linear_on_acceptance:
+  assumes accepted: "tm_trace_verifier_accepts M input certificate"
+  shows "tm_trace_verifier_step_cost M input certificate = length certificate"
+proof -
+  obtain final_config where
+    run_success: "tm_trace_verifier_run M (tm_initial_configuration M input) certificate
+      = Some final_config"
+    using accepted unfolding tm_trace_verifier_accepts_def by blast
+  show ?thesis
+    unfolding tm_trace_verifier_step_cost_def
+    by (rule tm_trace_verifier_step_count_on_success[OF run_success])
+qed
 
 lemma tm_trace_verifier_cost_polynomial_from_certificate_bound:
-  assumes "length certificate
-    \<le> polynomial_bound_nat c d (length input)"
+  assumes accepted: "tm_trace_verifier_accepts M input certificate"
+    and certificate_bound: "length certificate
+      \<le> polynomial_bound_nat c d (length input)"
   shows "tm_trace_verifier_step_cost M input certificate
     \<le> polynomial_bound_nat c d (length input)"
-  using assms by (simp add: tm_trace_verifier_step_cost_def)
+proof -
+  have "tm_trace_verifier_step_cost M input certificate = length certificate"
+    by (rule tm_trace_verifier_cost_is_linear_on_acceptance[OF accepted])
+  then show ?thesis using certificate_bound by simp
+qed
 
 theorem finite_state_tm_np_iff_trace_verifier:
   fixes M :: "'q::finite tm_machine"
