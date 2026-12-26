@@ -183,8 +183,7 @@ theorem tm_np_acceptance_iff_trace_verifier_certificate:
       \<and> tm_trace_verifier_accepts M input certificate)"
   unfolding tm_nondeterministically_accepts_within_def
     tm_trace_verifier_accepts_def
-  using tm_trace_verifier_run_matches_action_trace
-  by blast
+  by (simp add: tm_trace_verifier_run_matches_action_trace)
 
 fun tm_trace_verifier_step_count ::
   "'q tm_machine \<Rightarrow> 'q tm_configuration \<Rightarrow> 'q tm_action list \<Rightarrow> nat"
