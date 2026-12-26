@@ -518,20 +518,73 @@ fun p3_prop22_structural_verification_cost ::
 | "p3_prop22_structural_verification_cost _ _ = 0"
 
 lemma p3_prop22_parent_problem_is_regular:
-  "p3_prop22_regular_problem
-     P3_Prop22_Parent"
-  unfolding
-    p3_prop22_regular_problem_def
-    p3_prop22_problem_proper_subproblem_def
-  by (intro exI[of _ "\<lambda>i. P3_Prop22_Subproblem i"]; auto)
+  "p3_prop22_regular_problem P3_Prop22_Parent"
+proof -
+  have chain:
+    "\<forall>i. p3_prop22_problem_subproblem
+      (P3_Prop22_Subproblem (Suc i)) (P3_Prop22_Subproblem i)"
+    by simp
+  have proper:
+    "\<forall>i. p3_prop22_problem_proper_subproblem
+      (P3_Prop22_Subproblem i) P3_Prop22_Parent"
+    by (simp add: p3_prop22_problem_proper_subproblem_def)
+  have covers:
+    "\<forall>x. p3_prop22_problem_proper_subproblem x P3_Prop22_Parent
+      \<longrightarrow> (\<exists>i. P3_Prop22_Subproblem i = x)"
+  proof
+    fix x
+    show "p3_prop22_problem_proper_subproblem x P3_Prop22_Parent
+      \<longrightarrow> (\<exists>i. P3_Prop22_Subproblem i = x)"
+    proof
+      assume px:
+        "p3_prop22_problem_proper_subproblem x P3_Prop22_Parent"
+      obtain n where x_eq: "x = P3_Prop22_Subproblem n"
+        using px
+        by (cases x; auto simp: p3_prop22_problem_proper_subproblem_def)
+      show "\<exists>i. P3_Prop22_Subproblem i = x"
+        using x_eq by blast
+    qed
+  qed
+  show ?thesis
+    unfolding p3_prop22_regular_problem_def
+    using chain proper covers by blast
+qed
 
 lemma p3_prop22_parent_solution_is_regular:
-  "p3_prop22_regular_solution
-     P3_Prop22_Parent_Solution"
-  unfolding
-    p3_prop22_regular_solution_def
-    p3_prop22_solution_proper_subsolution_def
-  by (intro exI[of _ "\<lambda>i. P3_Prop22_Subsolution i"]; auto)
+  "p3_prop22_regular_solution P3_Prop22_Parent_Solution"
+proof -
+  have chain:
+    "\<forall>i. p3_prop22_solution_subsolution
+      (P3_Prop22_Subsolution (Suc i)) (P3_Prop22_Subsolution i)"
+    by simp
+  have proper:
+    "\<forall>i. p3_prop22_solution_proper_subsolution
+      (P3_Prop22_Subsolution i) P3_Prop22_Parent_Solution"
+    by (simp add: p3_prop22_solution_proper_subsolution_def)
+  have covers:
+    "\<forall>x. p3_prop22_solution_proper_subsolution
+      x P3_Prop22_Parent_Solution
+      \<longrightarrow> (\<exists>i. P3_Prop22_Subsolution i = x)"
+  proof
+    fix x
+    show "p3_prop22_solution_proper_subsolution
+      x P3_Prop22_Parent_Solution
+      \<longrightarrow> (\<exists>i. P3_Prop22_Subsolution i = x)"
+    proof
+      assume px:
+        "p3_prop22_solution_proper_subsolution
+          x P3_Prop22_Parent_Solution"
+      obtain n where x_eq: "x = P3_Prop22_Subsolution n"
+        using px
+        by (cases x; auto simp: p3_prop22_solution_proper_subsolution_def)
+      show "\<exists>i. P3_Prop22_Subsolution i = x"
+        using x_eq by blast
+    qed
+  qed
+  show ?thesis
+    unfolding p3_prop22_regular_solution_def
+    using chain proper covers by blast
+qed
 
 lemma p3_prop22_every_proper_subproblem_has_a_proper_subsolution:
   "\<forall>Q. p3_prop22_problem_proper_subproblem Q P3_Prop22_Parent
@@ -539,9 +592,28 @@ lemma p3_prop22_every_proper_subproblem_has_a_proper_subsolution:
       p3_prop22_solution_proper_subsolution
         L P3_Prop22_Parent_Solution
       \<and> p3_prop22_structural_solves L Q)"
-  by (intro allI impI; cases_tac Q;
-      auto simp: p3_prop22_problem_proper_subproblem_def
-        p3_prop22_solution_proper_subsolution_def)
+proof
+  fix Q
+  show "p3_prop22_problem_proper_subproblem Q P3_Prop22_Parent
+    \<longrightarrow> (\<exists>L.
+      p3_prop22_solution_proper_subsolution
+        L P3_Prop22_Parent_Solution
+      \<and> p3_prop22_structural_solves L Q)"
+  proof
+    assume hQ:
+      "p3_prop22_problem_proper_subproblem Q P3_Prop22_Parent"
+    obtain i where Q_eq: "Q = P3_Prop22_Subproblem i"
+      using hQ
+      by (cases Q; auto simp: p3_prop22_problem_proper_subproblem_def)
+    show "\<exists>L.
+      p3_prop22_solution_proper_subsolution
+        L P3_Prop22_Parent_Solution
+      \<and> p3_prop22_structural_solves L Q"
+      using Q_eq
+      by (intro exI[of _ "P3_Prop22_Subsolution i"])
+        (simp add: p3_prop22_solution_proper_subsolution_def)
+  qed
+qed
 
 lemma p3_prop22_every_proper_subsolution_solves_a_proper_subproblem:
   "\<forall>L. p3_prop22_solution_proper_subsolution
@@ -549,9 +621,28 @@ lemma p3_prop22_every_proper_subsolution_solves_a_proper_subproblem:
     \<longrightarrow> (\<exists>Q.
       p3_prop22_problem_proper_subproblem Q P3_Prop22_Parent
       \<and> p3_prop22_structural_solves L Q)"
-  by (intro allI impI; cases_tac L;
-      auto simp: p3_prop22_problem_proper_subproblem_def
-        p3_prop22_solution_proper_subsolution_def)
+proof
+  fix L
+  show "p3_prop22_solution_proper_subsolution
+      L P3_Prop22_Parent_Solution
+    \<longrightarrow> (\<exists>Q.
+      p3_prop22_problem_proper_subproblem Q P3_Prop22_Parent
+      \<and> p3_prop22_structural_solves L Q)"
+  proof
+    assume hL:
+      "p3_prop22_solution_proper_subsolution
+        L P3_Prop22_Parent_Solution"
+    obtain i where L_eq: "L = P3_Prop22_Subsolution i"
+      using hL
+      by (cases L; auto simp: p3_prop22_solution_proper_subsolution_def)
+    show "\<exists>Q.
+      p3_prop22_problem_proper_subproblem Q P3_Prop22_Parent
+      \<and> p3_prop22_structural_solves L Q"
+      using L_eq
+      by (intro exI[of _ "P3_Prop22_Subproblem i"])
+        (simp add: p3_prop22_problem_proper_subproblem_def)
+  qed
+qed
 
 lemma p3_prop22_structural_resolution_aggregate:
   "suminf (\<lambda>i. p3_prop22_structural_resolution_cost
