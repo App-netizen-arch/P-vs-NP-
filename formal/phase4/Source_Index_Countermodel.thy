@@ -116,20 +116,15 @@ proof
   assume finite_certificates: "finite (UNIV :: certificate set)"
   have finite_lengths: "finite (length ` (UNIV :: certificate set))"
     by (rule finite_imageI[OF finite_certificates])
-  have lengths_are_all_naturals:
-    "length ` (UNIV :: certificate set) = UNIV"
-  proof
-    show "length ` (UNIV :: certificate set) <subseteq> UNIV"
-      by simp
-    show "UNIV <subseteq> length ` (UNIV :: certificate set)"
-    proof
-      fix n :: nat
-      have "length (replicate n (CHR ''0'') :: certificate) = n"
-        by simp
-      then show "n <in> length ` (UNIV :: certificate set)"
-        by blast
-    qed
+  have surjective_length: "surj (length :: certificate => nat)"
+  proof (unfold surj_def, intro allI)
+    fix n :: nat
+    show "EX s. length s = n"
+      by (rule exI[of _ "replicate n (CHR ''0'')"]) simp
   qed
+  have lengths_are_all_naturals:
+    "length ` (UNIV :: certificate set) = (UNIV :: nat set)"
+    using surjective_length unfolding surj_def by auto
   have "finite (UNIV :: nat set)"
     using finite_lengths lengths_are_all_naturals by simp
   then show False by simp

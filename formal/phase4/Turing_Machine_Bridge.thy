@@ -187,50 +187,31 @@ lemma finite_tm_action_certificate_alphabet:
   "finite (UNIV :: ('q::finite) tm_action set)"
   by simp
 
-definition tm_nondeterministic_polynomial_language ::
-  "decision_language \<Rightarrow> bool"
-where
-  "tm_nondeterministic_polynomial_language L \<longleftrightarrow>
-    (\<exists>M c d. \<forall>input.
-      (input \<in> L \<longleftrightarrow>
-        tm_nondeterministically_accepts_within M
-          (map (\<lambda>ch. ch = CHR ''1'') input)
-          (polynomial_bound_nat c d (length input))))"
-
-definition tm_trace_verifier_polynomial_language ::
-  "decision_language \<Rightarrow> bool"
-where
-  "tm_trace_verifier_polynomial_language L \<longleftrightarrow>
-    (\<exists>M c d. \<forall>input.
-      (input \<in> L \<longleftrightarrow>
-        (\<exists>certificate.
-          length certificate
-            \<le> polynomial_bound_nat c d (length input)
-          \<and> tm_trace_verifier_accepts M
-            (map (\<lambda>ch. ch = CHR ''1'') input) certificate)))"
-
-theorem tm_np_iff_polynomial_trace_verifier:
-  "tm_nondeterministic_polynomial_language L
-    \<longleftrightarrow> tm_trace_verifier_polynomial_language L"
-  unfolding tm_nondeterministic_polynomial_language_def
-    tm_trace_verifier_polynomial_language_def
-  using tm_np_acceptance_iff_trace_verifier_certificate
-  by blast
+theorem finite_state_tm_np_iff_trace_verifier:
+  fixes M :: "'q::finite tm_machine"
+  shows "tm_nondeterministically_accepts_within M input time_bound
+    \<longleftrightarrow>
+   (\<exists>certificate.
+      length certificate \<le> time_bound
+      \<and> tm_trace_verifier_accepts M input certificate)"
+  by (rule tm_np_acceptance_iff_trace_verifier_certificate)
 
 text \<open>
-The equivalence is stated for a standard finite-alphabet, multi-tape
-transition model. An accepting nondeterministic computation is a finite
-sequence of legal transition-table actions. The deterministic verifier is
-the same transition system with that sequence supplied on a read-only
-certificate tape: it checks one action and performs one machine transition
-per token. Thus verifier runtime is derived from actual machine steps, rather
-than supplied as an unrelated cost function.
+For every finite-state nondeterministic machine, bounded acceptance is
+equivalent to the existence of a legal transition trace accepted by the
+deterministic trace verifier. The action alphabet is finite because the
+state set and tape alphabets are finite. The certificate is the actual
+sequence of transition-table choices; its length equals the number of
+nondeterministic machine steps. The verifier checks and executes exactly
+one transition per token.
 
-Conversely, an accepted trace certificate is itself a legal nondeterministic
-computation path. This is the computation-history form of the NP verifier
-characterization. It does not identify the source paper's abstract
-solution-space with this finite action alphabet; that representation remains
-a separate bridge obligation.
+Thus the verifier-time bound is derived from machine execution: for a
+certificate of length at most p(n), the trace verifier performs at most p(n)
+machine transitions. This proves the canonical computation-history form
+of the verifier/NP equivalence in this explicit machine model. The source
+paper's abstract solution-space is not thereby identified with the finite
+action-trace space; that separate representation premise was refuted as
+derivable in Source_Index_Countermodel.
 \<close>
 
 end
