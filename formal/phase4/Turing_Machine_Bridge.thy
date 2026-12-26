@@ -185,7 +185,22 @@ lemma tm_trace_verifier_cost_polynomial_from_certificate_bound:
 
 lemma finite_tm_action_certificate_alphabet:
   "finite (UNIV :: ('q::finite) tm_action set)"
-  by simp
+proof -
+  have finite_parameters:
+    "finite (UNIV :: ('q \<times> (tm_symbol \<times> (tm_direction \<times> tm_direction))) set)"
+    by simp
+  let ?encode =
+    "\<lambda>(q,(symbol,(input_direction,work_direction))).
+      TM_Action q symbol input_direction work_direction"
+  have action_image:
+    "?encode ` (UNIV :: ('q \<times> (tm_symbol \<times> (tm_direction \<times> tm_direction))) set)
+      = (UNIV :: 'q tm_action set)"
+    by (auto)
+  have finite_encoded:
+    "finite (?encode ` (UNIV :: ('q \<times> (tm_symbol \<times> (tm_direction \<times> tm_direction))) set))"
+    by (rule finite_imageI[OF finite_parameters])
+  show ?thesis using finite_encoded action_image by simp
+qed
 
 theorem finite_state_tm_np_iff_trace_verifier:
   fixes M :: "'q::finite tm_machine"

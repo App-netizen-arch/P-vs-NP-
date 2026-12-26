@@ -119,8 +119,11 @@ proof
   have surjective_length: "surj (length :: certificate => nat)"
   proof (unfold surj_def, intro allI)
     fix n :: nat
-    show "EX s. length s = n"
-      by (rule exI[of _ "replicate n (CHR ''0'')"]) simp
+    have replicated_length:
+      "length (replicate n (CHR ''0'') :: certificate) = n"
+      by simp
+    then show "EX s::certificate. length s = n"
+      by blast
   qed
   have lengths_are_all_naturals:
     "length ` (UNIV :: certificate set) = (UNIV :: nat set)"
