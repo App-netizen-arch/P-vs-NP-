@@ -199,8 +199,9 @@ proof -
   have finite_encoded:
     "finite (?encode ` (UNIV :: ('q \<times> (tm_symbol \<times> (tm_direction \<times> tm_direction))) set))"
     by (rule finite_imageI[OF finite_parameters])
-  show ?thesis using finite_encoded
-    by (simp add: action_image)
+  show ?thesis
+    unfolding action_image[symmetric]
+    by (rule finite_encoded)
 qed
 
 theorem finite_state_tm_np_iff_trace_verifier:
