@@ -82,23 +82,28 @@ The displayed nested sums are ambiguous between a full Cartesian product and onl
 
 ## 4. Validation and reproducibility
 
-**Validated code commit:** `a789e7760cd5917bd792c039622dde036be06475`.
+**Final verified branch-head commit:** `93352b184b0c3626439ee176469450848f3eaf9a`.
 
-Both independent GitHub Actions triggers completed successfully on this exact commit:
+Both required GitHub Actions triggers completed successfully on this exact commit:
 
-- **Push workflow #596:** [successful run](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/51736578536).
-- **Pull-request workflow #597:** [successful run](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/51736583848).
+- **Push workflow #598:** [successful run](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/51736848019).
+- **Pull-request workflow #599:** [successful run](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/51736854550).
 
-Each workflow completed both required jobs:
+A subsequent push workflow #600 also passed on the same exact commit: [successful run #600](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/51742844931). The checks recorded for #598 and #599 are the required push/PR pair; #600 is additional confirmation.
 
-| Check | Result | Evidence |
-|---|---|---|
-| Python compilation and source manifest | Passed | Both workflows |
-| Full repository Python suite | **78/78 passed** | Both workflows |
-| Isabelle2026 `P_vs_NP_Phase3` session | Passed | Both workflows |
-| Isabelle2026 `P_vs_NP_Scaffold` session | Passed | Both workflows |
+Each of workflows #598 and #599 completed both required jobs:
 
-The 78-test run includes the added regressions for the Theorem 2.5 tail-cost countermodel and Theorem 2.7 vacuous-irreducibility countermodel. The Isabelle logs show both sessions finished successfully. No failed, cancelled, or skipped required job remains on the validated commit.
+| Check | Push #598 | PR #599 |
+|---|---:|---:|
+| Python compilation | Passed | Passed |
+| Source-manifest validation | Passed | Passed |
+| Full repository Python suite | **78/78 passed** | **78/78 passed** |
+| Isabelle2026 `P_vs_NP_Phase3` session | Passed | Passed |
+| Isabelle2026 `P_vs_NP_Scaffold` session | Passed | Passed |
+
+The Isabelle logs explicitly show successful completion of both `P_vs_NP_Phase3` and `P_vs_NP_Scaffold`. Both runs identify the verified head as `93352b184b0c3626439ee176469450848f3eaf9a`; no required job failed, was cancelled, or was skipped on that head.
+
+**Additional independent regression check:** the independent Phase 3 review separately executed the ten Phase 3 regression tests in an isolated Python harness; **10/10 passed**. This was a targeted Phase 3 run, not a second execution of all 78 repository tests. The reviewer did not perform a fresh local Isabelle rebuild because Isabelle and Docker were unavailable in that environment; the Isabelle source and actual successful GitHub Actions build logs were inspected instead.
 
 Reproduce from the repository root:
 
@@ -109,7 +114,7 @@ Reproduce from the repository root:
 - `isabelle build -D formal P_vs_NP_Phase3`
 - `isabelle build -D formal P_vs_NP_Scaffold`
 
-The report/ledger update that follows this validated code commit is documentation-only; the final branch head will receive its own CI run as well.
+The workflow evidence above is for the exact final code-and-documentation head, not an earlier code commit. Any later change to this branch requires fresh validation.
 
 ## 5. Conclusion and boundary
 

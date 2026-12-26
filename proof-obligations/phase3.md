@@ -19,7 +19,7 @@
 | P3-08 | Theorem 2.8 | One-step, finite-chain, and countable-chain equilibrium extension proved under matching additive decompositions. Structural order alone does not supply these numerical hypotheses. | Equilibrium.thy |
 | P3-09 | Corollary 2.1 | Polynomial transfer proved for equal profiles on every size. Scalar pair equilibrium is not a profile-level premise. | Equilibrium.thy |
 | P3-10 | Definition 2.10 / Proposition 2.4 | Both solved-pair and Cartesian readings formalized. Finite countermodel refutes the unrestricted Cartesian implication. | Complexity_Sums.thy, Python tests |
-| P3-11 | Reproducibility | **Passed on code commit `a789e7760cd5917bd792c039622dde036be06475`:** Python compilation and source-manifest validation passed; 78/78 repository tests passed; Isabelle2026 Phase 3 and repository scaffold sessions passed. Both push workflow #596 and PR workflow #597 succeeded. | [Push run #596](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/51736578536); [PR run #597](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/51736583848) |
+| P3-11 | Reproducibility | **Passed on final branch-head commit `93352b184b0c3626439ee176469450848f3eaf9a`:** Python compilation and source-manifest validation passed; 78/78 repository tests passed; Isabelle2026 Phase 3 and repository scaffold sessions passed. Push workflow #598 and PR workflow #599 both succeeded on this exact SHA; subsequent push workflow #600 also succeeded on the same SHA. | [Push #598](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/51736848019); [PR #599](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/51736854550); [additional push #600](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/51742844931) |
 | P3-12 | Report and roadmap | Final source crosswalk, exact assumptions, result classifications, artifact map, and completion boundary recorded. | This ledger, complexity-definitions.md, phase3-report.md, roadmap |
 
 ## Semantic boundary
@@ -28,12 +28,17 @@ The formal development distinguishes non-negative real abstract costs from posit
 
 The primary source does not define a machine model, input encoding, input-size parameter, optimality convention, or uniformity. These remain Phase 4 obligations and are not silently assumed in Phase 3.
 
+
+## Independent verification supplement
+
+The independent Phase 3 review additionally ran the ten Phase 3 regression tests in an isolated Python harness; all 10 passed. This targeted run is distinct from the 78-test full-repository CI suite. The reviewer did not have Isabelle or Docker available for a fresh local rebuild, so the formal theories and the successful GitHub Actions logs were independently inspected instead.
+
 ## Exit conditions
 
 - Exact source pages and the supporting preprint inspected separately.
 - Every Phase 3 source claim classified.
 - The Proposition 2.2, Theorem 2.5 inference, and Theorem 2.7 definitional gaps have exact countermodels.
 - Conditional aggregate and equilibrium-transfer lemmas have explicit hypotheses.
-- Python and Isabelle validation pass on the same code commit; the subsequent report/ledger-only commit is revalidated separately.
+- Python and Isabelle validation pass on the final branch-head commit, including the report and ledger.
 - Report, ledger, and roadmap agree on status.
 - No P-versus-NP conclusion is claimed.
