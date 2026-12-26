@@ -2,7 +2,7 @@
 
 ## Objective
 
-Independently reconstruct and audit Theophilus Agama's *A Progress on the P vs NP Problem* without assuming its conclusion. The valid outcome may be a proof, a conditional theorem, a counterexample, or a documented failure to derive the conclusion.
+Independently reconstruct and audit Theophilus Agama's *A Progress on the P vs NP Problem* without assuming its conclusion. A valid phase outcome may be a proof, a conditional theorem, a counterexample, or a documented failure to derive the conclusion.
 
 ## Methodological rules
 
@@ -32,8 +32,6 @@ Phase 1 deliberately leaves P_Y(X) and S_Y(X) as abstract set-valued operators.
 
 **Status:** complete for the declared abstract-semantic audit scope. The Phase 2 implementation is included in main through merged PR #6 (20 December 2026). Paper A, which consolidates Phases 0–2, was merged through PR #7 (23 December 2026). The recorded Phase 2 formal and Python baseline is 6638b6c7586636cd2d659afaccb7efe4021071a4. Phase 2 establishes conditional results and finite countermodels only under its declared abstract interface. Stronger operational interpretations remain qualifications. It makes no P-versus-NP conclusion.
 
-Current scope includes Theorem 1.6 and its exact existential negation; separate coverage, problem-to-solution-space bridge and composition obligations; Proposition 1.1-strengthened countermodels; entropy strict nesting and convergence to zero; Propositions 1.2–1.3; Proposition 1.4 under explicit order assumptions; Theorem 1.11 under two sequence-enumeration readings; and conditional equivalence/quotient results. The Phase 2 CI baseline recorded 68 Python tests and a successful Isabelle2026 session.
-
 Detailed source analyses:
 - docs/phase-2/theorem-1-6-audit.md
 - docs/phase-2/order-and-equivalence-audit.md
@@ -48,9 +46,13 @@ Final artifacts: docs/phase-3/complexity-definitions.md, proof-obligations/phase
 
 ## Phase 4 — NP verifier bridge
 
-**Status: initial abstract verifier-bridge scope and exact binary-candidate counting theorem implemented and CI-validated** on separate branch `phase-4/np-verifier-bridge`, PR #9 (open/draft), based on the current `phase-3/complexity-foundations` head `427924f0cae4229a260f3bc672381774bf082f26`. The verifier locale, conditional source/certificate bridge, finite aggregate lemmas, exact Isabelle count `2^(n+1)-1` for all binary strings of length at most n, and Python audit are validated. On implementation commit `b8b73535e440304b8fbce8e8d6481ded7507408e`, push workflow #631 and PR workflow #632 passed; 88/88 repository tests passed, and Isabelle2026 built both `P_vs_NP_Phase3` and `P_vs_NP_Scaffold`.
+**Status: COMPLETE for the declared source-audit scope** on separate branch phase-4/np-verifier-bridge, PR #9 (open/draft), stacked on phase-3/complexity-foundations. The standard verifier locale, conditional source/certificate bridge, finite aggregate-cost analysis, exact binary-candidate count, Python audit, and finite-state machine trace verifier are implemented and CI-validated.
 
-Still open within Phase 4: formalizing the verifier/NP equivalence from an explicit Turing-machine transition system, proving computability and deriving runtime from machine steps, and establishing any polynomial cardinality/aggregate bound required by the source's induced-space argument. The binary-string candidate count is not a bound on the source's abstract induced solution space. No P-versus-NP conclusion is claimed.
+P4-06 is resolved negatively: Isabelle provides a countermodel satisfying the current source-to-certificate bridge while the induced obtained-solution space is infinite. Thus no finite or polynomial index-set bound follows from the current assumptions. This does not assert that every possible operational interpretation of the source's induced space is infinite.
+
+P4-07 is formalized for the declared finite-state transition model: nondeterministic accepting paths correspond to bounded accepted transition-trace certificates, and the verifier's successful step count is proved equal to trace length. The model boundary is explicit; no universal-machine encoding or generic compiler for every arbitrary deterministic verifier is claimed.
+
+Implementation commit 4fbf50c03dd026a27e31b797b5a8f66ce67c2a99 passed push workflow #667 and PR workflow #668. The repository Python suite reported 88/88 passing, and Isabelle2026 built both P_vs_NP_Phase3 and P_vs_NP_Scaffold.
 
 See docs/phase-4/np-verifier-bridge.md, proof-obligations/phase4.md, and reports/phase4-report.md.
 
@@ -68,8 +70,8 @@ Rebuild from a clean checkout, rerun Python tests and Isabelle sessions, review 
 
 ## Completion requirements
 
-A phase requires inspected source material, Isabelle build evidence where formalization is relevant, executable Python tests/experiments, a phase-specific proof-obligation ledger, a report, and passing CI on the same final commit. For Phase 0, the ledger is documentary/provenance-focused rather than mathematical; mathematical proof obligations begin in Phase 1. The existence of placeholder files is not completion.
+A phase requires inspected source material, Isabelle build evidence where formalization is relevant, executable Python tests/experiments, a phase-specific proof-obligation ledger, a report, and passing CI on the same final commit. For Phase 0, the ledger is documentary/provenance-focused rather than mathematical; mathematical proof obligations begin in Phase 1. Completion of an audit may be a formally established counterexample to an inference, provided the scope and interpretation boundary are recorded.
 
 ## Current status
 
-Phase 0 is complete and merged. Phase 1 is complete as a source-boundary audit. Phase 2 is complete for its declared abstract-semantic scope and merged into main through PR #6; Paper A was merged through PR #7. Phase 3 is complete for its declared source-audit scope on phase-3/complexity-foundations (PR #8). Phase 4 has a validated initial verifier-bridge checkpoint on separate branch phase-4/np-verifier-bridge (PR #9, open/draft), including the exact binary-candidate cardinality theorem; Turing-machine semantics and source-induced index-set bounds remain open. Phases 5–7 remain planned. No result for P versus NP is claimed.
+Phase 0 is complete and merged. Phase 1 is complete as a source-boundary audit. Phase 2 is complete for its declared abstract-semantic scope and merged into main through PR #6; Paper A was merged through PR #7. Phase 3 is complete for its declared source-audit scope on phase-3/complexity-foundations (PR #8). Phase 4 is complete for its declared NP-verifier bridge audit on phase-4/np-verifier-bridge (PR #9, open/draft). Phases 5–7 remain planned. No result for P versus NP is claimed.

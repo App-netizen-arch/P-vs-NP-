@@ -1,86 +1,100 @@
-# Phase 4 — NP verifier bridge report
+# Phase 4 — NP verifier bridge: final report
 
-**Status: initial abstract verifier-bridge scope implemented and CI-validated; Phase 4 remains in progress.**
+**Status: COMPLETE for the declared audit scope (26 December 2026).**
 
-## 1. Scope and source review
+## 1. Executive decision
 
-The primary target is *A Progress on the P vs NP Problem*, viXra:2412.0121 v1, Section 5.1, printed p. 12. The source argues from an NP instance and a polynomial-time-verifiable solution to polynomial verification cost for every pair in induced problem/solution spaces, then infers finiteness of a solution-space index and proceeds to a bounded-map argument.
+Phase 4 has completed its independent audit of the NP-verifier bridge in Section 5.1 of viXra:2412.0121 v1. The standard verifier requirements are formalized, the bridge from abstract source solutions to encoded certificates is made explicitly conditional, and a concrete finite-state computation-trace verifier is verified in Isabelle.
 
-The conventional verifier characterization says that every yes-instance has at least one polynomially bounded certificate accepted by a deterministic polynomial-time verifier, while no-instance inputs have no accepted certificate. The source manuscript's abstract notion of a solution is not automatically a finite-string certificate.
+The key negative result is P4-06: the present source semantics and verifier-bridge assumptions do not imply a finite or polynomially bounded induced solution-space index. A formal countermodel satisfies the bridge premises while its induced solution space is infinite.
 
-## 2. Formal model
+This completes the audit. It does not prove P = NP or P ≠ NP.
 
-The Isabelle theories formalize:
-- a polynomial majorant \(c(n+1)^d\);
-- verifier soundness and completeness;
-- polynomial certificate length and a polynomial runtime cost function;
-- the bounded-certificate characterization within a verifier locale;
-- a conditional bridge from abstract source solutions to encoded certificates;
-- an explicit assumption identifying source verification cost with verifier steps;
-- finite aggregate-cost inequalities, including the cardinality factor and the conditional bound from a finite aggregate identity to each member.
+## 2. Source argument under review
 
-The verifier predicate is a HOL function on finite strings. Runtime is a separate natural-number function. The current development does not implement a Turing machine or prove that an arbitrary predicate/cost pair is computable within its declared bound. Thus the formalized result is an abstract verifier specification plus conditional representation bridge, not an independent machine-level proof of the standard verifier/NP equivalence.
+The source begins with an NP problem and a polynomially verifiable solution, then makes broader claims about verification costs over induced problem/solution pairs and finiteness/control of an induced index. Standard NP verification is existential: a yes-instance has at least one short accepted certificate. It does not automatically quantify over every abstract solution or bound an aggregate over all induced pairs.
 
-## 3. Source bridge conditions
+## 3. Implemented verifier specification and bridge
 
-The source bridge is intentionally conditional. It assumes:
-1. encoded-language membership agrees with source solvability;
-2. accepted certificates for encoded source problems correspond to source solutions (with exact equality to the source solution's encoding);
-3. every solvable source problem has at least one bounded accepted encoded source witness;
-4. verifier runtime is polynomial for every certificate within the declared certificate bound;
-5. source pair verification cost equals the corresponding verifier step count.
+The Isabelle verifier locale formalizes:
 
-The bounded-witness condition is existential. It does not assert that every abstract source solution has polynomial length. The paper does not supply these encodings, verifier data, uniformity, or cost-identification assumptions.
+- soundness and completeness;
+- existential polynomial certificate length;
+- polynomial runtime for certificates within the declared bound;
+- the yes-instance iff bounded accepted certificate characterization.
 
-## 4. Aggregate-cost finding
+The separate source bridge states the extra assumptions needed to encode source problems and solutions as finite strings. These include exact accepted-certificate representation, an existential bounded source witness, and an explicit source-cost/verifier-step identity. The paper does not provide those data, so the bridge remains conditional.
 
-For a finite family W with each individual natural-number verifier cost at most B, the formal upper bound is:
+## 4. Aggregate-cost analysis
+
+For a finite family W with per-element natural-number cost at most B, Isabelle proves:
 
     sum(cost(w) for w in W) <= card(W) * B
 
-If W is finite, an individual w belongs to W, the sum of nonnegative costs equals a parent cost, and that parent cost is at most B, Isabelle also proves cost(w) ≤ B. These premises must be supplied: the formalization does not prove that the source's induced index set is finite or that its aggregate identity holds.
+A single member inherits a bounded parent cost only when finiteness, membership, and the aggregate identity are supplied.
 
-For binary certificates of length at most n, the exact number of candidates is \(2^{n+1}-1\). The Python model counts an illustrative n+1 step cost per candidate, yielding \((2^{n+1}-1)(n+1)\) total abstract steps. This is not a formal asymptotic lower-bound proof, but it demonstrates the cardinality multiplier.
+The exact number of binary strings of length at most n is formally proved as (2^{n+1}-1). This is a count of the candidate binary-string universe, not a count of the source's abstract induced solution space.
 
-Therefore individual polynomial verification does not by itself establish polynomial aggregate work over all certificates or induced pairs.
+## 5. P4-06 — formal countermodel
 
-### Exact binary candidate counting
+`Source_Index_Countermodel.thy` interprets `source_polynomial_verifier_bridge` with constant bounds:
 
-The Phase 4 Isabelle theory now proves that the set of all binary strings of length at most `n` has cardinality `2^(n+1)-1`. The Python regression suite checks the same identity for `n = 0, …, 11`. This is an exact fact about the binary candidate universe, not a bound on the paper's abstract induced solution space.
+- encoded input: empty string;
+- selected accepted certificate: empty string;
+- verifier and source-pair costs: 1;
+- source solving and obtained relations: universal over certificate strings.
 
-## 5. Validation results
+The induced obtained-solution space is therefore UNIV over finite strings. Isabelle proves that this set is infinite. The countermodel satisfies all assumptions of the current source-to-certificate bridge, so no finite or polynomial cardinality bound follows from those assumptions.
 
-**Verified implementation commit:** `b8b73535e440304b8fbce8e8d6481ded7507408e`  
-**Phase 3 base:** `427924f0cae4229a260f3bc672381774bf082f26`
+This is not a claim that the paper's intended operational induced space must be infinite. It shows that the abstract definitions as currently given are insufficient to infer finiteness. To establish a positive bound, the source must provide a stronger definition or restriction on its induced-space relation.
 
-- Python compilation: passed.
-- Phase 0 source-manifest validation: passed.
-- Complete repository Python suite: **88/88 passed**.
+## 6. P4-07 — concrete finite-state trace verifier
+
+`Turing_Machine_Bridge.thy` defines a finite-state, finite-alphabet multi-tape transition model. A certificate is a sequence of candidate transition actions. The deterministic verifier consumes one action token at a time, checks it against the machine's available transitions, and applies the action.
+
+Isabelle proves that verifier replay matches legal machine action traces, that bounded nondeterministic acceptance is equivalent to the existence of a bounded accepted trace certificate, and that successful verification takes exactly one verifier step per trace token. Therefore a polynomial trace-length bound gives a polynomial verifier-step bound. A language-level theorem records this equivalence under the same polynomial clock in the explicit model.
+
+The formal scope is a computation-history verifier for this finite-state transition system. It is not a universal-machine coding theorem, nor a machine-compiled construction for every arbitrary deterministic verifier. No stronger claim is made.
+
+## 7. Final proof-obligation decisions
+
+- **P4-01 to P4-02:** complete in Isabelle.
+- **P4-03 to P4-04:** conditional source/certificate bridge proved with assumptions explicit.
+- **P4-05:** individual verifier bounds do not imply polynomial aggregate bounds without an index-cardinality/aggregation premise.
+- **P4-06:** resolved negatively as an inference from the current premises; a formal countermodel gives an infinite induced set.
+- **P4-07:** finite-state computation-trace verifier and derived step-count bridge formalized and CI-validated.
+- **P4-08:** no P = NP result established.
+
+## 8. Validation
+
+**Implementation head:** `4fbf50c03dd026a27e31b797b5a8f66ce67c2a99`
+
+- Python compilation and Phase 0 source-manifest validation: passed.
+- Repository Python suite: **88/88 tests passed**.
 - Isabelle2026 `P_vs_NP_Phase3`: passed.
-- Isabelle2026 `P_vs_NP_Scaffold`: passed, including `Certificate_Bounds`, `Verifier_Model`, and `NP_Bridge`.
+- Isabelle2026 `P_vs_NP_Scaffold`: passed, including `Certificate_Bounds`, `Verifier_Model`, `NP_Bridge`, `Source_Index_Countermodel`, and `Turing_Machine_Bridge`.
+- Push #667: https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/51917342673 — successful.
+- PR #668: https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/51917346579 — successful.
 
-Independent GitHub Actions triggers on the exact implementation commit:
+The documentation checkpoint is being revalidated separately.
 
-- Push workflow #631: https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/51903135596 — successful.
-- Pull-request workflow #632: https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/51903138793 — successful.
+## 9. Artifacts and reproducibility
 
-Both Isabelle logs show the Phase 3 and scaffold sessions finished successfully. The newly added exact binary-candidate cardinality theorem was included in these builds. The verifier's runtime remains an abstract cost function; no fresh local Isabelle build was claimed.
+- `formal/phase4/Certificate_Bounds.thy`
+- `formal/phase4/Verifier_Model.thy`
+- `formal/phase4/NP_Bridge.thy`
+- `formal/phase4/Source_Index_Countermodel.thy`
+- `formal/phase4/Turing_Machine_Bridge.thy`
+- `python/phase4/verifier_models.py`
+- `python/tests/test_phase4_verifier.py`
+- `docs/phase-4/np-verifier-bridge.md`
+- `proof-obligations/phase4.md`
 
-## 6. Open obligations and limitations
+    python python/validate_source_manifest.py sources/source-manifest.json
+    python -m compileall -q python
+    python -m unittest discover -s python/tests -v
+    isabelle build -D formal P_vs_NP_Phase3 P_vs_NP_Scaffold
 
-- The standard verifier/NP equivalence has not been independently formalized from a Turing-machine transition system.
-- A polynomial bound on the cardinality of the source-induced problem/solution/certificate index set has not been proved.
-- The source-to-certificate encoding, exact representation, polynomial witness-size bound, and cost-identification assumptions are additional bridge hypotheses.
-- No P = NP or P ≠ NP conclusion follows from this phase.
+## 10. Final decision
 
-## 7. Artifacts
-
-- \`formal/phase4/Certificate_Bounds.thy\`
-- \`formal/phase4/Verifier_Model.thy\`
-- \`formal/phase4/NP_Bridge.thy\`
-- \`python/phase4/verifier_models.py\`
-- \`python/tests/test_phase4_verifier.py\`
-- \`docs/phase-4/np-verifier-bridge.md\`
-- \`proof-obligations/phase4.md\`
-
-PR #9 is an open draft on a separate Phase 4 branch. It is stacked on the Phase 3 branch to keep the Phase 4 change isolated from PR #8. No merge is claimed.
+Phase 4 is complete as an audit of the paper's proposed bridge to NP verification. The verifier machinery is formalized within the declared model, and the source-index inference is shown not to follow from the paper's current abstract assumptions. This does not establish P = NP or P ≠ NP.
