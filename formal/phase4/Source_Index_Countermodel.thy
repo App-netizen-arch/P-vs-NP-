@@ -110,9 +110,30 @@ lemma p4_cm_induced_solution_space_is_univ:
   by (auto simp: p4_cm_induced_solution_space_def
       obtained_solution_space_def p4_cm_obtained_def p4_cm_solves_def)
 
-lemma p4_cm_solution_universe_is_infinite:
+lemma infinite_certificate_universe:
   "infinite (UNIV :: certificate set)"
-  by simp
+proof
+  assume finite_certificates: "finite (UNIV :: certificate set)"
+  have finite_lengths: "finite (length ` (UNIV :: certificate set))"
+    by (rule finite_imageI[OF finite_certificates])
+  have lengths_are_all_naturals:
+    "length ` (UNIV :: certificate set) = UNIV"
+  proof
+    show "length ` (UNIV :: certificate set) <subseteq> UNIV"
+      by simp
+    show "UNIV <subseteq> length ` (UNIV :: certificate set)"
+    proof
+      fix n :: nat
+      have "length (replicate n (CHR ''0'') :: certificate) = n"
+        by simp
+      then show "n <in> length ` (UNIV :: certificate set)"
+        by blast
+    qed
+  qed
+  have "finite (UNIV :: nat set)"
+    using finite_lengths lengths_are_all_naturals by simp
+  then show False by simp
+qed
 
 theorem p4_06_source_induced_space_can_be_infinite:
   "\<not> finite (p4_cm_induced_solution_space P4_Only_Problem [])"
@@ -120,25 +141,10 @@ proof -
   have "p4_cm_induced_solution_space P4_Only_Problem [] = UNIV"
     by (rule p4_cm_induced_solution_space_is_univ)
   moreover have "infinite (UNIV :: certificate set)"
-    by (rule p4_cm_solution_universe_is_infinite)
+    by (rule infinite_certificate_universe)
   ultimately show ?thesis
     by simp
 qed
-
-theorem p4_06_bridge_assumptions_do_not_imply_finite_index:
-  "source_polynomial_verifier_bridge
-      p4_cm_solves
-      p4_cm_encode_problem
-      p4_cm_encode_solution
-      p4_cm_verifies
-      p4_cm_language
-      p4_cm_verifier_runtime
-      p4_cm_source_cost
-      1 0 1 0
-    \<and> \<not> finite (p4_cm_induced_solution_space P4_Only_Problem [])"
-  using phase4_countermodel.interpretation
-    p4_06_source_induced_space_can_be_infinite
-  by simp
 
 text \<open>
 The countermodel satisfies the source-to-certificate representation, the

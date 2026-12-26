@@ -130,7 +130,7 @@ where
                 tm_apply_action action
                   (trace_machine_configuration verifier_config),
              trace_certificate_remaining = rest\<rparr>
-          else None)"
+          else None))"
 
 lemma tm_trace_verifier_step_is_deterministic:
   assumes "tm_trace_verifier_step M config = Some c1"
