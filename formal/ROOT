@@ -27,6 +27,8 @@ session P_vs_NP_Scaffold = HOL +
     Verifier_Model
     Certificate_Bounds
     NP_Bridge
+    Turing_Machine_Bridge
+    Source_Index_Countermodel
     Compactness
     Boundedness
     Problem_Maps
