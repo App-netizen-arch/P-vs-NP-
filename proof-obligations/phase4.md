@@ -1,6 +1,6 @@
 # Phase 4 — NP verifier bridge proof obligations
 
-**Status: initial abstract verifier-bridge scope implemented and CI-validated. Phase 4 remains in progress.** This ledger separates what has been formally proved conditionally from what remains absent from the source or outside the current formal machine model.
+**Status: initial abstract verifier-bridge scope and exact binary-candidate counting theorem implemented and CI-validated. Phase 4 remains in progress.** This ledger separates what has been formally proved conditionally from what remains absent from the source or outside the current formal machine model.
 
 ## Sources
 
@@ -24,9 +24,20 @@
 | P4-03 | Bridge abstract \`solves\` to encoded verifier acceptance in both directions. | Conditional locale theorem proved; encoding and exact-representation premises are additional assumptions. |
 | P4-04 | Bound accepted source-encoded certificate runtime and connect pair verification cost to verifier steps. | Conditional theorems proved; certificate-length and cost-identification premises remain explicit. |
 | P4-05 | Determine whether individual polynomial verifier cost implies polynomial aggregate cost over an induced solution space. | Refuted as an automatic inference. Isabelle proves a finite sum bound with the factor \`card W\`, and a conditional term bound if the finite aggregate equals a bounded parent cost. |
-| P4-06 | Bound the number of certificates/induced solution pairs by a polynomial. | Not established for the source-induced set. Isabelle now proves that all binary strings of length ≤ n number 2^(n+1)-1; this exact candidate-space result is a warning about cardinality, not a bound on the source-induced index set. |
+| P4-06 | Bound the number of certificates/induced solution pairs by a polynomial. | Not established for the source-induced set. Isabelle proves that the set of all binary strings of length ≤ `n` has cardinality `2^(n+1)-1`; Python checks the same identity for n = 0,…,11. This exact candidate-space result is a warning about cardinality, not a bound on the source-induced index set. |
 | P4-07 | Independently formalize equivalence between verifier characterization and nondeterministic polynomial-time Turing machines. | Deferred. The standard equivalence is referenced; this repository does not yet encode Turing-machine traces. |
 | P4-08 | Derive a P = NP conclusion from the Phase 4 bridge. | Not established; no such result is claimed. |
+
+## Current validation checkpoint
+
+- Implementation commit: `b8b73535e440304b8fbce8e8d6481ded7507408e`.
+- Phase 3 base: `427924f0cae4229a260f3bc672381774bf082f26`.
+- Python compilation and source-manifest validation passed; the full repository suite reported **88/88 passed**.
+- Isabelle2026 `P_vs_NP_Phase3` and `P_vs_NP_Scaffold` both passed, including the new `binary_candidate_count_exact` theorem.
+- Push workflow #631: https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/51903135596.
+- Pull-request workflow #632: https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/51903138793.
+
+Both workflows completed successfully on the exact implementation commit. P4-06 and P4-07 remain open as described above; Phase 4 is not complete.
 
 ## Required interpretation boundary
 

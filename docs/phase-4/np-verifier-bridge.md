@@ -56,7 +56,7 @@ The Python exact-counting model uses n+1 abstract steps per candidate and return
 Consequently, the move in Section 5.1 from polynomial verification of an NP witness to polynomial bounds for every induced pair and a finite or polynomially controlled aggregate is not justified by the NP verifier definition alone. A precise correspondence, uniformity statement, and suitable index-set/cardinality or aggregation premise are still needed.
 
 
-The exact binary-candidate count is now also formalized in Isabelle. The recursive enumerator in `Certificate_Bounds.thy` is proved distinct and has length/cardinality (2^{n+1}-1). This theorem concerns all binary strings up to length (n), not the source's induced solution-space set; it therefore supports the aggregate-cardinality warning without pretending to prove P4-06 for the source model.
+The exact binary-candidate count is also formalized in Isabelle. The recursive enumerator in `Certificate_Bounds.thy` is proved distinct and has length/cardinality `2^(n+1)-1`. This theorem concerns all binary strings up to length `n`, not the source's induced solution-space set; it therefore supports the aggregate-cardinality warning without pretending to prove P4-06 for the source model.
 
 ## 5. Current classification
 
@@ -91,11 +91,13 @@ Commands:
     python -m unittest discover -s python/tests -v
     isabelle build -D formal P_vs_NP_Phase3 P_vs_NP_Scaffold
 
-**Validation checkpoint before this documentation update:** commit \`832e083b3fcbce1fcd987a4dd48f40fba63713df\`.
+**Verified implementation checkpoint:** `b8b73535e440304b8fbce8e8d6481ded7507408e`, based on the current Phase 3 head `427924f0cae4229a260f3bc672381774bf082f26`.
 
-- Python job: success; the complete suite reported **87 tests, all passing** on the same Phase 4 code.
-- Isabelle2026 job: success; sessions \`P_vs_NP_Phase3\` and \`P_vs_NP_Scaffold\` both finished, including \`Certificate_Bounds\`, \`Verifier_Model\`, and \`NP_Bridge\`.
-- Push workflow #609: https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/51744775285
-- Pull-request workflow #610: https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/51744781346
+- Python compilation and source-manifest validation: passed.
+- Complete repository Python suite: **88/88 tests passed**.
+- Isabelle2026 `P_vs_NP_Phase3`: passed.
+- Isabelle2026 `P_vs_NP_Scaffold`: passed, including `Certificate_Bounds`, `Verifier_Model`, and `NP_Bridge`.
+- Push workflow #631: https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/51903135596 — successful.
+- Pull-request workflow #632: https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/51903138793 — successful.
 
-The documentation checkpoint must be revalidated after commit. Phase 4 remains in progress: this checkpoint does not prove the Turing-machine verifier equivalence, a polynomial index-set bound, or P = NP/P ≠ NP. PR #9 is separate, open, and draft; no merge is claimed.
+Both workflow triggers ran on the exact implementation checkpoint above. The Isabelle logs show both sessions finished successfully. This checkpoint proves the formal binary-candidate count but does not prove a polynomial cardinality bound for the source-induced solution space or the Turing-machine verifier/NP equivalence. Phase 4 therefore remains in progress. PR #9 is separate from PR #8, open, and draft; no merge is claimed.

@@ -48,9 +48,9 @@ Final artifacts: docs/phase-3/complexity-definitions.md, proof-obligations/phase
 
 ## Phase 4 — NP verifier bridge
 
-**Status: initial abstract verifier-bridge scope implemented and CI-validated** on separate branch phase-4/np-verifier-bridge, PR #9 (open/draft), based on phase-3/complexity-foundations. The verifier locale, conditional source/certificate bridge, finite aggregate lemmas, and Python finite audit are checked by Isabelle2026 and Python CI. The final documentation checkpoint is being revalidated separately.
+**Status: initial abstract verifier-bridge scope and exact binary-candidate counting theorem implemented and CI-validated** on separate branch `phase-4/np-verifier-bridge`, PR #9 (open/draft), based on the current `phase-3/complexity-foundations` head `427924f0cae4229a260f3bc672381774bf082f26`. The verifier locale, conditional source/certificate bridge, finite aggregate lemmas, exact Isabelle count `2^(n+1)-1` for all binary strings of length at most n, and Python audit are validated. On implementation commit `b8b73535e440304b8fbce8e8d6481ded7507408e`, push workflow #631 and PR workflow #632 passed; 88/88 repository tests passed, and Isabelle2026 built both `P_vs_NP_Phase3` and `P_vs_NP_Scaffold`.
 
-Still open within Phase 4: independently formalizing the verifier/NP equivalence from a Turing-machine transition system, and proving any polynomial cardinality/aggregate bound required by the source's induced-space argument. No P-versus-NP conclusion is claimed.
+Still open within Phase 4: formalizing the verifier/NP equivalence from an explicit Turing-machine transition system, proving computability and deriving runtime from machine steps, and establishing any polynomial cardinality/aggregate bound required by the source's induced-space argument. The binary-string candidate count is not a bound on the source's abstract induced solution space. No P-versus-NP conclusion is claimed.
 
 See docs/phase-4/np-verifier-bridge.md, proof-obligations/phase4.md, and reports/phase4-report.md.
 
@@ -72,4 +72,4 @@ A phase requires inspected source material, Isabelle build evidence where formal
 
 ## Current status
 
-Phase 0 is complete and merged. Phase 1 is complete as a source-boundary audit. Phase 2 is complete for its declared abstract-semantic scope and merged into main through PR #6; Paper A was merged through PR #7. Phase 3 is complete for its declared source-audit scope on phase-3/complexity-foundations (PR #8). Phase 4 has a validated initial verifier-bridge checkpoint on separate branch phase-4/np-verifier-bridge (PR #9, open/draft); the current documentation checkpoint is being revalidated. Phases 5–7 remain planned. No result for P versus NP is claimed.
+Phase 0 is complete and merged. Phase 1 is complete as a source-boundary audit. Phase 2 is complete for its declared abstract-semantic scope and merged into main through PR #6; Paper A was merged through PR #7. Phase 3 is complete for its declared source-audit scope on phase-3/complexity-foundations (PR #8). Phase 4 has a validated initial verifier-bridge checkpoint on separate branch phase-4/np-verifier-bridge (PR #9, open/draft), including the exact binary-candidate cardinality theorem; Turing-machine semantics and source-induced index-set bounds remain open. Phases 5–7 remain planned. No result for P versus NP is claimed.

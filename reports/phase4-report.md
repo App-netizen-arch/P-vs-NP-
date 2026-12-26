@@ -46,21 +46,25 @@ Therefore individual polynomial verification does not by itself establish polyno
 
 ### Exact binary candidate counting
 
-The Phase 4 Isabelle theory now proves that the set of all binary strings of length at most (n) has cardinality (2^{n+1}-1). The Python regression suite checks the same identity for a range of small (n). This is an exact fact about the binary candidate universe, not a bound on the paper's abstract induced solution space.
+The Phase 4 Isabelle theory now proves that the set of all binary strings of length at most `n` has cardinality `2^(n+1)-1`. The Python regression suite checks the same identity for `n = 0, …, 11`. This is an exact fact about the binary candidate universe, not a bound on the paper's abstract induced solution space.
 
 ## 5. Validation results
 
-The validation checkpoint was commit \`832e083b3fcbce1fcd987a4dd48f40fba63713df\`.
+**Verified implementation commit:** `b8b73535e440304b8fbce8e8d6481ded7507408e`  
+**Phase 3 base:** `427924f0cae4229a260f3bc672381774bf082f26`
 
-- Python: **87 tests passed**.
 - Python compilation: passed.
 - Phase 0 source-manifest validation: passed.
-- Isabelle2026: \`P_vs_NP_Phase3\` finished successfully.
-- Isabelle2026: \`P_vs_NP_Scaffold\` finished successfully, including Phase 4 theories \`Certificate_Bounds\`, \`Verifier_Model\`, and \`NP_Bridge\`.
-- Push workflow #609: https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/51744775285
-- Pull-request workflow #610: https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/51744781346
+- Complete repository Python suite: **88/88 passed**.
+- Isabelle2026 `P_vs_NP_Phase3`: passed.
+- Isabelle2026 `P_vs_NP_Scaffold`: passed, including `Certificate_Bounds`, `Verifier_Model`, and `NP_Bridge`.
 
-This report is updated on a documentation-only checkpoint. The final PR head must also pass the same jobs before its evidence is considered current.
+Independent GitHub Actions triggers on the exact implementation commit:
+
+- Push workflow #631: https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/51903135596 — successful.
+- Pull-request workflow #632: https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/51903138793 — successful.
+
+Both Isabelle logs show the Phase 3 and scaffold sessions finished successfully. The newly added exact binary-candidate cardinality theorem was included in these builds. The verifier's runtime remains an abstract cost function; no fresh local Isabelle build was claimed.
 
 ## 6. Open obligations and limitations
 
