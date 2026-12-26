@@ -122,8 +122,11 @@ proof
     have replicated_length:
       "length (replicate n (CHR ''0'') :: certificate) = n"
       by simp
-    then show "EX s::certificate. length s = n"
-      by blast
+    show "EX s::certificate. length s = n"
+    proof (rule exI[where x = "replicate n (CHR ''0'')"])
+      show "length (replicate n (CHR ''0'')) = n"
+        using replicated_length by simp
+    qed
   qed
   have lengths_are_all_naturals:
     "length ` (UNIV :: certificate set) = (UNIV :: nat set)"
