@@ -141,7 +141,7 @@ next
   have positive_power: "1 \<le> (2::nat)^n" by simp
   show ?case
     using Suc.IH positive_power
-    by (simp add: algebra_simps; omega)
+    by (simp add: algebra_simps; arith)
 qed
 
 definition binary_candidates_upto :: "nat \<Rightarrow> bool list set" where
