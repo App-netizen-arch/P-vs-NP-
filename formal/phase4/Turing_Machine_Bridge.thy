@@ -137,55 +137,6 @@ lemma tm_trace_verifier_step_is_deterministic:
       and "tm_trace_verifier_step M config = Some c2"
   shows "c1 = c2"
   using assms by simp
-lemma finite_tm_action_universe:
-  shows "finite (UNIV :: ('q::finite) tm_action set)"
-proof -
-  have q_finite: "finite (UNIV :: 'q set)" by simp
-  have symbol_finite: "finite (UNIV :: tm_symbol set)"
-  proof -
-    have enum_finite: "finite {TM_Blank, TM_Zero, TM_One}"
-      by simp
-    have enum_subset: "UNIV \<subseteq> {TM_Blank, TM_Zero, TM_One}"
-    proof
-      fix x :: tm_symbol
-      show "x \<in> {TM_Blank, TM_Zero, TM_One}"
-        by (cases x) simp_all
-    qed
-    show ?thesis by (rule finite_subset[OF enum_subset enum_finite])
-  qed
-  have direction_finite: "finite (UNIV :: tm_direction set)"
-  proof -
-    have enum_finite: "finite {TM_Left, TM_Stay, TM_Right}"
-      by simp
-    have enum_subset: "UNIV \<subseteq> {TM_Left, TM_Stay, TM_Right}"
-    proof
-      fix x :: tm_direction
-      show "x \<in> {TM_Left, TM_Stay, TM_Right}"
-        by (cases x) simp_all
-    qed
-    show ?thesis by (rule finite_subset[OF enum_subset enum_finite])
-  qed
-  have direction_pair_finite:
-    "finite (UNIV :: (tm_direction \<times> tm_direction) set)"
-    by (rule finite_cartesian_product[OF direction_finite direction_finite])
-  have symbol_direction_pair_finite:
-    "finite (UNIV :: (tm_symbol \<times> (tm_direction \<times> tm_direction)) set)"
-    by (rule finite_cartesian_product[OF symbol_finite direction_pair_finite])
-  have parameter_finite:
-    "finite (UNIV :: ('q \<times> (tm_symbol \<times> (tm_direction \<times> tm_direction))) set)"
-    by (rule finite_cartesian_product[OF q_finite symbol_direction_pair_finite])
-  let ?encode =
-    "\<lambda>(q, (symbol, (input_move, work_move))).
-      TM_Action q symbol input_move work_move"
-  have action_image:
-    "?encode ` (UNIV :: ('q \<times> (tm_symbol \<times> (tm_direction \<times> tm_direction))) set)
-      = (UNIV :: 'q tm_action set)"
-    by (auto)
-  have finite_action_image:
-    "finite (?encode ` (UNIV :: ('q \<times> (tm_symbol \<times> (tm_direction \<times> tm_direction))) set))"
-    by (rule finite_imageI[OF parameter_finite])
-  show ?thesis using finite_action_image action_image by simp
-qed
 fun tm_trace_verifier_run ::
   "'q tm_machine \<Rightarrow> 'q tm_configuration \<Rightarrow> 'q tm_action list
     \<Rightarrow> 'q tm_configuration option"
