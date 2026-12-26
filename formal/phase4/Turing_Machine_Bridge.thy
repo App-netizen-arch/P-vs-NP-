@@ -137,6 +137,24 @@ lemma tm_trace_verifier_step_is_deterministic:
       and "tm_trace_verifier_step M config = Some c2"
   shows "c1 = c2"
   using assms by simp
+lemma finite_tm_action_universe:
+  fixes :: "'q::finite"
+  shows "finite (UNIV :: 'q tm_action set)"
+proof -
+  have finite_parameters:
+    "finite (UNIV :: ('q \<times> tm_symbol \<times> tm_direction \<times> tm_direction) set)"
+    by simp
+  let ?encode = "\<lambda>(q, symbol, input_move, work_move).
+    TM_Action q symbol input_move work_move"
+  have finite_image:
+    "finite (?encode ` (UNIV :: ('q \<times> tm_symbol \<times> tm_direction \<times> tm_direction) set))"
+    by (rule finite_imageI[OF finite_parameters])
+  have image_eq:
+    "?encode ` (UNIV :: ('q \<times> tm_symbol \<times> tm_direction \<times> tm_direction) set)
+      = (UNIV :: 'q tm_action set)"
+    by (auto)
+  show ?thesis using finite_image image_eq by simp
+qed
 
 fun tm_trace_verifier_run ::
   "'q tm_machine \<Rightarrow> 'q tm_configuration \<Rightarrow> 'q tm_action list
