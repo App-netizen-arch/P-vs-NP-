@@ -1,6 +1,6 @@
 # Phase 3 — Final Independent Verification Report
 
-**Date:** 25 December 2026  
+**Date:** 26 December 2026  
 **Repository:** App-netizen-arch/P-vs-NP-  
 **Branch:** phase-3/complexity-foundations  
 **Status:** COMPLETE for the declared source-audit scope; source claims are not all proved.
@@ -35,6 +35,21 @@ b_j=\frac23\left(\frac13\right)^j.
 \]
 
 Both sums are one. Equality of any terms would imply 3^(j+1)=2^(i+2), impossible by parity. Thus all cross-index costs differ, while there is no equilibrium pair. This is a countermodel to the proper-indexed inference under positive real costs, not under integer machine-step semantics.
+
+**Complete structural instantiation:** Isabelle now proves the single theorem
+`proposition_2_2_complete_structural_countermodel` in
+`formal/phase3/Equilibrium.thy`. It supplies separate parent/subproblem and
+parent-solution/subsolution datatypes, explicit subproblem and subsolution
+relations, a solve relation, and separate resolution/verification cost
+functions. Both parent structures have regular proper-descendant
+enumerations covering every proper member. Every proper subproblem has its
+matching proper subsolution, and conversely. The parent pair is solved with
+both costs equal to one; each of the two proper-pair cost aggregates is also
+one. Yet every solved proper pair has unequal resolution and verification
+cost. The regularity predicate is stated locally with the same
+proper-descendant enumeration semantics as Phase 2, keeping the Phase 3
+Isabelle session self-contained. The model still uses abstract positive real
+costs, not integer Turing-machine step counts.
 
 ### Theorem 2.5
 
@@ -82,18 +97,18 @@ The displayed nested sums are ambiguous between a full Cartesian product and onl
 
 ## 4. Validation and reproducibility
 
-**Final verified branch-head commit:** `93352b184b0c3626439ee176469450848f3eaf9a`.
+**Latest validated implementation checkpoint:** `427924f0cae4229a260f3bc672381774bf082f26`.
 
-Both required GitHub Actions triggers completed successfully on this exact commit:
+The complete structural Proposition 2.2 countermodel and its explicit witness
+proofs are included in this implementation checkpoint. Both required GitHub
+Actions triggers completed successfully on this exact SHA:
 
-- **Push workflow #598:** [successful run](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/51736848019).
-- **Pull-request workflow #599:** [successful run](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/51736854550).
+- **Push workflow #623:** [successful run](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/51902472236).
+- **Pull-request workflow #624:** [successful run](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/51902479942).
 
-A subsequent push workflow #600 also passed on the same exact commit: [successful run #600](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/51742844931). The checks recorded for #598 and #599 are the required push/PR pair; #600 is additional confirmation.
+Each workflow completed both the Python and Isabelle jobs:
 
-Each of workflows #598 and #599 completed both required jobs:
-
-| Check | Push #598 | PR #599 |
+| Check | Push #623 | PR #624 |
 |---|---:|---:|
 | Python compilation | Passed | Passed |
 | Source-manifest validation | Passed | Passed |
@@ -101,9 +116,26 @@ Each of workflows #598 and #599 completed both required jobs:
 | Isabelle2026 `P_vs_NP_Phase3` session | Passed | Passed |
 | Isabelle2026 `P_vs_NP_Scaffold` session | Passed | Passed |
 
-The Isabelle logs explicitly show successful completion of both `P_vs_NP_Phase3` and `P_vs_NP_Scaffold`. Both runs identify the verified head as `93352b184b0c3626439ee176469450848f3eaf9a`; no required job failed, was cancelled, or was skipped on that head.
+The Python logs explicitly report 78 tests and `OK` in each workflow.
+The Isabelle logs explicitly report successful completion of both
+`P_vs_NP_Phase3` and `P_vs_NP_Scaffold` in each workflow. Both runs used
+the exact implementation SHA above.
 
-**Additional independent regression check:** the independent Phase 3 review separately executed the ten Phase 3 regression tests in an isolated Python harness; **10/10 passed**. This was a targeted Phase 3 run, not a second execution of all 78 repository tests. The reviewer did not perform a fresh local Isabelle rebuild because Isabelle and Docker were unavailable in that environment; the Isabelle source and actual successful GitHub Actions build logs were inspected instead.
+**Independent targeted regression check:** the second independent Phase 3
+review separately executed the ten Phase 3 regression tests in an isolated
+Python harness; **10/10 passed**. This targeted run is not the same as, and
+does not replace, the full 78-test repository suite. The independent reviewer
+did not perform a fresh local Isabelle rebuild because Isabelle and Docker
+were unavailable in that environment; the Isabelle theories and actual
+successful GitHub Actions logs were inspected separately.
+
+**Validation history:** the initial structural-model drafts were rejected
+by CI before this checkpoint. Runs #615–#620 exposed and guided correction of
+a Phase 2 locale dependency in the standalone Phase 3 session, declaration
+ordering, and proof-method/witness issues. Those failed draft runs are not
+counted as validation. The successful #623/#624 pair supersedes them.
+Earlier documentation-checkpoint runs #613/#614 passed on
+`f6cfc0f`, before the structural Proposition 2.2 extension.
 
 Reproduce from the repository root:
 
@@ -114,7 +146,10 @@ Reproduce from the repository root:
 - `isabelle build -D formal P_vs_NP_Phase3`
 - `isabelle build -D formal P_vs_NP_Scaffold`
 
-The workflow evidence above is for the exact final code-and-documentation head, not an earlier code commit. Any later change to this branch requires fresh validation.
+The workflow pair above validates the exact implementation checkpoint, not a
+later documentation-only commit. The final PR head and its subsequent
+push/PR checks are the authoritative validation record for the combined
+implementation and synchronized documentation.
 
 ## 5. Conclusion and boundary
 
