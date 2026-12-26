@@ -189,11 +189,37 @@ fun p3_prop22_solution_subsolution ::
      (P3_Prop22_Subsolution n) (P3_Prop22_Subsolution m) = (m \<le> n)"
 | "p3_prop22_solution_subsolution _ _ = False"
 
-interpretation p3_prop22_problem_order:
-  regular_problem_order p3_prop22_problem_subproblem .
+definition p3_prop22_problem_proper_subproblem ::
+  "p3_prop22_problem \<Rightarrow> p3_prop22_problem \<Rightarrow> bool" where
+  "p3_prop22_problem_proper_subproblem x y \<longleftrightarrow>
+    p3_prop22_problem_subproblem x y \<and> x \<noteq> y"
 
-interpretation p3_prop22_solution_order:
-  regular_problem_order p3_prop22_solution_subsolution .
+definition p3_prop22_solution_proper_subsolution ::
+  "p3_prop22_solution \<Rightarrow> p3_prop22_solution \<Rightarrow> bool" where
+  "p3_prop22_solution_proper_subsolution x y \<longleftrightarrow>
+    p3_prop22_solution_subsolution x y \<and> x \<noteq> y"
+
+text \<open>
+These definitions duplicate the source-shaped proper-descendant regularity
+predicate from Phase 2 locally, so the dedicated Phase 3 session remains
+independent of the separate scaffold session.
+\<close>
+
+definition p3_prop22_regular_problem :: "p3_prop22_problem \<Rightarrow> bool" where
+  "p3_prop22_regular_problem v \<longleftrightarrow>
+    (\<exists>f :: nat \<Rightarrow> p3_prop22_problem.
+      (\<forall>i. p3_prop22_problem_subproblem (f (Suc i)) (f i)) \<and>
+      (\<forall>i. p3_prop22_problem_proper_subproblem (f i) v) \<and>
+      (\<forall>x. p3_prop22_problem_proper_subproblem x v
+        \<longrightarrow> (\<exists>i. f i = x)))"
+
+definition p3_prop22_regular_solution :: "p3_prop22_solution \<Rightarrow> bool" where
+  "p3_prop22_regular_solution v \<longleftrightarrow>
+    (\<exists>f :: nat \<Rightarrow> p3_prop22_solution.
+      (\<forall>i. p3_prop22_solution_subsolution (f (Suc i)) (f i)) \<and>
+      (\<forall>i. p3_prop22_solution_proper_subsolution (f i) v) \<and>
+      (\<forall>x. p3_prop22_solution_proper_subsolution x v
+        \<longrightarrow> (\<exists>i. f i = x)))"
 
 fun p3_prop22_structural_solves ::
   "p3_prop22_solution \<Rightarrow> p3_prop22_problem \<Rightarrow> bool" where
@@ -222,40 +248,40 @@ fun p3_prop22_structural_verification_cost ::
 | "p3_prop22_structural_verification_cost _ _ = 0"
 
 lemma p3_prop22_parent_problem_is_regular:
-  "p3_prop22_problem_order.regular_by_proper_subproblem_enumeration
+  "p3_prop22_regular_problem
      P3_Prop22_Parent"
   unfolding
-    p3_prop22_problem_order.regular_by_proper_subproblem_enumeration_def
-    p3_prop22_problem_order.proper_subproblem_def
+    p3_prop22_regular_problem_def
+    p3_prop22_problem_proper_subproblem_def
   by (intro exI[of _ "\<lambda>i. P3_Prop22_Subproblem i"]; auto)
 
 lemma p3_prop22_parent_solution_is_regular:
-  "p3_prop22_solution_order.regular_by_proper_subproblem_enumeration
+  "p3_prop22_regular_solution
      P3_Prop22_Parent_Solution"
   unfolding
-    p3_prop22_solution_order.regular_by_proper_subproblem_enumeration_def
-    p3_prop22_solution_order.proper_subproblem_def
+    p3_prop22_regular_solution_def
+    p3_prop22_solution_proper_subsolution_def
   by (intro exI[of _ "\<lambda>i. P3_Prop22_Subsolution i"]; auto)
 
 lemma p3_prop22_every_proper_subproblem_has_a_proper_subsolution:
-  "\<forall>Q. p3_prop22_problem_order.proper_subproblem Q P3_Prop22_Parent
+  "\<forall>Q. p3_prop22_problem_proper_subproblem Q P3_Prop22_Parent
     \<longrightarrow> (\<exists>L.
-      p3_prop22_solution_order.proper_subproblem
+      p3_prop22_solution_proper_subsolution
         L P3_Prop22_Parent_Solution
       \<and> p3_prop22_structural_solves L Q)"
   by (intro allI impI; cases_tac Q;
-      auto simp: p3_prop22_problem_order.proper_subproblem_def
-        p3_prop22_solution_order.proper_subproblem_def)
+      auto simp: p3_prop22_problem_proper_subproblem_def
+        p3_prop22_solution_proper_subsolution_def)
 
 lemma p3_prop22_every_proper_subsolution_solves_a_proper_subproblem:
-  "\<forall>L. p3_prop22_solution_order.proper_subproblem
+  "\<forall>L. p3_prop22_solution_proper_subsolution
       L P3_Prop22_Parent_Solution
     \<longrightarrow> (\<exists>Q.
-      p3_prop22_problem_order.proper_subproblem Q P3_Prop22_Parent
+      p3_prop22_problem_proper_subproblem Q P3_Prop22_Parent
       \<and> p3_prop22_structural_solves L Q)"
   by (intro allI impI; cases_tac L;
-      auto simp: p3_prop22_problem_order.proper_subproblem_def
-        p3_prop22_solution_order.proper_subproblem_def)
+      auto simp: p3_prop22_problem_proper_subproblem_def
+        p3_prop22_solution_proper_subsolution_def)
 
 lemma p3_prop22_structural_resolution_aggregate:
   "suminf (\<lambda>i. p3_prop22_structural_resolution_cost
@@ -284,9 +310,9 @@ lemma p3_prop22_parent_pair_is_in_equilibrium:
 
 lemma p3_prop22_no_proper_solved_pair_is_in_equilibrium:
   assumes proper_problem:
-      "p3_prop22_problem_order.proper_subproblem Q P3_Prop22_Parent"
+      "p3_prop22_problem_proper_subproblem Q P3_Prop22_Parent"
     and proper_solution:
-      "p3_prop22_solution_order.proper_subproblem
+      "p3_prop22_solution_proper_subsolution
         L P3_Prop22_Parent_Solution"
     and solves: "p3_prop22_structural_solves L Q"
   shows "p3_prop22_structural_resolution_cost Q L
@@ -295,11 +321,11 @@ proof -
   obtain i where Q_eq: "Q = P3_Prop22_Subproblem i"
     using proper_problem
     by (cases Q;
-        auto simp: p3_prop22_problem_order.proper_subproblem_def)
+        auto simp: p3_prop22_problem_proper_subproblem_def)
   obtain j where L_eq: "L = P3_Prop22_Subsolution j"
     using proper_solution
     by (cases L;
-        auto simp: p3_prop22_solution_order.proper_subproblem_def)
+        auto simp: p3_prop22_solution_proper_subsolution_def)
   have indices_equal: "i = j"
     using solves Q_eq L_eq by simp
   have costs_differ:
@@ -311,9 +337,9 @@ proof -
 qed
 
 theorem proposition_2_2_complete_structural_countermodel:
-  "p3_prop22_problem_order.regular_by_proper_subproblem_enumeration
+  "p3_prop22_regular_problem
       P3_Prop22_Parent
-   \<and> p3_prop22_solution_order.regular_by_proper_subproblem_enumeration
+   \<and> p3_prop22_regular_solution
       P3_Prop22_Parent_Solution
    \<and> p3_prop22_structural_solves
       P3_Prop22_Parent_Solution P3_Prop22_Parent
@@ -329,28 +355,28 @@ theorem proposition_2_2_complete_structural_countermodel:
         (P3_Prop22_Subproblem i) (P3_Prop22_Subsolution i))
       = p3_prop22_structural_verification_cost
           P3_Prop22_Parent P3_Prop22_Parent_Solution
-   \<and> (\<forall>Q. p3_prop22_problem_order.proper_subproblem
+   \<and> (\<forall>Q. p3_prop22_problem_proper_subproblem
         Q P3_Prop22_Parent
-      \<longrightarrow> (\<exists>L. p3_prop22_solution_order.proper_subproblem
+      \<longrightarrow> (\<exists>L. p3_prop22_solution_proper_subsolution
           L P3_Prop22_Parent_Solution
         \<and> p3_prop22_structural_solves L Q))
-   \<and> (\<forall>L. p3_prop22_solution_order.proper_subproblem
+   \<and> (\<forall>L. p3_prop22_solution_proper_subsolution
         L P3_Prop22_Parent_Solution
-      \<longrightarrow> (\<exists>Q. p3_prop22_problem_order.proper_subproblem
+      \<longrightarrow> (\<exists>Q. p3_prop22_problem_proper_subproblem
           Q P3_Prop22_Parent
         \<and> p3_prop22_structural_solves L Q))
-   \<and> (\<forall>Q L. p3_prop22_problem_order.proper_subproblem
+   \<and> (\<forall>Q L. p3_prop22_problem_proper_subproblem
         Q P3_Prop22_Parent
-      \<and> p3_prop22_solution_order.proper_subproblem
+      \<and> p3_prop22_solution_proper_subsolution
         L P3_Prop22_Parent_Solution
       \<and> p3_prop22_structural_solves L Q
       \<longrightarrow> p3_prop22_structural_resolution_cost Q L
         \<noteq> p3_prop22_structural_verification_cost Q L)"
 proof (intro conjI)
-  show "p3_prop22_problem_order.regular_by_proper_subproblem_enumeration
+  show "p3_prop22_regular_problem
       P3_Prop22_Parent"
     by (rule p3_prop22_parent_problem_is_regular)
-  show "p3_prop22_solution_order.regular_by_proper_subproblem_enumeration
+  show "p3_prop22_regular_solution
       P3_Prop22_Parent_Solution"
     by (rule p3_prop22_parent_solution_is_regular)
   show "p3_prop22_structural_solves
@@ -371,21 +397,21 @@ proof (intro conjI)
     = p3_prop22_structural_verification_cost
         P3_Prop22_Parent P3_Prop22_Parent_Solution"
     by (rule p3_prop22_structural_verification_aggregate)
-  show "\<forall>Q. p3_prop22_problem_order.proper_subproblem
+  show "\<forall>Q. p3_prop22_problem_proper_subproblem
       Q P3_Prop22_Parent
-    \<longrightarrow> (\<exists>L. p3_prop22_solution_order.proper_subproblem
+    \<longrightarrow> (\<exists>L. p3_prop22_solution_proper_subsolution
         L P3_Prop22_Parent_Solution
       \<and> p3_prop22_structural_solves L Q)"
     by (rule p3_prop22_every_proper_subproblem_has_a_proper_subsolution)
-  show "\<forall>L. p3_prop22_solution_order.proper_subproblem
+  show "\<forall>L. p3_prop22_solution_proper_subsolution
       L P3_Prop22_Parent_Solution
-    \<longrightarrow> (\<exists>Q. p3_prop22_problem_order.proper_subproblem
+    \<longrightarrow> (\<exists>Q. p3_prop22_problem_proper_subproblem
         Q P3_Prop22_Parent
       \<and> p3_prop22_structural_solves L Q)"
     by (rule p3_prop22_every_proper_subsolution_solves_a_proper_subproblem)
-  show "\<forall>Q L. p3_prop22_problem_order.proper_subproblem
+  show "\<forall>Q L. p3_prop22_problem_proper_subproblem
       Q P3_Prop22_Parent
-    \<and> p3_prop22_solution_order.proper_subproblem
+    \<and> p3_prop22_solution_proper_subsolution
       L P3_Prop22_Parent_Solution
     \<and> p3_prop22_structural_solves L Q
     \<longrightarrow> p3_prop22_structural_resolution_cost Q L
