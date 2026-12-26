@@ -150,6 +150,276 @@ lemma proposition_2_2_literal_reflexive_reading:
 
 
 
+section \<open>Proposition 2.3: bottom-up equilibrium transfer\<close>
+
+lemma finite_proposition_2_3:
+  assumes finite_subproblems: "finite I"
+    and pairwise_equilibrium: "\<And>i. i \<in> I \<Longrightarrow> cr i = cv i"
+    and resolution_decomposition: "parent_r = base_r + (\<Sum>i\<in>I. cr i)"
+    and verification_decomposition: "parent_v = base_v + (\<Sum>i\<in>I. cv i)"
+    and base_equilibrium: "base_r = base_v"
+  shows "parent_r = parent_v"
+proof -
+  have sums_equal: "(\<Sum>i\<in>I. cr i) = (\<Sum>i\<in>I. cv i)"
+    by (rule finite_sum_equal_if_terms_equal[OF finite_subproblems pairwise_equilibrium])
+  show ?thesis
+    using resolution_decomposition verification_decomposition
+      base_equilibrium sums_equal by simp
+qed
+
+lemma countable_aggregate_equality_if_terms_equal:
+  fixes cr cv :: "nat \<Rightarrow> real"
+  assumes pointwise: "\<And>i. cr i = cv i"
+  shows "suminf cr = suminf cv"
+  by (rule suminf_cong[OF pointwise])
+
+lemma countable_proposition_2_3:
+  fixes cr cv :: "nat \<Rightarrow> real"
+  assumes resolution_summable: "summable cr"
+    and verification_summable: "summable cv"
+    and pairwise_equilibrium: "\<And>i. cr i = cv i"
+    and parent_resolution_decomposition: "parent_r = base_r + suminf cr"
+    and parent_verification_decomposition: "parent_v = base_v + suminf cv"
+    and base_equilibrium: "base_r = base_v"
+  shows "parent_r = parent_v"
+proof -
+  have aggregates_equal: "suminf cr = suminf cv"
+    by (rule countable_aggregate_equality_if_terms_equal[OF pairwise_equilibrium])
+  show ?thesis
+    using parent_resolution_decomposition parent_verification_decomposition
+      base_equilibrium aggregates_equal by simp
+qed
+
+section \<open>Theorem 2.5: polynomial transfer\<close>
+
+lemma theorem_2_5_profile_transfer_under_tail_equality:
+  assumes head_poly: "polynomial_time_profile head"
+    and tail_equals_head: "tail = head"
+    and parent_decomposition: "parent = (\<lambda>n. head n + tail n)"
+  shows "polynomial_time_profile parent"
+proof -
+  have doubled: "polynomial_time_profile (\<lambda>n. 2 * head n)"
+    by (rule polynomial_profile_double[OF head_poly])
+  show ?thesis using doubled tail_equals_head parent_decomposition by simp
+qed
+
+text \<open>
+Theorem 2.5's displayed proof uses the identity
+\<Sum>_{i\<ge>2} Cr(T_i,K_i) = Cr(T_1,K_1). The order-theoretic definition of
+regularity in Phase 2 does not itself imply this cost identity. The lemma
+above is therefore explicitly conditional on the source's unproved tail
+identity and on an input-size-indexed runtime profile.
+\<close>
+
+section \<open>Theorem 2.7: positive integer execution costs\<close>
+
+lemma finite_total_incompatible_with_infinitely_many_positive_step_costs:
+  fixes c :: "nat \<Rightarrow> nat"
+  assumes positive: "\<And>i. 1 \<le> c i"
+  shows "\<not> (\<exists>B. \<forall>n. (\<Sum>i<n. c i) \<le> B)"
+proof
+  assume bounded: "\<exists>B. \<forall>n. (\<Sum>i<n. c i) \<le> B"
+  then obtain B where bound: "\<forall>n. (\<Sum>i<n. c i) \<le> B" by blast
+  have lower: "Suc B \<le> (\<Sum>i<Suc B. c i)"
+    by (rule positive_step_prefix_sum_lower_bound[OF positive])
+  have upper: "(\<Sum>i<Suc B. c i) \<le> B" using bound by blast
+  from lower upper show False by linarith
+qed
+
+
+text \<open>
+For genuine step counts, every terminating non-empty execution has a
+positive integer cost. Infinitely many separately executed proper
+subproblems then force unbounded partial sums. This gives a precise route
+to an infinite total, but it requires a decomposition of the parent runtime
+into those executions and an infinite family of distinct required subproblems.
+The source instead argues that real-valued costs tend to zero and calls that
+incompatible with solvability; no positive lower bound is stated there.
+\<close>
+
+section \<open>Theorem 2.8 and Corollary 2.1: extension under additive decomposition\<close>
+
+lemma one_step_equilibrium_extension:
+  assumes child_equilibrium: "child_r = child_v"
+    and layer_equilibrium: "layer_r = layer_v"
+    and resolution_decomposition: "parent_r = child_r + layer_r"
+    and verification_decomposition: "parent_v = child_v + layer_v"
+  shows "parent_r = parent_v"
+  using child_equilibrium layer_equilibrium resolution_decomposition
+    verification_decomposition by simp
+
+lemma finite_chain_equilibrium_extension:
+  assumes finite_layers: "finite I"
+    and base_equilibrium: "base_r = base_v"
+    and every_layer_equilibrium: "\<And>i. i \<in> I \<Longrightarrow> r_layer i = v_layer i"
+    and resolution_decomposition: "parent_r = base_r + (\<Sum>i\<in>I. r_layer i)"
+    and verification_decomposition: "parent_v = base_v + (\<Sum>i\<in>I. v_layer i)"
+  shows "parent_r = parent_v"
+proof -
+  have layers_equal: "(\<Sum>i\<in>I. r_layer i) = (\<Sum>i\<in>I. v_layer i)"
+    by (rule finite_sum_equal_if_terms_equal[OF finite_layers every_layer_equilibrium])
+  show ?thesis
+    using base_equilibrium resolution_decomposition verification_decomposition
+      layers_equal by simp
+qed
+
+lemma countable_chain_equilibrium_extension:
+  fixes r_layer v_layer :: "nat \<Rightarrow> real"
+  assumes resolution_layers_summable: "summable r_layer"
+    and verification_layers_summable: "summable v_layer"
+    and base_equilibrium: "base_r = base_v"
+    and every_layer_equilibrium: "\<And>i. r_layer i = v_layer i"
+    and resolution_decomposition: "parent_r = base_r + suminf r_layer"
+    and verification_decomposition: "parent_v = base_v + suminf v_layer"
+  shows "parent_r = parent_v"
+proof -
+  have layers_equal: "suminf r_layer = suminf v_layer"
+    by (rule countable_aggregate_equality_if_terms_equal[OF every_layer_equilibrium])
+  show ?thesis
+    using base_equilibrium resolution_decomposition verification_decomposition
+      layers_equal by simp
+qed
+
+lemma corollary_2_1_profile_transfer:
+  assumes parent_equilibrium: "profiles_in_equilibrium resolution verification"
+    and verification_poly: "polynomial_time_profile verification"
+  shows "polynomial_time_profile resolution"
+proof -
+  obtain c d where c_nonneg: "0 \<le> c"
+    and verification_bound:
+      "\<forall>n. 0 \<le> verification n \<and>
+        verification n \<le> c * (real n + 1) ^ d"
+    using verification_poly unfolding polynomial_time_profile_def by blast
+  have equal_profiles: "\<forall>n. resolution n = verification n"
+    using parent_equilibrium unfolding profiles_in_equilibrium_def .
+  show ?thesis
+    unfolding polynomial_time_profile_def
+  proof (rule exI[of _ c], rule exI[of _ d], rule conjI)
+    show "0 \<le> c" by (rule c_nonneg)
+  next
+    show "\<forall>n. 0 \<le> resolution n \<and>
+      resolution n \<le> c * (real n + 1) ^ d"
+    proof
+      fix n
+      have equal_at_n: "resolution n = verification n"
+        using equal_profiles by (rule spec)
+      have verification_at_n:
+        "0 \<le> verification n \<and>
+          verification n \<le> c * (real n + 1) ^ d"
+        using verification_bound by (rule spec)
+      show "0 \<le> resolution n \<and>
+        resolution n \<le> c * (real n + 1) ^ d"
+      proof
+        show "0 \<le> resolution n"
+          using equal_at_n verification_at_n by simp
+        show "resolution n \<le> c * (real n + 1) ^ d"
+          using equal_at_n verification_at_n by simp
+      qed
+    qed
+  qed
+qed
+
+
+
+section \<open>Countable exact countermodel for Proposition 2.2\<close>
+
+text \<open>
+The source's hypothesis excludes equality only across different indices:
+Cr(T_i,U_i) \<noteq> Cv(T_j,U_j) when i \<noteq> j. The following real-cost
+sequences satisfy a stronger condition: every resolution term differs from
+every verification term, while both countable sums are exactly one.
+\<close>
+
+definition p3_prop22_resolution :: "nat \<Rightarrow> real" where
+  "p3_prop22_resolution n = (1/2::real) * (1/2)^n"
+
+definition p3_prop22_verification :: "nat \<Rightarrow> real" where
+  "p3_prop22_verification n = (2/3::real) * (1/3)^n"
+
+lemma p3_half_geometric_summable:
+  "summable (\<lambda>n::nat. (1/2::real)^n)"
+  by (rule summable_geometric; simp)
+
+lemma p3_third_geometric_summable:
+  "summable (\<lambda>n::nat. (1/3::real)^n)"
+  by (rule summable_geometric; simp)
+
+lemma p3_prop22_resolution_sum:
+  "suminf p3_prop22_resolution = 1"
+proof -
+  have geom:
+    "suminf (\<lambda>n::nat. (1/2::real)^n) = (2::real)"
+  proof -
+    have "suminf (\<lambda>n::nat. (1/2::real)^n) =
+        1 / (1 - (1/2::real))"
+      by (rule suminf_geometric; simp)
+    then show ?thesis by (simp add: field_simps)
+  qed
+  have "suminf p3_prop22_resolution =
+      (1/2::real) * suminf (\<lambda>n::nat. (1/2::real)^n)"
+    unfolding p3_prop22_resolution_def
+    by (rule suminf_mult[OF p3_half_geometric_summable])
+  also have "... = 1" using geom by simp
+  finally show ?thesis .
+qed
+
+lemma p3_prop22_verification_sum:
+  "suminf p3_prop22_verification = 1"
+proof -
+  have geom:
+    "suminf (\<lambda>n::nat. (1/3::real)^n) = (3/2::real)"
+  proof -
+    have "suminf (\<lambda>n::nat. (1/3::real)^n) =
+        1 / (1 - (1/3::real))"
+      by (rule suminf_geometric; simp)
+    then show ?thesis by (simp add: field_simps)
+  qed
+  have "suminf p3_prop22_verification =
+      (2/3::real) * suminf (\<lambda>n::nat. (1/3::real)^n)"
+    unfolding p3_prop22_verification_def
+    by (rule suminf_mult[OF p3_third_geometric_summable])
+  also have "... = 1" using geom by simp
+  finally show ?thesis .
+qed
+
+lemma p3_prop22_all_cross_terms_unequal:
+  "p3_prop22_resolution i \<noteq> p3_prop22_verification j"
+proof
+  assume equal:
+    "p3_prop22_resolution i = p3_prop22_verification j"
+  have real_power_equation:
+    "(3::real)^(j+1) = (2::real)^(i+2)"
+    using equal
+    unfolding p3_prop22_resolution_def p3_prop22_verification_def
+    by (simp add: field_simps power_add)
+  have nat_power_equation:
+    "(3::nat)^(j+1) = (2::nat)^(i+2)"
+  proof -
+    have cast_equation:
+      "(of_nat ((3::nat)^(j+1))::real) = of_nat ((2::nat)^(i+2))"
+      using real_power_equation by simp
+    from cast_equation show ?thesis
+      by (simp only: of_nat_eq_iff)
+  qed
+  have odd_three_power: "odd ((3::nat)^(j+1))"
+    by (induction j) simp_all
+  have even_two_power: "even ((2::nat)^(i+2))"
+    by simp
+  from nat_power_equation odd_three_power even_two_power
+  show False by simp
+qed
+
+theorem proposition_2_2_proper_indexed_countermodel:
+  "suminf p3_prop22_resolution = suminf p3_prop22_verification
+   \<and> (\<forall>i j. p3_prop22_resolution i \<noteq> p3_prop22_verification j)"
+proof (intro conjI)
+  show "suminf p3_prop22_resolution = suminf p3_prop22_verification"
+    using p3_prop22_resolution_sum p3_prop22_verification_sum by simp
+  show "\<forall>i j. p3_prop22_resolution i \<noteq> p3_prop22_verification j"
+    by (intro allI; rule p3_prop22_all_cross_terms_unequal)
+qed
+
+
 section \<open>Complete structural countermodel for Proposition 2.2\<close>
 
 text \<open>
@@ -429,276 +699,6 @@ parent costs; and every solved proper pair has unequal costs. This closes
 the structural-model gap noted in the second independent review, but does
 not change the abstract-real-cost limitation or yield a P-versus-NP result.
 \<close>
-
-
-section \<open>Proposition 2.3: bottom-up equilibrium transfer\<close>
-
-lemma finite_proposition_2_3:
-  assumes finite_subproblems: "finite I"
-    and pairwise_equilibrium: "\<And>i. i \<in> I \<Longrightarrow> cr i = cv i"
-    and resolution_decomposition: "parent_r = base_r + (\<Sum>i\<in>I. cr i)"
-    and verification_decomposition: "parent_v = base_v + (\<Sum>i\<in>I. cv i)"
-    and base_equilibrium: "base_r = base_v"
-  shows "parent_r = parent_v"
-proof -
-  have sums_equal: "(\<Sum>i\<in>I. cr i) = (\<Sum>i\<in>I. cv i)"
-    by (rule finite_sum_equal_if_terms_equal[OF finite_subproblems pairwise_equilibrium])
-  show ?thesis
-    using resolution_decomposition verification_decomposition
-      base_equilibrium sums_equal by simp
-qed
-
-lemma countable_aggregate_equality_if_terms_equal:
-  fixes cr cv :: "nat \<Rightarrow> real"
-  assumes pointwise: "\<And>i. cr i = cv i"
-  shows "suminf cr = suminf cv"
-  by (rule suminf_cong[OF pointwise])
-
-lemma countable_proposition_2_3:
-  fixes cr cv :: "nat \<Rightarrow> real"
-  assumes resolution_summable: "summable cr"
-    and verification_summable: "summable cv"
-    and pairwise_equilibrium: "\<And>i. cr i = cv i"
-    and parent_resolution_decomposition: "parent_r = base_r + suminf cr"
-    and parent_verification_decomposition: "parent_v = base_v + suminf cv"
-    and base_equilibrium: "base_r = base_v"
-  shows "parent_r = parent_v"
-proof -
-  have aggregates_equal: "suminf cr = suminf cv"
-    by (rule countable_aggregate_equality_if_terms_equal[OF pairwise_equilibrium])
-  show ?thesis
-    using parent_resolution_decomposition parent_verification_decomposition
-      base_equilibrium aggregates_equal by simp
-qed
-
-section \<open>Theorem 2.5: polynomial transfer\<close>
-
-lemma theorem_2_5_profile_transfer_under_tail_equality:
-  assumes head_poly: "polynomial_time_profile head"
-    and tail_equals_head: "tail = head"
-    and parent_decomposition: "parent = (\<lambda>n. head n + tail n)"
-  shows "polynomial_time_profile parent"
-proof -
-  have doubled: "polynomial_time_profile (\<lambda>n. 2 * head n)"
-    by (rule polynomial_profile_double[OF head_poly])
-  show ?thesis using doubled tail_equals_head parent_decomposition by simp
-qed
-
-text \<open>
-Theorem 2.5's displayed proof uses the identity
-\<Sum>_{i\<ge>2} Cr(T_i,K_i) = Cr(T_1,K_1). The order-theoretic definition of
-regularity in Phase 2 does not itself imply this cost identity. The lemma
-above is therefore explicitly conditional on the source's unproved tail
-identity and on an input-size-indexed runtime profile.
-\<close>
-
-section \<open>Theorem 2.7: positive integer execution costs\<close>
-
-lemma finite_total_incompatible_with_infinitely_many_positive_step_costs:
-  fixes c :: "nat \<Rightarrow> nat"
-  assumes positive: "\<And>i. 1 \<le> c i"
-  shows "\<not> (\<exists>B. \<forall>n. (\<Sum>i<n. c i) \<le> B)"
-proof
-  assume bounded: "\<exists>B. \<forall>n. (\<Sum>i<n. c i) \<le> B"
-  then obtain B where bound: "\<forall>n. (\<Sum>i<n. c i) \<le> B" by blast
-  have lower: "Suc B \<le> (\<Sum>i<Suc B. c i)"
-    by (rule positive_step_prefix_sum_lower_bound[OF positive])
-  have upper: "(\<Sum>i<Suc B. c i) \<le> B" using bound by blast
-  from lower upper show False by linarith
-qed
-
-
-text \<open>
-For genuine step counts, every terminating non-empty execution has a
-positive integer cost. Infinitely many separately executed proper
-subproblems then force unbounded partial sums. This gives a precise route
-to an infinite total, but it requires a decomposition of the parent runtime
-into those executions and an infinite family of distinct required subproblems.
-The source instead argues that real-valued costs tend to zero and calls that
-incompatible with solvability; no positive lower bound is stated there.
-\<close>
-
-section \<open>Theorem 2.8 and Corollary 2.1: extension under additive decomposition\<close>
-
-lemma one_step_equilibrium_extension:
-  assumes child_equilibrium: "child_r = child_v"
-    and layer_equilibrium: "layer_r = layer_v"
-    and resolution_decomposition: "parent_r = child_r + layer_r"
-    and verification_decomposition: "parent_v = child_v + layer_v"
-  shows "parent_r = parent_v"
-  using child_equilibrium layer_equilibrium resolution_decomposition
-    verification_decomposition by simp
-
-lemma finite_chain_equilibrium_extension:
-  assumes finite_layers: "finite I"
-    and base_equilibrium: "base_r = base_v"
-    and every_layer_equilibrium: "\<And>i. i \<in> I \<Longrightarrow> r_layer i = v_layer i"
-    and resolution_decomposition: "parent_r = base_r + (\<Sum>i\<in>I. r_layer i)"
-    and verification_decomposition: "parent_v = base_v + (\<Sum>i\<in>I. v_layer i)"
-  shows "parent_r = parent_v"
-proof -
-  have layers_equal: "(\<Sum>i\<in>I. r_layer i) = (\<Sum>i\<in>I. v_layer i)"
-    by (rule finite_sum_equal_if_terms_equal[OF finite_layers every_layer_equilibrium])
-  show ?thesis
-    using base_equilibrium resolution_decomposition verification_decomposition
-      layers_equal by simp
-qed
-
-lemma countable_chain_equilibrium_extension:
-  fixes r_layer v_layer :: "nat \<Rightarrow> real"
-  assumes resolution_layers_summable: "summable r_layer"
-    and verification_layers_summable: "summable v_layer"
-    and base_equilibrium: "base_r = base_v"
-    and every_layer_equilibrium: "\<And>i. r_layer i = v_layer i"
-    and resolution_decomposition: "parent_r = base_r + suminf r_layer"
-    and verification_decomposition: "parent_v = base_v + suminf v_layer"
-  shows "parent_r = parent_v"
-proof -
-  have layers_equal: "suminf r_layer = suminf v_layer"
-    by (rule countable_aggregate_equality_if_terms_equal[OF every_layer_equilibrium])
-  show ?thesis
-    using base_equilibrium resolution_decomposition verification_decomposition
-      layers_equal by simp
-qed
-
-lemma corollary_2_1_profile_transfer:
-  assumes parent_equilibrium: "profiles_in_equilibrium resolution verification"
-    and verification_poly: "polynomial_time_profile verification"
-  shows "polynomial_time_profile resolution"
-proof -
-  obtain c d where c_nonneg: "0 \<le> c"
-    and verification_bound:
-      "\<forall>n. 0 \<le> verification n \<and>
-        verification n \<le> c * (real n + 1) ^ d"
-    using verification_poly unfolding polynomial_time_profile_def by blast
-  have equal_profiles: "\<forall>n. resolution n = verification n"
-    using parent_equilibrium unfolding profiles_in_equilibrium_def .
-  show ?thesis
-    unfolding polynomial_time_profile_def
-  proof (rule exI[of _ c], rule exI[of _ d], rule conjI)
-    show "0 \<le> c" by (rule c_nonneg)
-  next
-    show "\<forall>n. 0 \<le> resolution n \<and>
-      resolution n \<le> c * (real n + 1) ^ d"
-    proof
-      fix n
-      have equal_at_n: "resolution n = verification n"
-        using equal_profiles by (rule spec)
-      have verification_at_n:
-        "0 \<le> verification n \<and>
-          verification n \<le> c * (real n + 1) ^ d"
-        using verification_bound by (rule spec)
-      show "0 \<le> resolution n \<and>
-        resolution n \<le> c * (real n + 1) ^ d"
-      proof
-        show "0 \<le> resolution n"
-          using equal_at_n verification_at_n by simp
-        show "resolution n \<le> c * (real n + 1) ^ d"
-          using equal_at_n verification_at_n by simp
-      qed
-    qed
-  qed
-qed
-
-
-
-section \<open>Countable exact countermodel for Proposition 2.2\<close>
-
-text \<open>
-The source's hypothesis excludes equality only across different indices:
-Cr(T_i,U_i) \<noteq> Cv(T_j,U_j) when i \<noteq> j. The following real-cost
-sequences satisfy a stronger condition: every resolution term differs from
-every verification term, while both countable sums are exactly one.
-\<close>
-
-definition p3_prop22_resolution :: "nat \<Rightarrow> real" where
-  "p3_prop22_resolution n = (1/2::real) * (1/2)^n"
-
-definition p3_prop22_verification :: "nat \<Rightarrow> real" where
-  "p3_prop22_verification n = (2/3::real) * (1/3)^n"
-
-lemma p3_half_geometric_summable:
-  "summable (\<lambda>n::nat. (1/2::real)^n)"
-  by (rule summable_geometric; simp)
-
-lemma p3_third_geometric_summable:
-  "summable (\<lambda>n::nat. (1/3::real)^n)"
-  by (rule summable_geometric; simp)
-
-lemma p3_prop22_resolution_sum:
-  "suminf p3_prop22_resolution = 1"
-proof -
-  have geom:
-    "suminf (\<lambda>n::nat. (1/2::real)^n) = (2::real)"
-  proof -
-    have "suminf (\<lambda>n::nat. (1/2::real)^n) =
-        1 / (1 - (1/2::real))"
-      by (rule suminf_geometric; simp)
-    then show ?thesis by (simp add: field_simps)
-  qed
-  have "suminf p3_prop22_resolution =
-      (1/2::real) * suminf (\<lambda>n::nat. (1/2::real)^n)"
-    unfolding p3_prop22_resolution_def
-    by (rule suminf_mult[OF p3_half_geometric_summable])
-  also have "... = 1" using geom by simp
-  finally show ?thesis .
-qed
-
-lemma p3_prop22_verification_sum:
-  "suminf p3_prop22_verification = 1"
-proof -
-  have geom:
-    "suminf (\<lambda>n::nat. (1/3::real)^n) = (3/2::real)"
-  proof -
-    have "suminf (\<lambda>n::nat. (1/3::real)^n) =
-        1 / (1 - (1/3::real))"
-      by (rule suminf_geometric; simp)
-    then show ?thesis by (simp add: field_simps)
-  qed
-  have "suminf p3_prop22_verification =
-      (2/3::real) * suminf (\<lambda>n::nat. (1/3::real)^n)"
-    unfolding p3_prop22_verification_def
-    by (rule suminf_mult[OF p3_third_geometric_summable])
-  also have "... = 1" using geom by simp
-  finally show ?thesis .
-qed
-
-lemma p3_prop22_all_cross_terms_unequal:
-  "p3_prop22_resolution i \<noteq> p3_prop22_verification j"
-proof
-  assume equal:
-    "p3_prop22_resolution i = p3_prop22_verification j"
-  have real_power_equation:
-    "(3::real)^(j+1) = (2::real)^(i+2)"
-    using equal
-    unfolding p3_prop22_resolution_def p3_prop22_verification_def
-    by (simp add: field_simps power_add)
-  have nat_power_equation:
-    "(3::nat)^(j+1) = (2::nat)^(i+2)"
-  proof -
-    have cast_equation:
-      "(of_nat ((3::nat)^(j+1))::real) = of_nat ((2::nat)^(i+2))"
-      using real_power_equation by simp
-    from cast_equation show ?thesis
-      by (simp only: of_nat_eq_iff)
-  qed
-  have odd_three_power: "odd ((3::nat)^(j+1))"
-    by (induction j) simp_all
-  have even_two_power: "even ((2::nat)^(i+2))"
-    by simp
-  from nat_power_equation odd_three_power even_two_power
-  show False by simp
-qed
-
-theorem proposition_2_2_proper_indexed_countermodel:
-  "suminf p3_prop22_resolution = suminf p3_prop22_verification
-   \<and> (\<forall>i j. p3_prop22_resolution i \<noteq> p3_prop22_verification j)"
-proof (intro conjI)
-  show "suminf p3_prop22_resolution = suminf p3_prop22_verification"
-    using p3_prop22_resolution_sum p3_prop22_verification_sum by simp
-  show "\<forall>i j. p3_prop22_resolution i \<noteq> p3_prop22_verification j"
-    by (intro allI; rule p3_prop22_all_cross_terms_unequal)
-qed
 
 
 section \<open>Regularity does not imply the tail-cost identity in Theorem 2.5\<close>
