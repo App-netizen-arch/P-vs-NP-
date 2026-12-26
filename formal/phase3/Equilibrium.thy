@@ -148,6 +148,8 @@ lemma proposition_2_2_literal_reflexive_reading:
   shows "\<exists>Q L. subproblem Q T \<and> subsolution L U \<and> solves L Q \<and> Cr Q L = Cv Q L"
   using subproblem_refl subsolution_refl solves parent_equilibrium by blast
 
+
+
 section \<open>Proposition 2.3: bottom-up equilibrium transfer\<close>
 
 lemma finite_proposition_2_3:
@@ -416,6 +418,378 @@ proof (intro conjI)
   show "\<forall>i j. p3_prop22_resolution i \<noteq> p3_prop22_verification j"
     by (intro allI; rule p3_prop22_all_cross_terms_unequal)
 qed
+
+
+section \<open>Complete structural countermodel for Proposition 2.2\<close>
+
+text \<open>
+The preceding geometric-series argument is now instantiated in one explicit
+problem/solution structure. The parent problem and parent solution each have
+countably many proper descendants, enumerated by a regular chain. Each proper
+subproblem has its matching proper subsolution, and conversely. The parent
+resolution and verification costs both equal the corresponding countable
+aggregate (one). Nevertheless, no solved proper pair is in equilibrium.
+This is a structural countermodel with abstract positive real costs; it is
+not an integer-step machine model.
+\<close>
+
+datatype p3_prop22_problem =
+    P3_Prop22_Parent
+  | P3_Prop22_Subproblem nat
+
+datatype p3_prop22_solution =
+    P3_Prop22_Parent_Solution
+  | P3_Prop22_Subsolution nat
+
+fun p3_prop22_problem_subproblem ::
+  "p3_prop22_problem \<Rightarrow> p3_prop22_problem \<Rightarrow> bool" where
+  "p3_prop22_problem_subproblem P3_Prop22_Parent P3_Prop22_Parent = True"
+| "p3_prop22_problem_subproblem (P3_Prop22_Subproblem _) P3_Prop22_Parent = True"
+| "p3_prop22_problem_subproblem
+     (P3_Prop22_Subproblem n) (P3_Prop22_Subproblem m) = (m \<le> n)"
+| "p3_prop22_problem_subproblem _ _ = False"
+
+fun p3_prop22_solution_subsolution ::
+  "p3_prop22_solution \<Rightarrow> p3_prop22_solution \<Rightarrow> bool" where
+  "p3_prop22_solution_subsolution
+     P3_Prop22_Parent_Solution P3_Prop22_Parent_Solution = True"
+| "p3_prop22_solution_subsolution
+     (P3_Prop22_Subsolution _) P3_Prop22_Parent_Solution = True"
+| "p3_prop22_solution_subsolution
+     (P3_Prop22_Subsolution n) (P3_Prop22_Subsolution m) = (m \<le> n)"
+| "p3_prop22_solution_subsolution _ _ = False"
+
+definition p3_prop22_problem_proper_subproblem ::
+  "p3_prop22_problem \<Rightarrow> p3_prop22_problem \<Rightarrow> bool" where
+  "p3_prop22_problem_proper_subproblem x y \<longleftrightarrow>
+    p3_prop22_problem_subproblem x y \<and> x \<noteq> y"
+
+definition p3_prop22_solution_proper_subsolution ::
+  "p3_prop22_solution \<Rightarrow> p3_prop22_solution \<Rightarrow> bool" where
+  "p3_prop22_solution_proper_subsolution x y \<longleftrightarrow>
+    p3_prop22_solution_subsolution x y \<and> x \<noteq> y"
+
+text \<open>
+These definitions duplicate the source-shaped proper-descendant regularity
+predicate from Phase 2 locally, so the dedicated Phase 3 session remains
+independent of the separate scaffold session.
+\<close>
+
+definition p3_prop22_regular_problem :: "p3_prop22_problem \<Rightarrow> bool" where
+  "p3_prop22_regular_problem v \<longleftrightarrow>
+    (\<exists>f :: nat \<Rightarrow> p3_prop22_problem.
+      (\<forall>i. p3_prop22_problem_subproblem (f (Suc i)) (f i)) \<and>
+      (\<forall>i. p3_prop22_problem_proper_subproblem (f i) v) \<and>
+      (\<forall>x. p3_prop22_problem_proper_subproblem x v
+        \<longrightarrow> (\<exists>i. f i = x)))"
+
+definition p3_prop22_regular_solution :: "p3_prop22_solution \<Rightarrow> bool" where
+  "p3_prop22_regular_solution v \<longleftrightarrow>
+    (\<exists>f :: nat \<Rightarrow> p3_prop22_solution.
+      (\<forall>i. p3_prop22_solution_subsolution (f (Suc i)) (f i)) \<and>
+      (\<forall>i. p3_prop22_solution_proper_subsolution (f i) v) \<and>
+      (\<forall>x. p3_prop22_solution_proper_subsolution x v
+        \<longrightarrow> (\<exists>i. f i = x)))"
+
+fun p3_prop22_structural_solves ::
+  "p3_prop22_solution \<Rightarrow> p3_prop22_problem \<Rightarrow> bool" where
+  "p3_prop22_structural_solves
+     P3_Prop22_Parent_Solution P3_Prop22_Parent = True"
+| "p3_prop22_structural_solves
+     (P3_Prop22_Subsolution i) (P3_Prop22_Subproblem j) = (i = j)"
+| "p3_prop22_structural_solves _ _ = False"
+
+fun p3_prop22_structural_resolution_cost ::
+  "p3_prop22_problem \<Rightarrow> p3_prop22_solution \<Rightarrow> real" where
+  "p3_prop22_structural_resolution_cost
+     P3_Prop22_Parent P3_Prop22_Parent_Solution = 1"
+| "p3_prop22_structural_resolution_cost
+     (P3_Prop22_Subproblem i) (P3_Prop22_Subsolution j) =
+       (if i = j then p3_prop22_resolution i else 0)"
+| "p3_prop22_structural_resolution_cost _ _ = 0"
+
+fun p3_prop22_structural_verification_cost ::
+  "p3_prop22_problem \<Rightarrow> p3_prop22_solution \<Rightarrow> real" where
+  "p3_prop22_structural_verification_cost
+     P3_Prop22_Parent P3_Prop22_Parent_Solution = 1"
+| "p3_prop22_structural_verification_cost
+     (P3_Prop22_Subproblem i) (P3_Prop22_Subsolution j) =
+       (if i = j then p3_prop22_verification i else 0)"
+| "p3_prop22_structural_verification_cost _ _ = 0"
+
+lemma p3_prop22_parent_problem_is_regular:
+  "p3_prop22_regular_problem P3_Prop22_Parent"
+proof -
+  have chain:
+    "\<forall>i. p3_prop22_problem_subproblem
+      (P3_Prop22_Subproblem (Suc i)) (P3_Prop22_Subproblem i)"
+    by simp
+  have proper:
+    "\<forall>i. p3_prop22_problem_proper_subproblem
+      (P3_Prop22_Subproblem i) P3_Prop22_Parent"
+    by (simp add: p3_prop22_problem_proper_subproblem_def)
+  have covers:
+    "\<forall>x. p3_prop22_problem_proper_subproblem x P3_Prop22_Parent
+      \<longrightarrow> (\<exists>i. P3_Prop22_Subproblem i = x)"
+  proof
+    fix x
+    show "p3_prop22_problem_proper_subproblem x P3_Prop22_Parent
+      \<longrightarrow> (\<exists>i. P3_Prop22_Subproblem i = x)"
+    proof
+      assume px:
+        "p3_prop22_problem_proper_subproblem x P3_Prop22_Parent"
+      obtain n where x_eq: "x = P3_Prop22_Subproblem n"
+        using px
+        by (cases x; auto simp: p3_prop22_problem_proper_subproblem_def)
+      show "\<exists>i. P3_Prop22_Subproblem i = x"
+        using x_eq by blast
+    qed
+  qed
+  show ?thesis
+    unfolding p3_prop22_regular_problem_def
+    using chain proper covers by blast
+qed
+
+lemma p3_prop22_parent_solution_is_regular:
+  "p3_prop22_regular_solution P3_Prop22_Parent_Solution"
+proof -
+  have chain:
+    "\<forall>i. p3_prop22_solution_subsolution
+      (P3_Prop22_Subsolution (Suc i)) (P3_Prop22_Subsolution i)"
+    by simp
+  have proper:
+    "\<forall>i. p3_prop22_solution_proper_subsolution
+      (P3_Prop22_Subsolution i) P3_Prop22_Parent_Solution"
+    by (simp add: p3_prop22_solution_proper_subsolution_def)
+  have covers:
+    "\<forall>x. p3_prop22_solution_proper_subsolution
+      x P3_Prop22_Parent_Solution
+      \<longrightarrow> (\<exists>i. P3_Prop22_Subsolution i = x)"
+  proof
+    fix x
+    show "p3_prop22_solution_proper_subsolution
+      x P3_Prop22_Parent_Solution
+      \<longrightarrow> (\<exists>i. P3_Prop22_Subsolution i = x)"
+    proof
+      assume px:
+        "p3_prop22_solution_proper_subsolution
+          x P3_Prop22_Parent_Solution"
+      obtain n where x_eq: "x = P3_Prop22_Subsolution n"
+        using px
+        by (cases x; auto simp: p3_prop22_solution_proper_subsolution_def)
+      show "\<exists>i. P3_Prop22_Subsolution i = x"
+        using x_eq by blast
+    qed
+  qed
+  show ?thesis
+    unfolding p3_prop22_regular_solution_def
+    using chain proper covers by blast
+qed
+
+lemma p3_prop22_every_proper_subproblem_has_a_proper_subsolution:
+  "\<forall>Q. p3_prop22_problem_proper_subproblem Q P3_Prop22_Parent
+    \<longrightarrow> (\<exists>L.
+      p3_prop22_solution_proper_subsolution
+        L P3_Prop22_Parent_Solution
+      \<and> p3_prop22_structural_solves L Q)"
+proof
+  fix Q
+  show "p3_prop22_problem_proper_subproblem Q P3_Prop22_Parent
+    \<longrightarrow> (\<exists>L.
+      p3_prop22_solution_proper_subsolution
+        L P3_Prop22_Parent_Solution
+      \<and> p3_prop22_structural_solves L Q)"
+  proof
+    assume hQ:
+      "p3_prop22_problem_proper_subproblem Q P3_Prop22_Parent"
+    obtain i where Q_eq: "Q = P3_Prop22_Subproblem i"
+      using hQ
+      by (cases Q; auto simp: p3_prop22_problem_proper_subproblem_def)
+    show "\<exists>L.
+      p3_prop22_solution_proper_subsolution
+        L P3_Prop22_Parent_Solution
+      \<and> p3_prop22_structural_solves L Q"
+      using Q_eq
+      by (intro exI[of _ "P3_Prop22_Subsolution i"])
+        (simp add: p3_prop22_solution_proper_subsolution_def)
+  qed
+qed
+
+lemma p3_prop22_every_proper_subsolution_solves_a_proper_subproblem:
+  "\<forall>L. p3_prop22_solution_proper_subsolution
+      L P3_Prop22_Parent_Solution
+    \<longrightarrow> (\<exists>Q.
+      p3_prop22_problem_proper_subproblem Q P3_Prop22_Parent
+      \<and> p3_prop22_structural_solves L Q)"
+proof
+  fix L
+  show "p3_prop22_solution_proper_subsolution
+      L P3_Prop22_Parent_Solution
+    \<longrightarrow> (\<exists>Q.
+      p3_prop22_problem_proper_subproblem Q P3_Prop22_Parent
+      \<and> p3_prop22_structural_solves L Q)"
+  proof
+    assume hL:
+      "p3_prop22_solution_proper_subsolution
+        L P3_Prop22_Parent_Solution"
+    obtain i where L_eq: "L = P3_Prop22_Subsolution i"
+      using hL
+      by (cases L; auto simp: p3_prop22_solution_proper_subsolution_def)
+    show "\<exists>Q.
+      p3_prop22_problem_proper_subproblem Q P3_Prop22_Parent
+      \<and> p3_prop22_structural_solves L Q"
+      using L_eq
+      by (intro exI[of _ "P3_Prop22_Subproblem i"])
+        (simp add: p3_prop22_problem_proper_subproblem_def)
+  qed
+qed
+
+lemma p3_prop22_structural_resolution_aggregate:
+  "suminf (\<lambda>i. p3_prop22_structural_resolution_cost
+      (P3_Prop22_Subproblem i) (P3_Prop22_Subsolution i))
+    = p3_prop22_structural_resolution_cost
+        P3_Prop22_Parent P3_Prop22_Parent_Solution"
+  using p3_prop22_resolution_sum
+  by (simp add: p3_prop22_resolution_sum)
+
+lemma p3_prop22_structural_verification_aggregate:
+  "suminf (\<lambda>i. p3_prop22_structural_verification_cost
+      (P3_Prop22_Subproblem i) (P3_Prop22_Subsolution i))
+    = p3_prop22_structural_verification_cost
+        P3_Prop22_Parent P3_Prop22_Parent_Solution"
+  using p3_prop22_verification_sum
+  by (simp add: p3_prop22_verification_sum)
+
+lemma p3_prop22_parent_pair_is_in_equilibrium:
+  "p3_prop22_structural_solves
+      P3_Prop22_Parent_Solution P3_Prop22_Parent
+   \<and> p3_prop22_structural_resolution_cost
+      P3_Prop22_Parent P3_Prop22_Parent_Solution
+     = p3_prop22_structural_verification_cost
+      P3_Prop22_Parent P3_Prop22_Parent_Solution"
+  by simp
+
+lemma p3_prop22_no_proper_solved_pair_is_in_equilibrium:
+  assumes proper_problem:
+      "p3_prop22_problem_proper_subproblem Q P3_Prop22_Parent"
+    and proper_solution:
+      "p3_prop22_solution_proper_subsolution
+        L P3_Prop22_Parent_Solution"
+    and solves: "p3_prop22_structural_solves L Q"
+  shows "p3_prop22_structural_resolution_cost Q L
+       \<noteq> p3_prop22_structural_verification_cost Q L"
+proof -
+  obtain i where Q_eq: "Q = P3_Prop22_Subproblem i"
+    using proper_problem
+    by (cases Q;
+        auto simp: p3_prop22_problem_proper_subproblem_def)
+  obtain j where L_eq: "L = P3_Prop22_Subsolution j"
+    using proper_solution
+    by (cases L;
+        auto simp: p3_prop22_solution_proper_subsolution_def)
+  have indices_equal: "i = j"
+    using solves Q_eq L_eq by simp
+  have costs_differ:
+    "p3_prop22_resolution i \<noteq> p3_prop22_verification j"
+    by (rule p3_prop22_all_cross_terms_unequal)
+  show ?thesis
+    using costs_differ indices_equal
+    by (simp add: Q_eq L_eq)
+qed
+
+theorem proposition_2_2_complete_structural_countermodel:
+  "p3_prop22_regular_problem
+      P3_Prop22_Parent
+   \<and> p3_prop22_regular_solution
+      P3_Prop22_Parent_Solution
+   \<and> p3_prop22_structural_solves
+      P3_Prop22_Parent_Solution P3_Prop22_Parent
+   \<and> p3_prop22_structural_resolution_cost
+      P3_Prop22_Parent P3_Prop22_Parent_Solution
+     = p3_prop22_structural_verification_cost
+      P3_Prop22_Parent P3_Prop22_Parent_Solution
+   \<and> suminf (\<lambda>i. p3_prop22_structural_resolution_cost
+        (P3_Prop22_Subproblem i) (P3_Prop22_Subsolution i))
+      = p3_prop22_structural_resolution_cost
+          P3_Prop22_Parent P3_Prop22_Parent_Solution
+   \<and> suminf (\<lambda>i. p3_prop22_structural_verification_cost
+        (P3_Prop22_Subproblem i) (P3_Prop22_Subsolution i))
+      = p3_prop22_structural_verification_cost
+          P3_Prop22_Parent P3_Prop22_Parent_Solution
+   \<and> (\<forall>Q. p3_prop22_problem_proper_subproblem
+        Q P3_Prop22_Parent
+      \<longrightarrow> (\<exists>L. p3_prop22_solution_proper_subsolution
+          L P3_Prop22_Parent_Solution
+        \<and> p3_prop22_structural_solves L Q))
+   \<and> (\<forall>L. p3_prop22_solution_proper_subsolution
+        L P3_Prop22_Parent_Solution
+      \<longrightarrow> (\<exists>Q. p3_prop22_problem_proper_subproblem
+          Q P3_Prop22_Parent
+        \<and> p3_prop22_structural_solves L Q))
+   \<and> (\<forall>Q L. p3_prop22_problem_proper_subproblem
+        Q P3_Prop22_Parent
+      \<and> p3_prop22_solution_proper_subsolution
+        L P3_Prop22_Parent_Solution
+      \<and> p3_prop22_structural_solves L Q
+      \<longrightarrow> p3_prop22_structural_resolution_cost Q L
+        \<noteq> p3_prop22_structural_verification_cost Q L)"
+proof (intro conjI)
+  show "p3_prop22_regular_problem
+      P3_Prop22_Parent"
+    by (rule p3_prop22_parent_problem_is_regular)
+  show "p3_prop22_regular_solution
+      P3_Prop22_Parent_Solution"
+    by (rule p3_prop22_parent_solution_is_regular)
+  show "p3_prop22_structural_solves
+      P3_Prop22_Parent_Solution P3_Prop22_Parent"
+    by simp
+  show "p3_prop22_structural_resolution_cost
+      P3_Prop22_Parent P3_Prop22_Parent_Solution
+    = p3_prop22_structural_verification_cost
+      P3_Prop22_Parent P3_Prop22_Parent_Solution"
+    by simp
+  show "suminf (\<lambda>i. p3_prop22_structural_resolution_cost
+      (P3_Prop22_Subproblem i) (P3_Prop22_Subsolution i))
+    = p3_prop22_structural_resolution_cost
+        P3_Prop22_Parent P3_Prop22_Parent_Solution"
+    by (rule p3_prop22_structural_resolution_aggregate)
+  show "suminf (\<lambda>i. p3_prop22_structural_verification_cost
+      (P3_Prop22_Subproblem i) (P3_Prop22_Subsolution i))
+    = p3_prop22_structural_verification_cost
+        P3_Prop22_Parent P3_Prop22_Parent_Solution"
+    by (rule p3_prop22_structural_verification_aggregate)
+  show "\<forall>Q. p3_prop22_problem_proper_subproblem
+      Q P3_Prop22_Parent
+    \<longrightarrow> (\<exists>L. p3_prop22_solution_proper_subsolution
+        L P3_Prop22_Parent_Solution
+      \<and> p3_prop22_structural_solves L Q)"
+    by (rule p3_prop22_every_proper_subproblem_has_a_proper_subsolution)
+  show "\<forall>L. p3_prop22_solution_proper_subsolution
+      L P3_Prop22_Parent_Solution
+    \<longrightarrow> (\<exists>Q. p3_prop22_problem_proper_subproblem
+        Q P3_Prop22_Parent
+      \<and> p3_prop22_structural_solves L Q)"
+    by (rule p3_prop22_every_proper_subsolution_solves_a_proper_subproblem)
+  show "\<forall>Q L. p3_prop22_problem_proper_subproblem
+      Q P3_Prop22_Parent
+    \<and> p3_prop22_solution_proper_subsolution
+      L P3_Prop22_Parent_Solution
+    \<and> p3_prop22_structural_solves L Q
+    \<longrightarrow> p3_prop22_structural_resolution_cost Q L
+      \<noteq> p3_prop22_structural_verification_cost Q L"
+    by (intro allI; rule impI; erule conjE; erule conjE;
+        rule p3_prop22_no_proper_solved_pair_is_in_equilibrium)
+qed
+
+text \<open>
+The theorem above packages the complete structural interpretation in a
+single Isabelle statement: both sides have regular proper-descendant chains;
+the parent pair is solved and has equal total costs; each proper subproblem
+has a corresponding proper subsolution; the induced aggregates equal the
+parent costs; and every solved proper pair has unequal costs. This closes
+the structural-model gap noted in the second independent review, but does
+not change the abstract-real-cost limitation or yield a P-versus-NP result.
+\<close>
 
 
 section \<open>Regularity does not imply the tail-cost identity in Theorem 2.5\<close>

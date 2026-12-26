@@ -138,7 +138,10 @@ proof (induction n)
   then show ?case by simp
 next
   case (Suc n)
-  then show ?case by (simp add: algebra_simps)
+  have positive_power: "1 \<le> 2^n" by simp
+  show ?case
+    using Suc.IH positive_power
+    by (simp add: algebra_simps; omega)
 qed
 
 definition binary_candidates_upto :: "nat \<Rightarrow> bool list set" where
