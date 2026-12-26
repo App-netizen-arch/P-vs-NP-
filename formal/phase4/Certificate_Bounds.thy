@@ -138,7 +138,7 @@ proof (induction n)
   then show ?case by simp
 next
   case (Suc n)
-  have positive_power: "1 \<le> 2^n" by simp
+  have positive_power: "1 \<le> (2::nat)^n" by simp
   show ?case
     using Suc.IH positive_power
     by (simp add: algebra_simps; omega)
