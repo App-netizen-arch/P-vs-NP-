@@ -29,8 +29,8 @@ session P_vs_NP_Scaffold = HOL +
     NP_Bridge
     Turing_Machine_Bridge
     Source_Index_Countermodel
-    Compactness
     Boundedness
+    Compactness
     Problem_Maps
     Compatibility
     Isotopes
