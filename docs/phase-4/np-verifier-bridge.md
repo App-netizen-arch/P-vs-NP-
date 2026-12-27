@@ -120,7 +120,7 @@ This is a concrete computation-history verifier formalization for the declared f
 - Push workflow #667: https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/51917342673 — successful.
 - PR workflow #668: https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/51917346579 — successful.
 
-Both triggers ran on the exact implementation head above. The documentation checkpoint is validated separately after its commit.
+Both triggers ran on the exact implementation head above. The final documentation checkpoint `992855f4251f49777f210faf8ccbc94a4c20a606` was also independently validated: push workflow [#669](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/51917859562) and PR workflow [#670](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/51917864752) both succeeded, with 88/88 Python tests and both Isabelle sessions passing.
 
 ## 9. Reproduction
 
@@ -133,4 +133,4 @@ Both triggers ran on the exact implementation head above. The documentation chec
 
 **Phase 4 is complete as an independent audit of the source's NP-verifier bridge.** The standard verifier requirements and a concrete finite-state trace verifier are formalized. The source-to-certificate bridge remains conditional, and the proposed source-induced cardinality inference is disproved as a consequence of the current premises by a verified countermodel.
 
-No result for P versus NP is proved. PR #9 remains open and draft; PR #8 is not modified or merged by this phase.
+No result for P versus NP is proved. PR #9 was merged into the Phase 3 branch; a separate integration PR promotes the Phase 4 files to `main`.
