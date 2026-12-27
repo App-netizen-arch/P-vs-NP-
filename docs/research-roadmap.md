@@ -58,11 +58,11 @@ See docs/phase-4/np-verifier-bridge.md, proof-obligations/phase4.md, and reports
 
 ## Phase 5 — Topology, maps, compactness, and isotopes
 
-Audit boundedness, compactness, continuity, compatibility, mergers, isotopes, and isotope norms using the source's definitions.
+**Status: Implementation in progress** on branch `phase-5/topology-maps-isotopes`. The source's Sections 3–4 (printed pp. 9–11) are being audited with explicit distinctions between finite-cardinality boundedness, finite induced-cover compactness, local bounded maps, compatibility, mergers, isotope axioms, and isotope-map ratio bounds. Initial Isabelle countermodels identify missing premises in several source implications. CI verification is pending.
 
 ## Phase 6 — Target inference chain
 
-Record every inference from NP verification toward the P conclusion, with dependencies, hypotheses, and formal proof obligations.
+**Status: Separate workstream in preparation.** A separate branch and PR will reconstruct Section 5.1 (printed p. 12) as a dependency-ordered chain. It will incorporate the established Phase 3–5 findings, preserve conditional assumptions, and classify the P conclusion as not established unless every inference is justified. No P = NP or P ≠ NP result is presupposed.
 
 ## Phase 7 — Independent reproduction
 
@@ -74,4 +74,4 @@ A phase requires inspected source material, Isabelle build evidence where formal
 
 ## Current status
 
-Phase 0 is complete and merged. Phase 1 is complete as a source-boundary audit. Phase 2 is complete for its declared abstract-semantic scope and merged into main through PR #6; Paper A was merged through PR #7. Phase 3 is complete for its declared source-audit scope and merged into `main` through PR #8. Phase 4 is complete for its declared NP-verifier bridge audit; PR #9 merged it into the Phase 3 branch; integration PR #10 subsequently merged the complete Phase 4 work into `main` on 27 December 2026. Phases 5–7 remain planned. No result for P versus NP is claimed.
+Phase 0 is complete and merged. Phase 1 is complete as a source-boundary audit. Phase 2 is complete for its declared abstract-semantic scope and merged into main through PR #6; Paper A was merged through PR #7. Phase 3 is complete for its declared source-audit scope and merged into `main` through PR #8. Phase 4 is complete for its declared NP-verifier bridge audit; PR #9 merged it into the Phase 3 branch; integration PR #10 subsequently merged the complete Phase 4 work into `main` on 27 December 2026. Phase 5 is under implementation on its own branch. Phase 6 is being prepared as a separate branch and pull request. Phase 7 remains planned. No result for P versus NP is claimed.
