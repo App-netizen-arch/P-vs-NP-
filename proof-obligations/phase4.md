@@ -55,7 +55,12 @@ The theorem does not claim a universal Turing-machine coding theorem or a mechan
 - Push workflow #667: https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/51917342673.
 - PR workflow #668: https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/51917346579.
 
-The documentation checkpoint must also be validated by both triggers before its links are recorded as final.
+**Final documentation checkpoint:** commit `992855f4251f49777f210faf8ccbc94a4c20a606`.
+- Push workflow [#669](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/51917859562): success; Python and Isabelle jobs passed.
+- Pull-request workflow [#670](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/51917864752): success; Python and Isabelle jobs passed.
+- Both runs reported **88/88 Python tests** and successful Isabelle2026 builds of `P_vs_NP_Phase3` and `P_vs_NP_Scaffold` on the exact documentation commit.
+
+**Integration status:** PR #9 was merged into `phase-3/complexity-foundations`, not directly into `main`. The Phase 4 implementation is being promoted to `main` separately; the mathematical scope and results above are unchanged.
 
 ## Required interpretation boundary
 
