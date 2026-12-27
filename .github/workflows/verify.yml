@@ -25,7 +25,7 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - name: Build Phase 3 and Phase 4 Isabelle/HOL sessions
+      - name: Build Phase 3–6 Isabelle/HOL sessions
         run: |
           docker run --rm \
             -v "${{ github.workspace }}:/workspace" \
