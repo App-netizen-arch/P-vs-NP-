@@ -196,6 +196,11 @@ where
       | Some next \<Rightarrow>
           1 + tm_trace_verifier_step_count M (trace_machine_configuration next) rest)"
 
+lemma tm_trace_verifier_step_count_le_length:
+  "tm_trace_verifier_step_count M config trace \<le> length trace"
+  by (induct trace arbitrary: config)
+    (auto simp: tm_trace_verifier_step_count.simps split: option.splits)
+
 lemma tm_trace_verifier_step_count_on_success:
   assumes run_success: "tm_trace_verifier_run M config trace = Some final"
   shows "tm_trace_verifier_step_count M config trace = length trace"
@@ -234,6 +239,22 @@ proof -
     by (rule tm_trace_verifier_cost_is_linear_on_acceptance[OF accepted])
   then show ?thesis using certificate_bound by simp
 qed
+
+lemma tm_trace_verifier_cost_bounded_for_all_certificates:
+  assumes certificate_bound: "length certificate
+    \<le> polynomial_bound_nat c d (length input)"
+  shows "tm_trace_verifier_step_cost M input certificate
+    \<le> polynomial_bound_nat c d (length input)"
+proof -
+  have step_bound:
+    "tm_trace_verifier_step_count M (tm_initial_configuration M input) certificate
+      \<le> length certificate"
+    by (rule tm_trace_verifier_step_count_le_length)
+  show ?thesis
+    unfolding tm_trace_verifier_step_cost_def
+    using step_bound certificate_bound by arith
+qed
+
 
 theorem finite_state_tm_np_iff_trace_verifier:
   fixes M :: "'q::finite tm_machine"
