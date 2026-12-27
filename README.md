@@ -6,8 +6,11 @@ This repository is a research workspace for a source-faithful reconstruction and
 
 - **Phase 0:** complete and merged into main, including source records, provenance checks, and CI evidence.
 - **Phase 1:** complete as a source-faithful semantic model and boundary audit. Problems and solutions are distinct types; induced problem and solution spaces remain abstract set-valued operators.
-- **Phase 2:** complete for its declared abstract-semantic audit scope on `phase-2/independent-foundational-audit`, tracked by PR #6. The Phase 2 formal and Python implementation audited here is unchanged from `6638b6c7586636cd2d659afaccb7efe4021071a4`. The documentation/verification-record checkpoint `dc636caabdc81078ba9585db345824d25dac4d46` was checked by the latest completed pull-request workflow [#408](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/50620367107), which passed on merge-ref `4ae7280818ce8c9f70430f8c713b56e9e3f139fe` (PR checkpoint against base `a1c78bbae5a2106ec96be6b9c553bf74feff65f6`): Python compilation, source-manifest validation, **68 repository tests**, and Isabelle2026 session `P_vs_NP_Scaffold` all passed. PR #6 remains open and unmerged. The branch includes Proposition 1.1-strengthened companion countermodels, formal strict-nesting and entropy-limit theorems, and explicit operational-semantics qualifications.
-- **Mathematical status:** the manuscript's P=NP conclusion is an author claim, not an established result of this repository. No P-vs-NP theorem is claimed proved.
+- **Phase 2:** complete for its declared abstract-semantic scope and merged through PR #6. Paper A, which consolidates Phases 0–2, was merged through PR #7. Phase 2 establishes conditional results and finite countermodels only under its declared abstract interface.
+- **Phase 3:** complete for the declared source-audit scope on branch phase-3/complexity-foundations (PR #8, separate from Phase 4).
+- **Phase 4:** complete for the declared NP-verifier bridge audit on separate branch phase-4/np-verifier-bridge, tracked by open draft PR #9. It includes the standard verifier specification, the explicit conditional source/certificate bridge, finite aggregate-cost results, the exact binary-candidate count, a formal countermodel to deriving source-index finiteness, and a finite-state Turing trace verifier with derived linear verification cost. P4-06 is resolved negatively: no finite or polynomial bound follows from the current bridge assumptions. P4-07 is formalized for the declared finite-state trace-verifier model, with universal-machine/general verifier compilation not claimed. Both push and PR CI passed on implementation commit 4fbf50c03dd026a27e31b797b5a8f66ce67c2a99; 88/88 Python tests and both Isabelle sessions passed.
+
+**Mathematical status:** the manuscript's P=NP conclusion is an author claim, not an established result of this repository. No P-versus-NP theorem is claimed proved.
 
 ## Methodological rules
 
@@ -25,10 +28,10 @@ This repository is a research workspace for a source-faithful reconstruction and
 1. Formal semantics of problems and solutions.
 2. Foundational structural claims.
 3. Resolution and verification complexity.
-4. Standard NP verifier bridge.
+4. NP verifier bridge audit.
 5. Topology, maps, compactness, and isotopes.
 6. Full target P vs NP inference chain.
-7. Independent reproduction and final report.
+7. Independent reproduction.
 
 A phase is complete only after source analysis, formal build, Python checks, proof-obligation ledger, report, and CI evidence are reviewed on the same final commit.
 
@@ -37,16 +40,15 @@ A phase is complete only after source analysis, formal build, Python checks, pro
 - docs/: roadmap, source audit, terminology, and phase records.
 - formal/: Isabelle/HOL session and phase theories.
 - python/: validators, finite models, experiments, and tests.
-- proof-obligations/: phase-specific obligation ledgers.
+- proof-obligations/: phase-specific proof-obligation ledgers.
 - reports/: phase and final reports.
 - sources/: reviewed source manifest.
 
 ## Verification commands
 
-python python/validate_source_manifest.py sources/source-manifest.json
-python -m unittest discover -s python/tests -v
-isabelle build -D formal P_vs_NP_Scaffold
+    python python/validate_source_manifest.py sources/source-manifest.json
+    python -m compileall -q python
+    python -m unittest discover -s python/tests -v
+    isabelle build -D formal P_vs_NP_Phase3 P_vs_NP_Scaffold
 
-The primary-source identity is **viXra:2412.0121**, not viXra:2412.0103 (a different paper titled *Problem Theory*). See the Phase 0 source register and proof-obligations/phase0.md.
-
-Phase 1 is complete as a source-boundary audit, not as a proof of the manuscript's claims and not as a P=NP result. Phase 2 is complete only for the documented abstract-semantic scope; stronger operational interpretations remain qualified, and PR #6 remains unmerged pending review.
+The primary-source identity is viXra:2412.0121, not viXra:2412.0103 (a different paper titled *Problem Theory*). Phase 1 is a source-boundary audit; Phases 2 and 3 have explicit declared scopes. Phase 4 completes the verifier-bridge audit without inferring standard NP properties from the paper's abstract source semantics unless the separate bridge assumptions are supplied.
