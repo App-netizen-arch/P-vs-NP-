@@ -41,7 +41,8 @@ Therefore the source-index cardinality conclusion is not a consequence of the br
 - an accepted trace is exactly a legal accepting machine path;
 - bounded nondeterministic acceptance is equivalent to the existence of a bounded accepted transition trace;
 - a successful trace verifier performs exactly one verifier step per trace token;
-- its cost therefore inherits any polynomial certificate-length bound;
+- for every supplied trace, including rejected/malformed traces, the verifier step count is at most the certificate length;
+- every certificate within a polynomial length bound therefore has polynomial verification cost, whether accepted or rejected;
 - the corresponding polynomial-clock language characterization holds for this explicit finite-state model.
 
 The theorem does not claim a universal Turing-machine coding theorem or a mechanized simulation of every arbitrary deterministic verifier. Those broader encodings remain outside this phase's stated model.
