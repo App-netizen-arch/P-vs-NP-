@@ -22,6 +22,9 @@ This repository is a research workspace for a source-faithful reconstruction and
 - Never represent finite experiments as proof of general or asymptotic claims.
 - Report negative findings and limitations explicitly.
 
+- **Phase 5:** implementation underway on `phase-5/topology-maps-isotopes`. It audits the primary source's finite-cardinality boundedness, induced-cover compactness, map boundedness, compatibility/merger, isotope axioms, and isotope-map ratio. The current formal findings include countermodels to the literal boundedness-to-reducibility, arbitrary compact-image stability, compatibility-to-merger, and unqualified zero-isotope transfer claims. CI verification is pending.
+- **Phase 6:** a separate workstream is being prepared for the end-to-end inference-chain audit. It will use the completed results from Phases 0–5 and will not assume a P = NP conclusion.
+
 ## Planned phases
 
 0. Source recovery and provenance.
