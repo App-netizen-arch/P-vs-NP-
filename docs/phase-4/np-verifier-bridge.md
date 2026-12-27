@@ -88,11 +88,13 @@ The formal results include:
 - `tm_trace_verifier_run_matches_action_trace`: replaying a trace gives the same result as the machine's legal action-trace execution;
 - `tm_np_acceptance_iff_trace_verifier_certificate`: bounded nondeterministic acceptance iff there exists a legal accepting trace certificate within the same bound;
 - `tm_trace_verifier_step_count_on_success`: an accepted trace takes exactly one verifier step per trace token;
+- `tm_trace_verifier_step_count_le_length`: for every trace, including a malformed or rejected one, the verifier's step count is at most the trace length because it stops at the first illegal action;
+- `tm_trace_verifier_cost_bounded_for_all_certificates`: every certificate within a polynomial length bound has a polynomial verification-step bound, whether it is accepted or rejected;
 - `tm_trace_verifier_cost_is_linear_on_acceptance`: accepted-trace verifier cost equals certificate length;
 - `tm_trace_verifier_cost_polynomial_from_certificate_bound`: a polynomial trace-length bound yields the same polynomial step bound;
 - `finite_state_polynomial_np_iff_trace_verifier_language`: a language accepted within a fixed polynomial clock by this machine is exactly a language with polynomially bounded accepted transition-trace certificates in this model.
 
-This is a concrete computation-history verifier formalization for the declared finite-state transition model. The verifier executes the machine's actual transition function; its step count is not a free-standing abstract cost assumption.
+This is a concrete computation-history verifier formalization for the declared finite-state transition model. The verifier executes the machine's actual transition function; its step count is not a free-standing abstract cost assumption. The all-certificates bound includes rejected traces: each malformed trace stops at its first illegal action, so the verifier performs no more steps than the number of supplied action tokens.
 
 **Model boundary:** the formal equivalence is the finite-state machine/transition-trace characterization for the same machine. It is not a proof of a universal-machine coding theorem or a fully mechanized compiler from every arbitrary deterministic verifier model to a nondeterministic Turing machine. The repository does not claim those stronger encodings or simulation theorems. This boundary is important and is retained in the proof ledger.
 
