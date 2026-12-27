@@ -133,4 +133,4 @@ Both triggers ran on the exact implementation head above. The final documentatio
 
 **Phase 4 is complete as an independent audit of the source's NP-verifier bridge.** The standard verifier requirements and a concrete finite-state trace verifier are formalized. The source-to-certificate bridge remains conditional, and the proposed source-induced cardinality inference is disproved as a consequence of the current premises by a verified countermodel.
 
-No result for P versus NP is proved. PR #9 was merged into the Phase 3 branch; a separate integration PR promotes the Phase 4 files to `main`.
+No result for P versus NP is proved. PR #9 was merged into the Phase 3 branch; integration PR #10 merged the complete Phase 4 implementation into `main` on 27 December 2026 (merge commit `19c6929ba9d87dcf5b329caba4380f5db4e9e346`).
