@@ -76,7 +76,7 @@ The formal scope is a computation-history verifier for this finite-state transit
 - Push #667: https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/51917342673 — successful.
 - PR #668: https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/51917346579 — successful.
 
-The documentation checkpoint is being revalidated separately.
+Final documentation checkpoint `992855f4251f49777f210faf8ccbc94a4c20a606` also passed both final triggers: push workflow [#669](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/51917859562) and PR workflow [#670](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/51917864752). Each reported 88/88 Python tests and successful Isabelle2026 builds of `P_vs_NP_Phase3` and `P_vs_NP_Scaffold`.
 
 ## 9. Artifacts and reproducibility
 
