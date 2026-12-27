@@ -46,13 +46,13 @@ Final artifacts: docs/phase-3/complexity-definitions.md, proof-obligations/phase
 
 ## Phase 4 — NP verifier bridge
 
-**Status: COMPLETE for the declared source-audit scope** on separate branch phase-4/np-verifier-bridge, PR #9 (open/draft), stacked on phase-3/complexity-foundations. The standard verifier locale, conditional source/certificate bridge, finite aggregate-cost analysis, exact binary-candidate count, Python audit, and finite-state machine trace verifier are implemented and CI-validated.
+**Status: COMPLETE for the declared source-audit scope.** The implementation is on branch `phase-4/np-verifier-bridge`. PR #9 merged that branch into `phase-3/complexity-foundations`; it did not update `main`. A separate integration PR now promotes the complete Phase 4 changes to `main`. The standard verifier locale, conditional source/certificate bridge, finite aggregate-cost analysis, exact binary-candidate count, Python audit, source-index countermodel, and finite-state machine trace verifier are implemented and CI-validated.
 
 P4-06 is resolved negatively: Isabelle provides a countermodel satisfying the current source-to-certificate bridge while the induced obtained-solution space is infinite. Thus no finite or polynomial index-set bound follows from the current assumptions. This does not assert that every possible operational interpretation of the source's induced space is infinite.
 
 P4-07 is formalized for the declared finite-state transition model: nondeterministic accepting paths correspond to bounded accepted transition-trace certificates, and the verifier's successful step count is proved equal to trace length. The model boundary is explicit; no universal-machine encoding or generic compiler for every arbitrary deterministic verifier is claimed.
 
-Implementation commit 4fbf50c03dd026a27e31b797b5a8f66ce67c2a99 passed push workflow #667 and PR workflow #668. The repository Python suite reported 88/88 passing, and Isabelle2026 built both P_vs_NP_Phase3 and P_vs_NP_Scaffold.
+Implementation commit `4fbf50c03dd026a27e31b797b5a8f66ce67c2a99` passed push workflow [#667](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/51917342673) and PR workflow [#668](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/51917346579). The final documentation checkpoint `992855f4251f49777f210faf8ccbc94a4c20a606` also passed push workflow [#669](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/51917859562) and PR workflow [#670](https://github.com/App-netizen-arch/P-vs-NP-/actions/runs/51917864752). Both final-checkpoint runs report 88/88 Python tests and successful Isabelle2026 builds of `P_vs_NP_Phase3` and `P_vs_NP_Scaffold`.
 
 See docs/phase-4/np-verifier-bridge.md, proof-obligations/phase4.md, and reports/phase4-report.md.
 
@@ -74,4 +74,4 @@ A phase requires inspected source material, Isabelle build evidence where formal
 
 ## Current status
 
-Phase 0 is complete and merged. Phase 1 is complete as a source-boundary audit. Phase 2 is complete for its declared abstract-semantic scope and merged into main through PR #6; Paper A was merged through PR #7. Phase 3 is complete for its declared source-audit scope on phase-3/complexity-foundations (PR #8). Phase 4 is complete for its declared NP-verifier bridge audit on phase-4/np-verifier-bridge (PR #9, open/draft). Phases 5–7 remain planned. No result for P versus NP is claimed.
+Phase 0 is complete and merged. Phase 1 is complete as a source-boundary audit. Phase 2 is complete for its declared abstract-semantic scope and merged into main through PR #6; Paper A was merged through PR #7. Phase 3 is complete for its declared source-audit scope and merged into `main` through PR #8. Phase 4 is complete for its declared NP-verifier bridge audit; PR #9 merged it into the Phase 3 branch, and a separate integration PR is promoting the result to `main`. Phases 5–7 remain planned. No result for P versus NP is claimed.
