@@ -46,7 +46,7 @@ Final artifacts: docs/phase-3/complexity-definitions.md, proof-obligations/phase
 
 ## Phase 4 — NP verifier bridge
 
-**Status: COMPLETE for the declared source-audit scope.** The implementation is on branch `phase-4/np-verifier-bridge`. PR #9 merged that branch into `phase-3/complexity-foundations`; it did not update `main`. A separate integration PR now promotes the complete Phase 4 changes to `main`. The standard verifier locale, conditional source/certificate bridge, finite aggregate-cost analysis, exact binary-candidate count, Python audit, source-index countermodel, and finite-state machine trace verifier are implemented and CI-validated.
+**Status: COMPLETE for the declared source-audit scope.** The implementation is on branch `phase-4/np-verifier-bridge`. PR #9 merged that branch into `phase-3/complexity-foundations`; it did not update `main`. Integration PR #10 merged the complete Phase 4 changes into `main` on 27 December 2026 (merge commit `19c6929ba9d87dcf5b329caba4380f5db4e9e346`). The standard verifier locale, conditional source/certificate bridge, finite aggregate-cost analysis, exact binary-candidate count, Python audit, source-index countermodel, and finite-state machine trace verifier are implemented and CI-validated.
 
 P4-06 is resolved negatively: Isabelle provides a countermodel satisfying the current source-to-certificate bridge while the induced obtained-solution space is infinite. Thus no finite or polynomial index-set bound follows from the current assumptions. This does not assert that every possible operational interpretation of the source's induced space is infinite.
 
@@ -74,4 +74,4 @@ A phase requires inspected source material, Isabelle build evidence where formal
 
 ## Current status
 
-Phase 0 is complete and merged. Phase 1 is complete as a source-boundary audit. Phase 2 is complete for its declared abstract-semantic scope and merged into main through PR #6; Paper A was merged through PR #7. Phase 3 is complete for its declared source-audit scope and merged into `main` through PR #8. Phase 4 is complete for its declared NP-verifier bridge audit; PR #9 merged it into the Phase 3 branch, and a separate integration PR is promoting the result to `main`. Phases 5–7 remain planned. No result for P versus NP is claimed.
+Phase 0 is complete and merged. Phase 1 is complete as a source-boundary audit. Phase 2 is complete for its declared abstract-semantic scope and merged into main through PR #6; Paper A was merged through PR #7. Phase 3 is complete for its declared source-audit scope and merged into `main` through PR #8. Phase 4 is complete for its declared NP-verifier bridge audit; PR #9 merged it into the Phase 3 branch; integration PR #10 subsequently merged the complete Phase 4 work into `main` on 27 December 2026. Phases 5–7 remain planned. No result for P versus NP is claimed.
