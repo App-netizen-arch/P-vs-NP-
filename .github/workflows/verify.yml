@@ -25,9 +25,9 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - name: Build Phase 3 Isabelle/HOL session (verbose)
+      - name: Build Phase 3 and Phase 4 Isabelle/HOL sessions
         run: |
           docker run --rm \
             -v "${{ github.workspace }}:/workspace" \
             makarius/isabelle:Isabelle2026 \
-            build -v -D /workspace/formal P_vs_NP_Phase3
+            build -v -D /workspace/formal P_vs_NP_Phase3 P_vs_NP_Scaffold
